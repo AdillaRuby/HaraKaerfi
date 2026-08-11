@@ -63,7 +63,7 @@ export function SocialProofToast() {
   const notif = current !== null ? notifications[current] : null
 
   return (
-    <div className="fixed bottom-24 left-4 z-40 pointer-events-none" aria-live="polite" aria-atomic="true">
+    <div className="fixed bottom-6 left-4 z-40 pointer-events-none" aria-live="polite" aria-atomic="true">
       <AnimatePresence>
         {visible && notif && (
           <motion.div
@@ -72,15 +72,15 @@ export function SocialProofToast() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: -8, scale: 0.97 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto w-[260px] bg-white rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.10)] border border-gray-100 overflow-hidden"
+            className="pointer-events-auto w-[210px] bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.09)] border border-gray-100 overflow-hidden"
           >
             {/* Top bar accent */}
             <div className="h-0.5 w-full bg-gradient-to-r from-gold-warm to-gold-deep" />
 
-            <div className="flex items-center gap-3 px-3.5 py-3">
+            <div className="flex items-center gap-2.5 px-3 py-2.5">
               {/* Avatar */}
-              <div className={`flex-shrink-0 w-10 h-10 rounded-full ${notif.color} flex items-center justify-center`}>
-                <span className="text-white text-xs font-bold tracking-wide">
+              <div className={`flex-shrink-0 w-8 h-8 rounded-full ${notif.color} flex items-center justify-center`}>
+                <span className="text-white text-[10px] font-bold tracking-wide">
                   {getInitials(notif.name)}
                 </span>
               </div>
@@ -88,24 +88,24 @@ export function SocialProofToast() {
               {/* Content */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-1 mb-0.5">
-                  <p className="text-[12px] font-bold text-ink-900 truncate">
+                  <p className="text-[11px] font-bold text-ink-900 truncate">
                     {notif.name}
                     <span className="font-normal text-ink-500"> dari {notif.location}</span>
                   </p>
                 </div>
-                <p className="text-[11px] font-semibold text-gold-deep truncate leading-tight">
+                <p className="text-[10px] font-semibold text-gold-deep truncate leading-tight">
                   {notif.action}
                 </p>
-                <p className="text-[11px] text-ink-500 truncate leading-tight">
+                <p className="text-[10px] text-ink-500 truncate leading-tight">
                   {notif.product}
                 </p>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="flex items-center gap-1.5 px-3.5 pb-2.5">
+            <div className="flex items-center gap-1.5 px-3 pb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
-              <span className="text-[10px] text-ink-300">{ago}</span>
+              <span className="text-[9px] text-ink-300">{ago}</span>
             </div>
           </motion.div>
         )}
