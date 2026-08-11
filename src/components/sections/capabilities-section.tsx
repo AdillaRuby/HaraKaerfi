@@ -1,81 +1,109 @@
+"use client"
+
 import { SectionLabel } from "@/components/ui/section-label"
-import { StatBlock } from "@/components/ui/stat-block"
+import { motion } from "motion/react"
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: { duration: 0.5, ease: [0.215, 0.61, 0.355, 1] as any } 
+  }
+}
+
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.06 }
+  }
+}
 
 export function CapabilitiesSection() {
   const capabilities = [
     {
-      title: "Research & Development",
-      description: "Tim formulasi berpengalaman dengan laboratorium modern untuk develop formula inovatif.",
+      title: "Pengembangan Formula & Sampel",
+      description: "Pengembangan formulasi sampel oleh tim R&D profesional, disesuaikan dengan bahan aktif, aroma, dan tekstur keinginan Anda.",
+      image: "https://harakaerfi.com/wp-content/uploads/elementor/thumbs/ASSET-PRODUK-scaled-qm742n21d2h73muhc5hlzuxknl5qmxycbqvm9oqrzc.jpg",
     },
     {
-      title: "Formulation Testing",
-      description: "Uji stabilitas, kompatibilitas, dan performa produk sesuai standar industri.",
+      title: "Konsep & Desain Produk",
+      description: "Layanan desain logo, kemasan produk, dan konsep branding eksklusif dari A-Z untuk memastikan brand Anda tampil menonjol.",
+      image: "/images/konsep-desain.jpg",
     },
     {
-      title: "Production",
-      description: "Fasilitas produksi dengan kapasitas hingga 100,000 pcs per bulan.",
+      title: "Solusi Kemasan & Sourcing",
+      description: "Konsultasi desain packaging dan sourcing kemasan berkualitas tinggi sesuai konsep produk impian Anda.",
+      image: "https://harakaerfi.com/wp-content/uploads/elementor/thumbs/containers-arrangement-high-angle-scaled-qm74ejofxiry5tjvtarhkurrjah44x7xyod13v3960.jpg",
     },
     {
-      title: "Packaging",
-      description: "Sourcing kemasan berkualitas dan filling sesuai standar GMP.",
-    },
-    {
-      title: "Quality Control",
-      description: "Kontrol kualitas ketat di setiap tahap produksi untuk hasil konsisten.",
-    },
-    {
-      title: "Documentation",
-      description: "Dokumentasi lengkap untuk registrasi BPOM dan sertifikasi Halal.",
-    },
-  ]
-
-  const stats = [
-    {
-      value: "500 pcs",
-      label: "Minimum Order",
-      subtext: "Test run tersedia",
-    },
-    {
-      value: "100K+",
-      label: "Kapasitas/Bulan",
-      subtext: "Produksi skala besar",
-    },
-    {
-      value: "8–12 wks",
-      label: "Lead Time", 
-      subtext: "Formula to shelf",
+      title: "Manufaktur CPKB & QC Ketat",
+      description: "Seluruh produk diproduksi di pabrik berstandar CPKB (Cara Pembuatan Kosmetik yang Baik) dengan Quality Control ketat.",
+      image: "/images/manufaktur-cpkb.jpg",
     },
   ]
 
   return (
-    <section className="section-padding-y bg-cream-100">
+    <section id="layanan" className="section-padding-y bg-cream scroll-mt-16 overflow-hidden">
       <div className="container-default">
-        <div className="max-w-[640px] md:max-w-[760px] mx-auto text-center mb-12 md:mb-16">
-          <SectionLabel>Kapabilitas</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-ink-900 mb-6 leading-[1.15]">
-            Manufaktur terintegrasi dengan standar internasional
+        {/* Title */}
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeInUp}
+          className="max-w-[680px] mb-12 md:mb-16"
+        >
+          <SectionLabel>Layanan Kami</SectionLabel>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-ink-900 mb-4 leading-tight">
+            Layanan End-to-End dalam Satu Tempat
           </h2>
-        </div>
+          <p className="text-base text-ink-700 leading-relaxed font-sans font-normal">
+            Dari formulasi R&D, desain kemasan, hingga manufaktur skala besar, kami menyediakan solusi satu pintu untuk brand Anda.
+          </p>
+        </motion.div>
 
-        {/* Mobile-Optimized Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12 mb-16 md:mb-20 pb-12 md:pb-20 border-b border-ink-100">
-          {stats.map((stat, index) => (
-            <StatBlock key={index} {...stat} />
-          ))}
-        </div>
-
-        {/* Mobile-First Capabilities Grid */}
-        <div className="space-y-8 md:space-y-10 lg:grid lg:grid-cols-2 lg:gap-x-12 lg:gap-y-10 lg:space-y-0 xl:grid-cols-3 xl:gap-x-16">
-          {capabilities.map((capability, index) => (
-            <div key={index}>
-              <div className="text-xs font-mono tracking-wider text-gold-deep mb-3 md:mb-4">
-                {String(index + 1).padStart(2, "0")}
+        {/* Cards Grid */}
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.05 }}
+          variants={staggerContainer}
+          className="grid gap-6 sm:grid-cols-2"
+        >
+          {capabilities.map((item, index) => (
+            <motion.div 
+              key={index}
+              variants={fadeInUp}
+              className="group bg-white border border-border/80 flex flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:shadow-xl hover:border-gold-warm/60"
+            >
+              {/* Image — Full Cover Fit */}
+              <div className="relative aspect-[16/10] sm:h-64 w-full overflow-hidden border-b border-border/40 bg-cream-200">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading="lazy"
+                />
               </div>
-              <h3 className="text-lg sm:text-xl font-sans font-semibold text-ink-900 mb-3 md:mb-4 leading-tight">{capability.title}</h3>
-              <p className="text-sm sm:text-base text-ink-700 leading-relaxed max-w-[400px]">{capability.description}</p>
-            </div>
+
+              {/* Content */}
+              <div className="p-7 md:p-8 flex-1 flex flex-col justify-between">
+                <div>
+                  <span className="font-sans text-xs font-bold text-gold-deep mb-2.5 block uppercase tracking-wider">
+                    Layanan 0{index + 1}
+                  </span>
+                  <h3 className="text-xl font-sans font-bold text-ink-900 mb-3 leading-snug tracking-tight group-hover:text-gold-deep transition-colors duration-200">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm md:text-[15px] font-sans text-ink-700 leading-relaxed font-normal">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   )

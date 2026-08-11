@@ -8,40 +8,99 @@ import { motion } from "motion/react"
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion()
 
+  const fadeInUp = {
+    hidden: { 
+      opacity: prefersReducedMotion ? 1 : 0, 
+      y: prefersReducedMotion ? 0 : 20 
+    },
+    visible: (custom: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: prefersReducedMotion ? 0 : 0.6,
+        delay: prefersReducedMotion ? 0 : custom * 0.12,
+        ease: [0.215, 0.61, 0.355, 1] as any,
+      },
+    }),
+  }
+
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Mobile-Optimized Background Image */}
+    <section id="hero" className="relative min-h-[90vh] flex items-center overflow-hidden bg-navy pt-16">
+      {/* Background Image — positioned on the right */}
       <div
-        className="absolute inset-0 bg-cover bg-center md:bg-center"
+        className="absolute inset-0 bg-cover bg-center lg:bg-right transition-transform duration-1000"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070')",
+            "url('https://harakaerfi.com/wp-content/uploads/2025/02/IMG_4613-scaled.jpg')",
         }}
       />
       
-      {/* Mobile-Tuned Dark Overlay */}
-      <div className="absolute inset-0 bg-ink-900/70 md:bg-ink-900/60" />
+      {/* Directional Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/95 to-navy/40" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-navy/40" />
 
-      {/* Mobile-First Content Layout */}
-      <div className="container-default relative z-10 py-20 md:py-32">
-        <div className="max-w-[520px] md:max-w-[640px]">
-          <div className="eyebrow text-gold-warm mb-6 md:mb-8">
-            Cosmetic Contract Manufacturing
-          </div>
+      {/* Content */}
+      <div className="container-default relative z-10 py-24 md:py-32 lg:py-36">
+        <div className="max-w-[640px]">
+          {/* Trust Badge */}
+          <motion.div
+            variants={fadeInUp}
+            initial="hidden"
+            animate="visible"
+            custom={0}
+            className="inline-flex items-center gap-2 mb-6 bg-gold-warm/15 border border-gold-warm/30 px-3.5 py-1.5 rounded-full"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-gold-warm" />
+            <span className="font-sans text-xs font-bold uppercase tracking-wider text-gold-warm">
+              Pabrik Maklon Kosmetik • CPKB & BPOM
+            </span>
+          </motion.div>
 
-          <h1 className="font-serif text-cream-50 mb-6 md:mb-8 text-4xl sm:text-5xl md:text-6xl leading-[1.1] font-normal">
-            Wujudkan Brand Kosmetik Impian Anda
-          </h1>
+          {/* Headline */}
+          <motion.h1
+            variants={fadeInUp}
+            initial="hidden"
+            animate="visible"
+            custom={1}
+            className="font-sans font-extrabold text-cream-50 mb-6 leading-[1.2] tracking-tight text-3xl sm:text-4xl md:text-5xl lg:text-6xl"
+          >
+            Bangun Brand Kosmetikmu. <br className="hidden sm:inline" />
+            <span className="text-gold-warm">Kami Urus Selebihnya.</span>
+          </motion.h1>
 
-          <p className="body-lg text-cream-50 mb-8 md:mb-12 max-w-[440px] md:max-w-[480px] opacity-90 leading-relaxed">
-            Dari formulasi hingga produksi, kami menyediakan solusi manufaktur kosmetik lengkap
-            dengan standar internasional dan sertifikasi terpercaya.
-          </p>
+          {/* Supporting Text */}
+          <motion.p
+            variants={fadeInUp}
+            initial="hidden"
+            animate="visible"
+            custom={2}
+            className="font-sans text-base md:text-lg text-cream-50/85 mb-8 md:mb-10 max-w-[540px] leading-relaxed font-normal"
+          >
+            Maklon skincare, bodycare, haircare, parfum, dan berbagai kategori kosmetik 
+            dengan layanan formulasi R&D, produksi massal, desain kemasan, hingga legalitas izin edar BPOM & Halal.
+          </motion.p>
 
-          {/* Mobile-Optimized CTA */}
-          <Button variant="primary" size="lg" className="w-full sm:w-auto min-h-[52px]" asChild>
-            <Link href="/kontak">Konsultasi Sekarang</Link>
-          </Button>
+          {/* CTAs */}
+          <motion.div
+            variants={fadeInUp}
+            initial="hidden"
+            animate="visible"
+            custom={3}
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5"
+          >
+            <Button variant="primary" size="lg" className="font-sans font-bold" asChild>
+              <Link 
+                href="https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Kosmetik" 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                Konsultasi Sekarang →
+              </Link>
+            </Button>
+            <Button variant="outline_light" size="lg" className="font-sans font-semibold" asChild>
+              <Link href="#prosedur">Lihat Prosedur ↓</Link>
+            </Button>
+          </motion.div>
         </div>
       </div>
     </section>

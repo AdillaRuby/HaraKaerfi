@@ -6,3 +6,5 @@ export { ServiceCard } from "./service-card"
 export { ProcessStep } from "./process-step"
 export { CertificationBadge } from "./certification-badge"
 export { ArticleCard } from "./article-card"
+export { WhatsAppWidget } from "./whatsapp-widget"
+

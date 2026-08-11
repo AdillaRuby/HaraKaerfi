@@ -1,72 +1,94 @@
+"use client"
+
 import { SectionLabel } from "@/components/ui/section-label"
-import Link from "next/link"
+import { motion } from "motion/react"
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: { duration: 0.5, ease: [0.215, 0.61, 0.355, 1] as any } 
+  }
+}
 
 export function PortfolioSection() {
-  // Placeholder structure — ready to accept real client data
-  const portfolioItems = [
-    {
-      category: "Skincare",
-      title: "Natural Glow Serum",
-      description: "Brand lokal dengan formula brightening natural ingredients.",
-      image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1000",
-      metric: "500% growth tahun pertama",
-    },
-    {
-      category: "Bodycare",
-      title: "Luxury Body Care Line",
-      description: "Premium body lotion dan scrub dengan essential oils.",
-      image: "https://images.unsplash.com/photo-1556228852-80c3df5e1da0?q=80&w=1000",
-      metric: "3 product launched",
-    },
-    {
-      category: "Haircare",
-      title: "Scalp Treatment Series",
-      description: "Formula anti-dandruff dengan natural extracts.",
-      image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=1000",
-      metric: "MOQ 1000 pcs",
-    },
+  const brandImages = [
+    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-13-768x768.png",
+    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-768x768.jpg",
+    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-12-768x768.png",
+    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-11-768x768.png",
+    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-10-768x768.png",
+    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-9-768x768.png",
+    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-8-768x768.png",
   ]
 
-  return (
-    <section className="section-padding-y bg-cream-100">
-      <div className="container-default">
-        <div className="max-w-[640px] md:max-w-[760px] mb-12 md:mb-16">
-          <SectionLabel>Portofolio</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-ink-900 mb-6 md:mb-8 leading-[1.15]">
-            Brand-brand yang telah kami bantu wujudkan
-          </h2>
-          <p className="text-base md:text-lg text-ink-700 leading-relaxed">
-            Dari brand baru hingga established, kami telah membantu ratusan brand owner
-            mewujudkan produk impian mereka.
-          </p>
-        </div>
+  const marqueeImages = [...brandImages, ...brandImages, ...brandImages]
 
-        {/* Mobile-Optimized Portfolio Grid */}
-        <div className="space-y-8 md:space-y-10 lg:grid lg:grid-cols-3 lg:gap-8 lg:space-y-0 mb-10 md:mb-12">
-          {portfolioItems.map((item, index) => (
-            <div key={index} className="group">
-              <div className="relative aspect-[4/5] bg-cream-200 overflow-hidden mb-4 md:mb-5">
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                  style={{ backgroundImage: `url('${item.image}')` }}
-                />
-              </div>
-              <span className="inline-block px-2 py-1 bg-gold-pale text-ink-900 text-xs font-mono tracking-wider uppercase mb-3">{item.category}</span>
-              <h3 className="text-lg sm:text-xl font-serif text-ink-900 mb-2 leading-tight">{item.title}</h3>
-              <p className="text-sm sm:text-base text-ink-700 mb-3 leading-relaxed max-w-[400px]">{item.description}</p>
-              <div className="text-gold-deep font-mono text-xs sm:text-sm">{item.metric}</div>
+  return (
+    <section id="portofolio" className="section-padding-y bg-cream-50 overflow-hidden scroll-mt-16">
+      <div className="container-default">
+        {/* Header */}
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeInUp}
+          className="max-w-[680px] mb-12 md:mb-16"
+        >
+          <SectionLabel>Portofolio</SectionLabel>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-ink-900 mb-4 leading-tight">
+            Dipercaya oleh Berbagai Brand Skincare & Kosmetik
+          </h2>
+          <p className="text-base text-ink-700 leading-relaxed font-sans font-normal">
+            Berikut adalah beberapa produk dari brand mitra kami yang sukses meluncur 
+            dan mendapat respons luar biasa di pasar kecantikan digital.
+          </p>
+        </motion.div>
+      </div>
+
+      {/* Infinite Scrolling Marquee */}
+      <div className="relative w-full py-8 bg-white border-y border-border/40 overflow-hidden select-none">
+        {/* Edge Fades */}
+        <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-cream-50 to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-cream-50 to-transparent z-10 pointer-events-none" />
+
+        <div className="animate-marquee flex gap-6 items-center">
+          {marqueeImages.map((imgUrl, index) => (
+            <div 
+              key={index} 
+              className="relative w-36 h-36 md:w-44 md:h-44 flex-shrink-0 bg-white border border-border/40 p-2.5 rounded-2xl shadow-sm hover:border-gold-warm/60 transition-all duration-300"
+            >
+              <img 
+                src={imgUrl} 
+                alt={`Brand Partner ${(index % brandImages.length) + 1}`}
+                className="w-full h-full object-cover rounded-xl grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-500 pointer-events-none"
+                loading="lazy"
+              />
             </div>
           ))}
         </div>
+      </div>
 
-        <div className="text-center">
-          <Link
-            href="/portofolio"
-            className="link-inline link-arrow text-base md:text-lg"
-          >
-            Lihat Semua Portofolio
-          </Link>
-        </div>
+      {/* Clean Quote Block */}
+      <div className="container-default mt-14 md:mt-20">
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeInUp}
+          className="max-w-3xl mx-auto bg-white border border-border/80 p-8 md:p-14 text-center rounded-2xl shadow-sm"
+        >
+          <h3 className="font-sans font-bold text-xl sm:text-2xl md:text-3xl text-ink-900 mb-4 leading-snug tracking-tight">
+            &ldquo;Kami siap membantu Anda dari perancangan konsep produk dari <span className="text-gold-deep italic font-serif font-normal">A sampai Z</span> hingga jadi sesuai keinginan Anda.&rdquo;
+          </h3>
+          
+          <div className="w-12 h-px bg-gold-warm/60 mx-auto mb-4" />
+          
+          <p className="font-sans text-sm md:text-base text-ink-700 max-w-xl mx-auto leading-relaxed font-normal">
+            Fokuskan waktu Anda pada strategi branding dan pemasaran, sementara urusan formulasi dan manufaktur kami eksekusi secara profesional.
+          </p>
+        </motion.div>
       </div>
     </section>
   )

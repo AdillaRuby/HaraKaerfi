@@ -1,29 +1,23 @@
 import type { Metadata } from "next"
-import { DM_Sans, DM_Serif_Display, DM_Mono } from "next/font/google"
+import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google"
 import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
+import { ScrollProgress } from "@/components/ui/scroll-progress"
 import "@/styles/globals.css"
 
-const dmSans = DM_Sans({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
-  display: "optional", // Prevent FOUT — no layout shift
-  weight: ["300", "400", "500", "600"],
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
 })
 
-const dmSerifDisplay = DM_Serif_Display({
+const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-serif",
-  display: "optional",
-  weight: ["400"],
+  display: "swap",
+  weight: ["400", "600", "700"],
   style: ["normal", "italic"],
-})
-
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "optional",
-  weight: ["400", "500"],
 })
 
 export const metadata: Metadata = {
@@ -62,8 +56,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="id" className={`${dmSans.variable} ${dmSerifDisplay.variable} ${dmMono.variable}`}>
+    <html lang="id" className={`${plusJakartaSans.variable} ${playfairDisplay.variable}`}>
       <body>
+        <ScrollProgress />
         <Navbar />
         {children}
         <Footer />

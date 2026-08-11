@@ -8,28 +8,40 @@
 
 @theme {
   /* ──────────────────────────────────────────────────────────────
-     COLOR TOKENS
+     COLOR TOKENS — Brand Palette
      ────────────────────────────────────────────────────────────── */
   
-  /* Cream & Ink Palette */
-  --color-cream-50: #fdfcf7;
-  --color-cream-100: #f9f6ed;
-  --color-cream-200: #f0ead8;
-  --color-ink-900: #1a1917;
-  --color-ink-700: #3d3a35;
-  --color-ink-500: #6b6560;
-  --color-ink-300: #b5b0a8;
-  --color-ink-100: #e8e4de;
-  --color-charcoal: #2b2926;
-  --color-bone: #d4cfc6;
+  /* Primary Navy */
+  --color-navy: #101827;
+  --color-navy-soft: #182235;
+  
+  /* Cream & Surfaces */
+  --color-cream: #F7F3EA;
+  --color-cream-50: #FFFFFF;
+  --color-cream-100: #FAF8F3;
+  --color-cream-200: #F2EEE5;
+  
+  /* Text Hierarchy */
+  --color-ink-900: #26344A;
+  --color-ink-700: #3D4F66;
+  --color-ink-500: #667085;
+  --color-ink-300: #C9CDD5;
+  --color-ink-100: #F1F0ED;
+  
+  /* Legacy aliases (for dark section usage) */
+  --color-charcoal: #101827;
+  --color-bone: #E7E3DB;
   
   /* Warm Gold Accent */
-  --color-gold-warm: #c9a96e;
-  --color-gold-deep: #9e7a3d;
-  --color-gold-pale: #ede0c4;
+  --color-gold-warm: #DDBB83;
+  --color-gold-deep: #B8904D;
+  --color-gold-pale: #F5EDD8;
+  
+  /* Border */
+  --color-border: #E7E3DB;
   
   /* Functional */
-  --color-white: #ffffff;
+  --color-white: #FFFFFF;
   --color-error: #c0392b;
   --color-success: #2d6a4f;
   --color-warning: #9a6700;
@@ -59,9 +71,9 @@
      ────────────────────────────────────────────────────────────── */
   
   /* Font Families */
-  --font-serif: "DM Serif Display", Georgia, serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
-  --font-mono: "DM Mono", "Courier New", monospace;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Plus Jakarta Sans", sans-serif;
   
   /* Font Sizes (base 16px) */
   --font-size-xs: 0.6875rem;    /* 11px — caption */
@@ -94,7 +106,11 @@
      ────────────────────────────────────────────────────────────── */
   
   --radius-none: 0px;
-  --radius-sm: 2px;  /* badges only */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
 
   /* ──────────────────────────────────────────────────────────────
      CONTAINER WIDTHS
@@ -116,39 +132,38 @@
 }
 
 /* ================================================================
-   BASE STYLES
+   BASE STYLES & TYPOGRAPHY — Modern Skincare Hierarchy
    ================================================================ */
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
 
-body {
-  font-family: var(--font-sans);
-  font-size: var(--font-size-md);
-  line-height: var(--line-height-relaxed);
-  color: var(--color-ink-900);
-  background-color: var(--color-cream-50);
-}
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-ink-900);
+    background-color: var(--color-cream);
+  }
 
-/* ================================================================
-   TYPOGRAPHY BASE — Editorial Hierarchy
-   ================================================================ */
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  line-height: var(--line-height-snug);
-  color: var(--color-ink-900);
-  margin: 0;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: var(--line-height-snug);
+    margin: 0;
+  }
 }
 
 /* Display (hero headlines) */
@@ -345,21 +360,21 @@ a {
    ================================================================ */
 
 .section-padding-y {
-  padding-top: 3rem;      /* 48px mobile */
-  padding-bottom: 3rem;
+  padding-top: 4rem;      /* 64px mobile */
+  padding-bottom: 4rem;
 }
 
 @media (min-width: 768px) {
   .section-padding-y {
-    padding-top: 4rem;     /* 64px tablet */
-    padding-bottom: 4rem;
+    padding-top: 5.5rem;   /* 88px tablet */
+    padding-bottom: 5.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .section-padding-y {
-    padding-top: 6rem;     /* 96px desktop */
-    padding-bottom: 6rem;
+    padding-top: 7.5rem;   /* 120px desktop */
+    padding-bottom: 7.5rem;
   }
 }
 
@@ -537,8 +552,18 @@ a {
 .card {
   background-color: var(--color-cream-50);
   border: 1px solid var(--color-ink-100);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-lg);
   padding: var(--spacing-10);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+}
+
+.card-luxury {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
 }
 
 /* Service card simplified — no hover effects */
@@ -722,3 +747,52 @@ a {
   color: var(--color-ink-500);
   margin-top: var(--spacing-1);
 }
+
+/* ================================================================
+   INTERACTIVE ANIMATIONS & UTILITIES
+   ================================================================ */
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+
+.animate-marquee:hover, .animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px rgba(34, 197, 94, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+

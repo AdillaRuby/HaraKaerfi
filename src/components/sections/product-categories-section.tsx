@@ -1,76 +1,119 @@
+"use client"
+
 import { SectionLabel } from "@/components/ui/section-label"
 import Link from "next/link"
+import { motion } from "motion/react"
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: { duration: 0.5, ease: [0.215, 0.61, 0.355, 1] as any } 
+  }
+}
+
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.08 }
+  }
+}
 
 export function ProductCategoriesSection() {
   const categories = [
     {
       name: "Skincare",
-      description: "Cleanser, Toner, Serum, Moisturizer, Sunscreen, Masker",
-      image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1000",
-      href: "/capabilities?category=skincare",
+      description: "Cleanser, Toner, Serum, Moisturizer, Sunscreen, Masker, Essence",
+      image: "https://harakaerfi.com/wp-content/uploads/2024/04/Skincare@300x-100-1024x1024.jpg",
+      href: "https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Skincare",
     },
     {
       name: "Bodycare", 
-      description: "Body Lotion, Body Scrub, Hand Cream, Body Wash, Body Oil",
-      image: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=1000",
-      href: "/capabilities?category=bodycare",
+      description: "Body Lotion, Body Scrub, Hand Cream, Body Wash, Body Butter",
+      image: "https://harakaerfi.com/wp-content/uploads/2024/04/Body-Care-@300x-100-1024x1024.jpg",
+      href: "https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Body%20Care",
+    },
+    {
+      name: "Parfume",
+      description: "Eau de Parfum, Eau de Toilette, Body Mist, Cologne, Scented Spray",
+      image: "https://harakaerfi.com/wp-content/uploads/2024/04/Parfume@300x-100-1024x1024.jpg",
+      href: "https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Parfum",
     },
     {
       name: "Haircare",
-      description: "Shampoo, Conditioner, Hair Serum, Hair Mask, Hair Tonic",
-      image: "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?q=80&w=1000",
-      href: "/capabilities?category=haircare",
-    },
-    {
-      name: "Cosmetics",
-      description: "Cushion, Foundation, Lipstick, Lip Tint, BB Cream, CC Cream",
-      image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1000",
-      href: "/capabilities?category=cosmetics",
+      description: "Shampoo, Conditioner, Hair Serum, Hair Mask, Hair Tonic, Hair Oil",
+      image: "https://harakaerfi.com/wp-content/uploads/2024/04/Haircare@300x-100-1024x1024.jpg",
+      href: "https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Hair%20Care",
     },
   ]
 
   return (
-    <section className="section-padding-y bg-cream-50">
+    <section id="produk" className="section-padding-y bg-cream-50 scroll-mt-16 overflow-hidden">
       <div className="container-default">
-        <div className="max-w-[640px] md:max-w-[760px] mb-12 md:mb-16">
+        {/* Title */}
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeInUp}
+          className="max-w-[680px] mb-12 md:mb-16"
+        >
           <SectionLabel>Kategori Produk</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-ink-900 mb-6 md:mb-8 leading-[1.15]">
-            Manufaktur untuk berbagai kategori produk kosmetik
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-ink-900 mb-4 leading-tight">
+            Produk Kosmetik yang Dapat Kami Produksi
           </h2>
-          <p className="text-base md:text-lg text-ink-700 leading-relaxed">
-            Dari skincare hingga makeup, kami memiliki expertise dan kapabilitas produksi
-            untuk berbagai kategori produk kecantikan.
+          <p className="text-base text-ink-700 leading-relaxed font-sans font-normal">
+            Dari skincare hingga parfum mewah, kami memiliki keahlian formulasi dan fasilitas produksi 
+            berstandar CPKB untuk mewujudkan brand impian Anda.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Mobile-Optimized Grid */}
-        <div className="grid gap-6 md:gap-8 md:grid-cols-2">
+        {/* Grid Category Cards */}
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={staggerContainer}
+          className="grid gap-6 md:grid-cols-2"
+        >
           {categories.map((category, index) => (
-            <Link
+            <motion.div
               key={index}
-              href={category.href}
-              className="group block relative overflow-hidden bg-cream-100 aspect-[4/3] sm:aspect-[3/2]"
+              variants={fadeInUp}
+              className="w-full"
             >
-              {/* Image */}
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                style={{ backgroundImage: `url('${category.image}')` }}
-              />
-              
-              {/* Mobile-Tuned Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/40 to-transparent" />
-              
-              {/* Content */}
-              <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-end">
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-serif text-cream-50 mb-2 leading-tight">{category.name}</h3>
-                <p className="text-sm sm:text-base text-cream-50/80 mb-3 md:mb-4 leading-snug">{category.description}</p>
-                <span className="link-inline link-arrow text-gold-warm text-sm">
-                  Lihat Kapabilitas
-                </span>
-              </div>
-            </Link>
+              <Link
+                href={category.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block relative overflow-hidden bg-navy aspect-[4/3] sm:aspect-[3/2] rounded-2xl border border-border/60 shadow-sm transition-all duration-400 hover:shadow-xl hover:border-gold-warm/60"
+              >
+                {/* Image */}
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  style={{ backgroundImage: `url('${category.image}')` }}
+                />
+                
+                {/* Gradient Overlay — Dark bottom gradient for crisp text contrast */}
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent transition-opacity duration-300" />
+                
+                {/* Content */}
+                <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-end z-10">
+                  <h3 className="text-2xl sm:text-3xl font-sans font-bold text-white! mb-2 leading-tight tracking-tight group-hover:text-gold-warm transition-colors duration-300">
+                    {category.name}
+                  </h3>
+                  <p className="text-sm md:text-[15px] text-cream-50! opacity-90 mb-4 leading-relaxed font-sans font-normal">
+                    {category.description}
+                  </p>
+                  <span className="text-gold-warm text-sm font-sans font-bold inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all duration-200">
+                    Konsultasi {category.name} <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </Link>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   )

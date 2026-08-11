@@ -1,62 +1,128 @@
+"use client"
+
 import { SectionLabel } from "@/components/ui/section-label"
+import { Button } from "@/components/ui/button"
+import Link from "next/link"
+import { motion } from "motion/react"
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: { duration: 0.5, ease: [0.215, 0.61, 0.355, 1] as any } 
+  }
+}
+
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.08 }
+  }
+}
 
 export function ProcessSection() {
   const steps = [
     {
-      label: "Konsultasi",
-      description: "Diskusi visi brand, target market, dan requirement produk Anda dengan tim kami.",
+      label: "Konsultasi Ide & Konsep Produk",
+      description: "Diskusikan visi brand, target pasar, bahan aktif utama, serta target harga jual produk impian Anda bersama tim representatif kami.",
     },
     {
-      label: "Product Development", 
-      description: "Tim R&D develop formula dan packaging sesuai brief. Uji stabilitas dan kompatibilitas.",
+      label: "Pembuatan Formula & Sampel", 
+      description: "Tim R&D berpengalaman kami mengembangkan formula khusus sesuai permintaan. Sampel akan dikirimkan untuk evaluasi Anda.",
     },
     {
-      label: "Sample",
-      description: "Produksi sample untuk approval. Revisi hingga formula final sesuai ekspektasi.",
+      label: "Approval Formula Final",
+      description: "Revisi sampel jika diperlukan. Setelah formula disetujui, kami melakukan finalisasi spesifikasi bahan dan kemasan.",
     },
     {
-      label: "Registration",
-      description: "Support dokumentasi dan proses registrasi BPOM, sertifikasi Halal jika diperlukan.",
+      label: "Registrasi Legalitas (BPOM & Halal)",
+      description: "Seluruh kelengkapan dokumen pendaftaran BPOM, sertifikasi Halal, serta pendaftaran merek diurus langsung oleh tim regulasi kami.",
     },
     {
-      label: "Production",
-      description: "Produksi skala penuh dengan quality control ketat di setiap tahap manufaktur.",
+      label: "Produksi Skala Penuh (CPKB)",
+      description: "Setelah izin edar terbit, pabrik kami memulai produksi massal menggunakan mesin otomatis canggih berstandar CPKB.",
     },
     {
-      label: "Delivery", 
-      description: "Produk final dengan packaging lengkap siap untuk diluncurkan ke pasar.",
+      label: "Quality Control & Pengiriman", 
+      description: "Produk dikemas rapi dengan QC ketat, lalu dikirim aman ke gudang Anda untuk langsung siap dijual ke pasar.",
     },
   ]
 
   return (
-    <section className="section-padding-y bg-ink-900">
+    <section id="prosedur" className="section-padding-y bg-navy scroll-mt-16 overflow-hidden">
       <div className="container-default">
-        <div className="max-w-[640px] mb-12 md:mb-20">
-          <SectionLabel dark>Proses Kami</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-cream-50 mb-6 md:mb-8 leading-[1.15]">
-            Dari ide ke produk, kami pandu setiap langkah
+        
+        {/* Title */}
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeInUp}
+          className="max-w-[680px] mb-12 md:mb-16"
+        >
+          <SectionLabel dark>Prosedur Maklon</SectionLabel>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-cream-50 mb-4 leading-tight">
+            6 Tahapan Mudah Maklon di Haraka Erfi
           </h2>
-        </div>
+          <p className="text-base text-ink-300 leading-relaxed font-sans font-normal">
+            Sistem maklon kami dirancang transparan dan efisien dari tahap ide awal hingga produk tiba di tempat Anda.
+          </p>
+        </motion.div>
 
-        {/* Mobile-First Process Timeline */}
-        <div className="space-y-10 md:space-y-12">
+        {/* Process Timeline */}
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={staggerContainer}
+          className="space-y-8 md:space-y-10 mb-14 md:mb-20"
+        >
           {steps.map((step, index) => (
-            <div key={index} className="lg:grid lg:grid-cols-12 lg:gap-12 lg:items-start">
-              <div className="lg:col-span-3">
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-serif text-cream-50 mb-3 md:mb-0 leading-tight">{step.label}</h3>
+            <motion.div 
+              key={index}
+              variants={fadeInUp}
+              className="lg:grid lg:grid-cols-12 lg:gap-10 lg:items-start group"
+            >
+              <div className="lg:col-span-4 flex items-center gap-3 lg:block mb-2 lg:mb-0">
+                <span className="font-sans text-xs font-bold text-gold-warm lg:block mb-1 tracking-wider uppercase">
+                  Langkah 0{index + 1}
+                </span>
+                <h3 className="text-xl font-sans font-bold text-cream-50 leading-snug tracking-tight group-hover:text-gold-warm transition-colors duration-200">
+                  {step.label}
+                </h3>
               </div>
-              <div className="lg:col-span-9">
-                <p className="text-base md:text-lg text-cream-50/80 leading-relaxed max-w-[520px]">
+              <div className="lg:col-span-8 border-l-2 border-cream-50/15 pl-5 lg:pl-6 group-hover:border-gold-warm/60 transition-colors duration-300">
+                <p className="text-sm md:text-base text-ink-300 leading-relaxed max-w-[600px] font-sans font-normal">
                   {step.description}
                 </p>
               </div>
-              {/* Mobile Progress Indicator */}
-              {index < steps.length - 1 && (
-                <div className="w-px h-8 bg-gold-warm/20 mx-auto lg:hidden mt-6" />
-              )}
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
+
+        {/* CTA Callout */}
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeInUp}
+          className="max-w-2xl mx-auto bg-navy-soft border border-cream-50/10 p-8 md:p-12 text-center rounded-2xl"
+        >
+          <span className="font-sans font-bold text-sm text-gold-warm uppercase tracking-wider block mb-2">Mulai Sekarang</span>
+          <h3 className="font-sans font-bold text-xl sm:text-2xl text-cream-50 mb-6 leading-relaxed tracking-tight">
+            Segera wujudkan brand kosmetik impian Anda bersama PT Haraka Erfi.
+          </h3>
+          <Button variant="primary" size="lg" className="font-sans font-bold" asChild>
+            <Link 
+              href="https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Kosmetik" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              Konsultasi Maklon via WhatsApp →
+            </Link>
+          </Button>
+        </motion.div>
       </div>
     </section>
   )

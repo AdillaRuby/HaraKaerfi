@@ -3,9 +3,17 @@
 import Link from "next/link"
 import { useScrolled } from "@/hooks/use-scrolled"
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 import { useState } from "react"
+
+const navLinks = [
+  { label: "Tentang", href: "/#tentang" },
+  { label: "Produk", href: "/#produk" },
+  { label: "Layanan", href: "/#layanan" },
+  { label: "Mengapa Kami", href: "/#mengapa" },
+  { label: "Proses", href: "/#prosedur" },
+  { label: "Kontak", href: "/#kontak" },
+]
 
 export function Navbar() {
   const scrolled = useScrolled(80)
@@ -15,102 +23,61 @@ export function Navbar() {
     <>
       <nav
         className={cn(
-          "fixed top-0 z-50 w-full transition-all duration-200",
+          "fixed top-0 z-50 w-full transition-all duration-300",
           scrolled
-            ? "border-b border-ink-100 bg-cream-50/96 backdrop-blur-sm"
+            ? "bg-white/95 backdrop-blur-md border-b border-border shadow-sm"
             : "bg-transparent"
         )}
       >
-        <div className="container-default flex h-16 md:h-18 items-center justify-between">
+        <div className="container-default flex h-16 md:h-[72px] items-center justify-between">
           {/* Logo */}
           <Link
             href="/"
             className={cn(
-              "text-lg md:text-xl font-serif font-medium transition-colors",
-              scrolled ? "text-ink-900" : "text-cream-50"
+              "text-lg md:text-xl font-sans font-bold tracking-tight transition-colors",
+              scrolled ? "text-navy" : "text-cream-50"
             )}
           >
             Haraka Erfi
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-10">
-            <Link
-              href="/tentang"
-              className={cn(
-                "text-sm transition-colors",
-                scrolled
-                  ? "text-ink-700 hover:text-ink-900"
-                  : "text-cream-50/90 hover:text-cream-50"
-              )}
-            >
-              About
-            </Link>
-            <Link
-              href="/services"
-              className={cn(
-                "text-sm transition-colors",
-                scrolled
-                  ? "text-ink-700 hover:text-ink-900"
-                  : "text-cream-50/90 hover:text-cream-50"
-              )}
-            >
-              Services
-            </Link>
-            <Link
-              href="/capabilities"
-              className={cn(
-                "text-sm transition-colors",
-                scrolled
-                  ? "text-ink-700 hover:text-ink-900"
-                  : "text-cream-50/90 hover:text-cream-50"
-              )}
-            >
-              Capabilities
-            </Link>
-            <Link
-              href="/capabilities"
-              className={cn(
-                "text-sm transition-colors",
-                scrolled
-                  ? "text-ink-700 hover:text-ink-900"
-                  : "text-cream-50/90 hover:text-cream-50"
-              )}
-            >
-              Products
-            </Link>
-            <Link
-              href="/proses"
-              className={cn(
-                "text-sm transition-colors",
-                scrolled
-                  ? "text-ink-700 hover:text-ink-900"
-                  : "text-cream-50/90 hover:text-cream-50"
-              )}
-            >
-              Process
-            </Link>
-            <Link
-              href="/kontak"
-              className={cn(
-                "text-sm transition-colors",
-                scrolled
-                  ? "text-ink-700 hover:text-ink-900"
-                  : "text-cream-50/90 hover:text-cream-50"
-              )}
-            >
-              Contact
-            </Link>
+          <div className="hidden lg:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "text-[14px] font-sans font-medium tracking-wide transition-colors",
+                  scrolled
+                    ? "text-ink-700 hover:text-ink-900 font-semibold"
+                    : "text-cream-50/85 hover:text-cream-50 font-medium"
+                )}
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
-          {/* CTA Pill */}
+          {/* CTA */}
           <div className="hidden lg:block">
-            <Button variant="pill" size="sm" asChild>
-              <Link href="/kontak">Konsultasi Sekarang</Link>
-            </Button>
+            <Link
+              href="https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Kosmetik"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                "inline-flex items-center gap-1.5 h-10 px-5 text-[13px] font-sans font-bold rounded-lg transition-all duration-200",
+                scrolled
+                  ? "bg-gold-warm text-navy hover:bg-gold-deep hover:text-white"
+                  : "bg-gold-warm text-navy hover:bg-gold-deep hover:text-white"
+              )}
+            >
+              Konsultasi
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
 
-          {/* Mobile Menu Button — Larger Touch Target */}
+          {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={cn(
@@ -119,66 +86,39 @@ export function Navbar() {
             )}
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay — Improved UX */}
+      {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-ink-900 lg:hidden">
+        <div className="fixed inset-0 z-40 bg-navy lg:hidden">
           <div className="container-default pt-20 pb-8 min-h-screen flex flex-col">
-            <nav className="flex flex-col gap-6 flex-1">
-              <Link
-                href="/tentang"
-                className="text-2xl md:text-3xl font-serif text-cream-50 hover:text-gold-warm transition-colors py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                About
-              </Link>
-              <Link
-                href="/services"
-                className="text-2xl md:text-3xl font-serif text-cream-50 hover:text-gold-warm transition-colors py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Services
-              </Link>
-              <Link
-                href="/capabilities"
-                className="text-2xl md:text-3xl font-serif text-cream-50 hover:text-gold-warm transition-colors py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Capabilities
-              </Link>
-              <Link
-                href="/capabilities"
-                className="text-2xl md:text-3xl font-serif text-cream-50 hover:text-gold-warm transition-colors py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Products
-              </Link>
-              <Link
-                href="/proses"
-                className="text-2xl md:text-3xl font-serif text-cream-50 hover:text-gold-warm transition-colors py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Process
-              </Link>
-              <Link
-                href="/kontak"
-                className="text-2xl md:text-3xl font-serif text-cream-50 hover:text-gold-warm transition-colors py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Contact
-              </Link>
+            <nav className="flex flex-col gap-5 flex-1">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-2xl md:text-3xl font-sans font-bold text-cream-50 hover:text-gold-warm transition-colors py-2 tracking-tight"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
             </nav>
 
             <div className="pt-6 mt-auto border-t border-cream-50/10">
-              <Button variant="pill" size="lg" className="w-full" asChild>
-                <Link href="/kontak" onClick={() => setMobileMenuOpen(false)}>
-                  Konsultasi Sekarang
-                </Link>
-              </Button>
+              <Link
+                href="https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Kosmetik"
+                onClick={() => setMobileMenuOpen(false)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 w-full h-14 bg-gold-warm text-navy font-sans font-bold text-base rounded-lg transition-colors hover:bg-gold-deep hover:text-white"
+              >
+                Konsultasi via WhatsApp
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </div>
