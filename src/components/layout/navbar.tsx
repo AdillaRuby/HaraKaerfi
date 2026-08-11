@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
 import { useScrolled } from "@/hooks/use-scrolled"
 import { cn } from "@/lib/utils"
 import { Menu, X } from "lucide-react"
@@ -32,18 +31,14 @@ export function Navbar() {
       >
         <div className="container-default flex h-16 md:h-[72px] items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center shrink-0">
-            <Image
-              src="/images/logo-harakaerfi.jpg"
-              alt="Haraka Erfi Kosmetindo Abadi"
-              width={120}
-              height={48}
-              className={cn(
-                "h-10 md:h-11 w-auto object-contain transition-all duration-300",
-                !scrolled && "brightness-0 invert"
-              )}
-              priority
-            />
+          <Link
+            href="/"
+            className={cn(
+              "text-lg md:text-xl font-sans font-bold tracking-tight transition-colors",
+              scrolled ? "text-navy" : "text-cream-50"
+            )}
+          >
+            Haraka Erfi
           </Link>
 
           {/* Desktop Navigation */}
