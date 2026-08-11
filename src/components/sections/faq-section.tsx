@@ -8,11 +8,11 @@ import { motion } from "motion/react"
 const faqs = [
   {
     q: "Berapa minimal order (MOQ) maklon di PT Haraka Erfi?",
-    a: "Jumlah Minimum Pemesanan (MOQ) di Haraka Erfi sangat fleksibel, mulai dari 500 pcs. Fasilitas ini kami hadirkan khusus untuk mempermudah perintis brand baru & wirausaha UMKM agar dapat meluncurkan produk tanpa beban modal awal yang besar.",
+    a: "Jumlah Minimum Pemesanan (MOQ) di Haraka Erfi sangat fleksibel, mulai dari 1000 pcs. Fasilitas ini kami hadirkan khusus untuk mempermudah perintis brand baru & wirausaha UMKM agar dapat meluncurkan produk tanpa beban modal awal yang besar.",
   },
   {
     q: "Berapa lama estimasi total dari pembuatan sampel hingga produk siap jual?",
-    a: "Estimasi tercepat kami adalah ± 1 bulan (30 hari kerja) setelah sampel formula disetujui. Tim pabrik dan regulasi kami terbiasa bekerja dengan tempo cepat agar produk Anda cepat masuk ke pasar.",
+    a: "Estimasi total dari acc sampel hingga produk siap jual kurang lebih 3 bulan. Setelah sampel disetujui, produk masuk proses pendaftaran BPOM, finalisasi desain kemasan, dan produksi massal — seluruh tahapan ini membutuhkan waktu sekitar 3 bulan agar produk Anda 100% legal dan siap dipasarkan.",
   },
   {
     q: "Apakah izin edar BPOM dan sertifikasi Halal diurus sepenuhnya?",
