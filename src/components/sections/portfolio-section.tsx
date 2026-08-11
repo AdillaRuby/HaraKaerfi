@@ -14,21 +14,23 @@ const fadeInUp = {
 
 export function PortfolioSection() {
   const brandImages = [
-    { src: "/images/brands/nature-reaction.jpg", alt: "Nature Reaction" },
-    { src: "/images/brands/hassya-premiere.jpg", alt: "Hassya Premiere" },
-    { src: "/images/brands/eloni.jpg", alt: "Eloni" },
-    { src: "/images/brands/umyka.jpg", alt: "Umyka Beauty Glow" },
-    { src: "/images/brands/djunichol.jpg", alt: "Djunichol Skincare" },
-    { src: "/images/brands/art-glow.jpg", alt: "Art Glow" },
-    { src: "/images/brands/barmen.jpg", alt: "Barmen" },
-    { src: "/images/brands/thipank.jpg", alt: "Thipank" },
-    { src: "/images/brands/cloris-men.jpg", alt: "Cloris Men" },
-    { src: "/images/brands/sakura-kanaai.jpg", alt: "Sakura Kanaai Baby Pinkiss" },
-    { src: "/images/brands/ahel-skincare.jpg", alt: "Ahel Skincare" },
-    { src: "/images/brands/zammit.jpg", alt: "Zammit" },
-    { src: "/images/brands/epelskin.jpg", alt: "EpelSkin" },
-    { src: "/images/brands/ascha-beauty.jpg", alt: "Ascha Beauty" },
-    { src: "/images/brands/dgekira.jpg", alt: "D'Gekira Parfume" },
+    { src: "/images/brands/narsis.jpeg", alt: "Narsis" },
+    { src: "/images/brands/versident.jpeg", alt: "Versident" },
+    { src: "/images/brands/pherini.jpeg", alt: "Pherini" },
+    { src: "/images/brands/nature-reaction.jpeg", alt: "Nature Reaction" },
+    { src: "/images/brands/hassya-premiere.jpeg", alt: "Hassya Premiere" },
+    { src: "/images/brands/eloni.jpeg", alt: "Eloni" },
+    { src: "/images/brands/umyka.jpeg", alt: "Umyka Beauty Glow" },
+    { src: "/images/brands/djunichol.jpeg", alt: "Djunichol Skincare" },
+    { src: "/images/brands/art-glow.jpeg", alt: "Art Glow" },
+    { src: "/images/brands/barmen.jpeg", alt: "Barmen" },
+    { src: "/images/brands/thipank.jpeg", alt: "Thipank" },
+    { src: "/images/brands/cloris-men.jpeg", alt: "Cloris Men" },
+    { src: "/images/brands/sakura-kanaai.jpeg", alt: "Sakura Kanaai" },
+    { src: "/images/brands/zammit.jpeg", alt: "Zammit" },
+    { src: "/images/brands/epelskin.jpeg", alt: "EpelSkin" },
+    { src: "/images/brands/ascha-beauty.jpeg", alt: "Ascha Beauty" },
+    { src: "/images/brands/dgekira.jpeg", alt: "D'Gekira Parfume" },
   ]
 
   const marqueeImages = [...brandImages, ...brandImages, ...brandImages]
