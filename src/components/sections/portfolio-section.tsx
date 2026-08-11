@@ -14,13 +14,21 @@ const fadeInUp = {
 
 export function PortfolioSection() {
   const brandImages = [
-    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-13-768x768.png",
-    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-768x768.jpg",
-    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-12-768x768.png",
-    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-11-768x768.png",
-    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-10-768x768.png",
-    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-9-768x768.png",
-    "https://harakaerfi.com/wp-content/uploads/2024/04/Desain-tanpa-judul-8-768x768.png",
+    { src: "/images/brands/nature-reaction.jpg", alt: "Nature Reaction" },
+    { src: "/images/brands/hassya-premiere.jpg", alt: "Hassya Premiere" },
+    { src: "/images/brands/eloni.jpg", alt: "Eloni" },
+    { src: "/images/brands/umyka.jpg", alt: "Umyka Beauty Glow" },
+    { src: "/images/brands/djunichol.jpg", alt: "Djunichol Skincare" },
+    { src: "/images/brands/art-glow.jpg", alt: "Art Glow" },
+    { src: "/images/brands/barmen.jpg", alt: "Barmen" },
+    { src: "/images/brands/thipank.jpg", alt: "Thipank" },
+    { src: "/images/brands/cloris-men.jpg", alt: "Cloris Men" },
+    { src: "/images/brands/sakura-kanaai.jpg", alt: "Sakura Kanaai Baby Pinkiss" },
+    { src: "/images/brands/ahel-skincare.jpg", alt: "Ahel Skincare" },
+    { src: "/images/brands/zammit.jpg", alt: "Zammit" },
+    { src: "/images/brands/epelskin.jpg", alt: "EpelSkin" },
+    { src: "/images/brands/ascha-beauty.jpg", alt: "Ascha Beauty" },
+    { src: "/images/brands/dgekira.jpg", alt: "D'Gekira Parfume" },
   ]
 
   const marqueeImages = [...brandImages, ...brandImages, ...brandImages]
@@ -54,15 +62,15 @@ export function PortfolioSection() {
         <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-cream-50 to-transparent z-10 pointer-events-none" />
 
         <div className="animate-marquee flex gap-6 items-center">
-          {marqueeImages.map((imgUrl, index) => (
+          {marqueeImages.map((brand, index) => (
             <div 
               key={index} 
               className="relative w-36 h-36 md:w-44 md:h-44 flex-shrink-0 bg-white border border-border/40 p-2.5 rounded-2xl shadow-sm hover:border-gold-warm/60 transition-all duration-300"
             >
               <img 
-                src={imgUrl} 
-                alt={`Brand Partner ${(index % brandImages.length) + 1}`}
-                className="w-full h-full object-cover rounded-xl grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-500 pointer-events-none"
+                src={brand.src} 
+                alt={brand.alt}
+                className="w-full h-full object-contain rounded-xl grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-500 pointer-events-none"
                 loading="lazy"
               />
             </div>
