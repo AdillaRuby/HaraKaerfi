@@ -30,7 +30,7 @@ export default function HomePage() {
         subtext="Mulai dari ide, formula, hingga produk siap dipasarkan — konsultasikan kebutuhan brand Anda bersama tim Haraka Erfi."
         primaryCTA={{
           label: "Konsultasi via WhatsApp →",
-          href: "https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Kosmetik",
+          href: "https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20siap%20memulai%20brand%20kosmetik%20saya%20bersama%20Haraka%20Erfi.%20Bisa%20mulai%20dari%20mana%3F",
         }}
       />
       <WhatsAppWidget />

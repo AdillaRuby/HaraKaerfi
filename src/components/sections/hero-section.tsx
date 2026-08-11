@@ -90,7 +90,7 @@ export function HeroSection() {
           >
             <Button variant="primary" size="lg" className="font-sans font-bold" asChild>
               <Link 
-                href="https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Kosmetik" 
+                href="https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20tertarik%20untuk%20memulai%20brand%20kosmetik%20sendiri.%20Bisa%20konsultasi%20gratis%3F"
                 target="_blank" 
                 rel="noopener noreferrer"
               >

@@ -115,7 +115,7 @@ export function ProcessSection() {
           </h3>
           <Button variant="primary" size="lg" className="font-sans font-bold" asChild>
             <Link 
-              href="https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Kosmetik" 
+              href="https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20sudah%20lihat%20prosedur%20maklonnya%20dan%20ingin%20mulai.%20Gimana%20langkah%20pertamanya%3F" 
               target="_blank" 
               rel="noopener noreferrer"
             >

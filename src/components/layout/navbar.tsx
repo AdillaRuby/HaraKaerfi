@@ -62,7 +62,7 @@ export function Navbar() {
           {/* CTA */}
           <div className="hidden lg:block">
             <Link
-              href="https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Kosmetik"
+              href="https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20ingin%20konsultasi%20maklon%20kosmetik.%20Bisa%20bantu%20saya%3F"
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
@@ -110,7 +110,7 @@ export function Navbar() {
 
             <div className="pt-6 mt-auto border-t border-cream-50/10">
               <Link
-                href="https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Kosmetik"
+                href="https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20ingin%20konsultasi%20maklon%20kosmetik.%20Bisa%20bantu%20saya%3F"
                 onClick={() => setMobileMenuOpen(false)}
                 target="_blank"
                 rel="noopener noreferrer"

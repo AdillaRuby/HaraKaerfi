@@ -3,7 +3,7 @@
 import Link from "next/link"
 
 export function WhatsAppWidget() {
-  const waUrl = "https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Kosmetik"
+  const waUrl = "https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20butuh%20info%20seputar%20maklon%20kosmetik%20di%20Haraka%20Erfi.%20Bisa%20bantu%3F"
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex items-center group">

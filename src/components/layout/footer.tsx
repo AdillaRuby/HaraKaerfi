@@ -68,7 +68,7 @@ export function Footer() {
                 <p>
                   <span className="font-mono text-[10px] text-gold-pale block uppercase tracking-widest mb-0.5">R&amp;D Product</span>
                   <a
-                    href="https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20Kosmetik"
+                    href="https://wa.me/6283137030656?text=Hallo%20Admin%20R%26D%2C%20saya%20ingin%20konsultasi%20formula%20produk%20kosmetik.%20Bisa%20dibantu%3F"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-cream-50 transition-colors"
