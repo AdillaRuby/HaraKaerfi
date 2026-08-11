@@ -16,7 +16,7 @@ export function Footer() {
                 alt="PT Haraka Erfi Kosmetindo Abadi"
                 width={140}
                 height={56}
-                className="h-12 w-auto object-contain brightness-0 invert"
+                className="h-12 w-auto object-contain"
               />
             </Link>
             <p className="text-sm md:text-[15px] text-ink-300 max-w-md leading-relaxed">
