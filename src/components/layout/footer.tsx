@@ -1,5 +1,4 @@
 import Link from "next/link"
-import Image from "next/image"
 
 export function Footer() {
   return (
@@ -10,14 +9,8 @@ export function Footer() {
           
           {/* Brand Section */}
           <div className="lg:col-span-5 space-y-5">
-            <Link href="/">
-              <Image
-                src="/images/logo-harakaerfi.jpg"
-                alt="PT Haraka Erfi Kosmetindo Abadi"
-                width={140}
-                height={56}
-                className="h-12 w-auto object-contain"
-              />
+            <Link href="/" className="inline-block text-xl font-sans font-bold tracking-tight text-cream-50">
+              Haraka Erfi
             </Link>
             <p className="text-sm md:text-[15px] text-ink-300 max-w-md leading-relaxed">
               PT Haraka Erfi adalah Unit Usaha dari Hakara Manufacturing. Kami Manajemen PT Haraka siap memberikan pelayanan terbaik dengan jaminan kepuasan pelanggan secara optimal.
@@ -66,9 +59,9 @@ export function Footer() {
               </div>
               <div className="space-y-2">
                 <p>
-                  <span className="font-mono text-[10px] text-gold-pale block uppercase tracking-widest mb-0.5">R&amp;D Product</span>
+                  <span className="font-mono text-[10px] text-gold-pale block uppercase tracking-widest mb-0.5">Customer Service</span>
                   <a
-                    href="https://wa.me/6283137030656?text=Hallo%20Admin%20R%26D%2C%20saya%20ingin%20konsultasi%20formula%20produk%20kosmetik.%20Bisa%20dibantu%3F"
+                    href="https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20Haraka%20Erfi.%20Bisa%20dibantu%3F"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-cream-50 transition-colors"
