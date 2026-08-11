@@ -10,6 +10,7 @@ import { ProcessSection } from "@/components/sections/process-section"
 import { FAQSection } from "@/components/sections/faq-section"
 import { CTABand } from "@/components/sections/cta-band"
 import { WhatsAppWidget } from "@/components/ui"
+import { SocialProofToast } from "@/components/ui/social-proof-toast"
 
 export default function HomePage() {
   return (
@@ -34,6 +35,7 @@ export default function HomePage() {
         }}
       />
       <WhatsAppWidget />
+      <SocialProofToast />
     </main>
   )
 }
