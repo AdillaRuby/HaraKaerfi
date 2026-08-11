@@ -27,6 +27,7 @@ export function PortfolioSection() {
     { src: "/images/brands/thipank.jpeg", alt: "Thipank" },
     { src: "/images/brands/cloris-men.jpeg", alt: "Cloris Men" },
     { src: "/images/brands/sakura-kanaai.jpeg", alt: "Sakura Kanaai" },
+    { src: "/images/brands/ahel-skincare.jpeg", alt: "Ahel Skincare" },
     { src: "/images/brands/zammit.jpeg", alt: "Zammit" },
     { src: "/images/brands/epelskin.jpeg", alt: "EpelSkin" },
     { src: "/images/brands/ascha-beauty.jpeg", alt: "Ascha Beauty" },
@@ -72,7 +73,7 @@ export function PortfolioSection() {
               <img 
                 src={brand.src} 
                 alt={brand.alt}
-                className="w-full h-full object-contain rounded-xl grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-500 pointer-events-none"
+                className="w-full h-full object-contain rounded-xl transition-all duration-500 pointer-events-none"
                 loading="lazy"
               />
             </div>
