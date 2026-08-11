@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 
 export function Footer() {
   return (
@@ -9,8 +10,14 @@ export function Footer() {
           
           {/* Brand Section */}
           <div className="lg:col-span-5 space-y-5">
-            <Link href="/" className="inline-block text-xl font-sans font-bold tracking-tight text-cream-50">
-              Haraka Erfi
+            <Link href="/" className="inline-block">
+              <Image
+                src="/images/logo-harakaerfi.jpg"
+                alt="PT Haraka Erfi Kosmetindo Abadi"
+                width={140}
+                height={56}
+                className="h-12 w-auto object-contain"
+              />
             </Link>
             <p className="text-sm md:text-[15px] text-ink-300 max-w-md leading-relaxed">
               PT Haraka Erfi adalah Unit Usaha dari Hakara Manufacturing. Kami Manajemen PT Haraka siap memberikan pelayanan terbaik dengan jaminan kepuasan pelanggan secara optimal.
