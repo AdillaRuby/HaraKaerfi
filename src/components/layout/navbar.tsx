@@ -5,6 +5,7 @@ import { useScrolled } from "@/hooks/use-scrolled"
 import { cn } from "@/lib/utils"
 import { Menu, X } from "lucide-react"
 import { useState } from "react"
+import { Logo } from "@/components/ui/logo"
 
 const navLinks = [
   { label: "Tentang", href: "/#tentang" },
@@ -31,14 +32,12 @@ export function Navbar() {
       >
         <div className="container-default flex h-16 md:h-[72px] items-center justify-between">
           {/* Logo */}
-          <Link
-            href="/"
-            className={cn(
-              "text-lg md:text-xl font-sans font-bold tracking-tight transition-colors",
-              scrolled ? "text-navy" : "text-cream-50"
-            )}
-          >
-            Haraka Erfi
+          <Link href="/" className="flex items-center">
+            <Logo 
+              variant={scrolled ? "dark" : "white"}
+              size="md"
+              className="transition-all duration-300"
+            />
           </Link>
 
           {/* Desktop Navigation */}
