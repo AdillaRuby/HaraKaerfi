@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
 import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google"
+import { Suspense } from "react"
 import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
+import { FacebookPixel } from "@/components/ui/facebook-pixel"
 import "@/styles/globals.css"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -67,6 +69,9 @@ export default function RootLayout({
     <html lang="id" className={`${plusJakartaSans.variable} ${playfairDisplay.variable}`}>
       <body>
         <ScrollProgress />
+        <Suspense fallback={null}>
+          <FacebookPixel />
+        </Suspense>
         <Navbar />
         {children}
         <Footer />
