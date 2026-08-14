@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { trackWhatsAppClick } from "@/lib/facebook-pixel"
 
 export function WhatsAppWidget() {
   const waUrl = "https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20butuh%20info%20seputar%20maklon%20kosmetik%20di%20Haraka%20Erfi.%20Bisa%20bantu%3F"
@@ -17,6 +18,7 @@ export function WhatsAppWidget() {
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackWhatsAppClick('whatsapp-widget')}
         className="w-14 h-14 bg-[#25D366] hover:bg-[#128C7E] text-white flex items-center justify-center rounded-full shadow-lg transition-transform duration-300 hover:scale-110 active:scale-95"
         aria-label="Hubungi Haraka Erfi melalui WhatsApp"
       >

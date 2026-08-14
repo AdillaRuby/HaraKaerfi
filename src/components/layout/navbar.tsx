@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import { Menu, X } from "lucide-react"
 import { useState } from "react"
 import { Logo } from "@/components/ui/logo"
+import { trackWhatsAppClick } from "@/lib/facebook-pixel"
 
 const navLinks = [
   { label: "Tentang", href: "/#tentang" },
@@ -64,6 +65,7 @@ export function Navbar() {
               href="https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20ingin%20konsultasi%20maklon%20kosmetik.%20Bisa%20bantu%20saya%3F"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('navbar-desktop')}
               className={cn(
                 "inline-flex items-center gap-1.5 h-10 px-5 text-[13px] font-sans font-bold rounded-lg transition-all duration-200",
                 scrolled
@@ -110,7 +112,10 @@ export function Navbar() {
             <div className="pt-6 mt-auto border-t border-cream-50/10">
               <Link
                 href="https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20ingin%20konsultasi%20maklon%20kosmetik.%20Bisa%20bantu%20saya%3F"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => {
+                  setMobileMenuOpen(false)
+                  trackWhatsAppClick('navbar-mobile')
+                }}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full h-14 bg-gold-warm text-navy font-sans font-bold text-base rounded-lg transition-colors hover:bg-gold-deep hover:text-white"
