@@ -24,7 +24,8 @@ export function CapabilitiesSection() {
     {
       title: "Pengembangan Formula & Sampel",
       description: "Pengembangan formulasi sampel oleh tim R&D profesional, disesuaikan dengan bahan aktif, aroma, dan tekstur keinginan Anda.",
-      image: "/images/formula-sampel.jpg",    },
+      image: "/images/formula-sampel.jpg",
+    },
     {
       title: "Konsep & Desain Produk",
       description: "Layanan desain logo, kemasan produk, dan konsep branding eksklusif dari A-Z untuk memastikan brand Anda tampil menonjol.",
@@ -33,12 +34,14 @@ export function CapabilitiesSection() {
     {
       title: "Solusi Kemasan & Sourcing",
       description: "Konsultasi desain packaging dan sourcing kemasan berkualitas tinggi sesuai konsep produk impian Anda.",
-      image: "/images/pabrik-produksi.jpg",
+      image: "/images/kemasan-sourcing.jpg",
     },
     {
       title: "Manufaktur CPKB & QC Ketat",
       description: "Seluruh produk diproduksi di pabrik berstandar CPKB (Cara Pembuatan Kosmetik yang Baik) dengan Quality Control ketat.",
-      image: "/images/manufaktur-cpkb.jpg",
+      image: "/images/pabrik-produksi.jpg",
+    },
+  ]
 
   return (
     <section id="layanan" className="section-padding-y bg-cream scroll-mt-16 overflow-hidden">
