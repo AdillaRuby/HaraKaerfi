@@ -31,7 +31,7 @@ export function HeroSection() {
         className="absolute inset-0 bg-cover bg-center lg:bg-right transition-transform duration-1000"
         style={{
           backgroundImage:
-            "url('https://harakaerfi.com/wp-content/uploads/2025/02/IMG_4613-scaled.jpg')",
+            "url('/images/hero-bg.jpg')",
         }}
       />
       

@@ -82,7 +82,7 @@ export function IntroSection() {
             <div className="space-y-3">
               <div className="relative aspect-[4/3] overflow-hidden bg-cream-200 rounded-2xl shadow-sm">
                 <img
-                  src="https://harakaerfi.com/wp-content/uploads/2024/04/IMG-20230215-WA0000.jpg"
+                  src="/images/pabrik-parfum-1.jpg"
                   alt="Laboratorium R&D PT Haraka Erfi"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"
@@ -90,7 +90,7 @@ export function IntroSection() {
               </div>
               <div className="relative aspect-square overflow-hidden bg-cream-200 rounded-2xl shadow-sm">
                 <img
-                  src="https://harakaerfi.com/wp-content/uploads/2024/04/IMG-20230215-WA0001.jpg"
+                  src="/images/pabrik-parfum-2.jpg"
                   alt="Mesin pengisian kosmetik"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"
@@ -100,7 +100,7 @@ export function IntroSection() {
             <div className="space-y-3 pt-8">
               <div className="relative aspect-square overflow-hidden bg-cream-200 rounded-2xl shadow-sm">
                 <img
-                  src="https://harakaerfi.com/wp-content/uploads/2024/04/IMG-20230215-WA0002.jpg"
+                  src="/images/pabrik-produksi.jpg"
                   alt="Mesin pengemasan produk"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"
@@ -108,8 +108,8 @@ export function IntroSection() {
               </div>
               <div className="relative aspect-[4/3] overflow-hidden bg-cream-200 rounded-2xl shadow-sm">
                 <img
-                  src="https://harakaerfi.com/wp-content/uploads/2024/04/motor-17-scaled.jpg"
-                  alt="Armada pengiriman PT Haraka Erfi"
+                  src="/images/konsep-desain.jpg"
+                  alt="Produk kosmetik Haraka Erfi"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"
                 />

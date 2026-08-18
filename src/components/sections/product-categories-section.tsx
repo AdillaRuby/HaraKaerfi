@@ -25,25 +25,25 @@ export function ProductCategoriesSection() {
     {
       name: "Skincare",
       description: "Cleanser, Toner, Serum, Moisturizer, Sunscreen, Masker, Essence",
-      image: "https://harakaerfi.com/wp-content/uploads/2024/04/Skincare@300x-100-1024x1024.jpg",
+      image: "/images/product-skincare.jpg",
       href: "https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20tertarik%20maklon%20produk%20Skincare%20di%20Haraka%20Erfi.%20Berapa%20MOQ-nya%20dan%20apa%20saja%20yang%20bisa%20dibuat%3F",
     },
     {
       name: "Bodycare", 
       description: "Body Lotion, Body Scrub, Hand Cream, Body Wash, Body Butter",
-      image: "https://harakaerfi.com/wp-content/uploads/2024/04/Body-Care-@300x-100-1024x1024.jpg",
+      image: "/images/product-bodycare.jpg",
       href: "https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20tertarik%20maklon%20produk%20Body%20Care%20di%20Haraka%20Erfi.%20Berapa%20MOQ-nya%20dan%20apa%20saja%20yang%20bisa%20dibuat%3F",
     },
     {
       name: "Parfume",
       description: "Eau de Parfum, Eau de Toilette, Body Mist, Cologne, Scented Spray",
-      image: "https://harakaerfi.com/wp-content/uploads/2024/04/Parfume@300x-100-1024x1024.jpg",
+      image: "/images/pabrik-parfum-1.jpg",
       href: "https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20tertarik%20maklon%20produk%20Parfum%20di%20Haraka%20Erfi.%20Berapa%20MOQ-nya%20dan%20apa%20saja%20varian%20yang%20tersedia%3F",
     },
     {
       name: "Haircare",
       description: "Shampoo, Conditioner, Hair Serum, Hair Mask, Hair Tonic, Hair Oil",
-      image: "https://harakaerfi.com/wp-content/uploads/2024/04/Haircare@300x-100-1024x1024.jpg",
+      image: "/images/product-haircare.jpg",
       href: "https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20tertarik%20maklon%20produk%20Hair%20Care%20di%20Haraka%20Erfi.%20Berapa%20MOQ-nya%20dan%20apa%20saja%20yang%20bisa%20dibuat%3F",
     },
   ]
