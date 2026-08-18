@@ -31,7 +31,7 @@ export function HeroSection() {
         className="absolute inset-0 bg-cover bg-center lg:bg-right transition-transform duration-1000"
         style={{
           backgroundImage:
-            "url('/images/hero-bg.jpg')",
+            "url('/images/pabrik-parfum-1.jpg')",
         }}
       />
       
