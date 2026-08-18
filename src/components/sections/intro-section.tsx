@@ -108,7 +108,7 @@ export function IntroSection() {
               </div>
               <div className="relative aspect-[4/3] overflow-hidden bg-cream-200 rounded-2xl shadow-sm">
                 <img
-                  src="/images/konsep-desain.jpg"
+                  src="/images/manufaktur-cpkb.jpg"
                   alt="Produk kosmetik Haraka Erfi"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"
