@@ -24,7 +24,7 @@ export function CapabilitiesSection() {
     {
       title: "Pengembangan Formula & Sampel",
       description: "Pengembangan formulasi sampel oleh tim R&D profesional, disesuaikan dengan bahan aktif, aroma, dan tekstur keinginan Anda.",
-      image: "https://harakaerfi.com/wp-content/uploads/elementor/thumbs/ASSET-PRODUK-scaled-qm742n21d2h73muhc5hlzuxknl5qmxycbqvm9oqrzc.jpg",
+      image: "/images/manufaktur-cpkb.jpg",
     },
     {
       title: "Konsep & Desain Produk",
@@ -34,7 +34,7 @@ export function CapabilitiesSection() {
     {
       title: "Solusi Kemasan & Sourcing",
       description: "Konsultasi desain packaging dan sourcing kemasan berkualitas tinggi sesuai konsep produk impian Anda.",
-      image: "https://harakaerfi.com/wp-content/uploads/elementor/thumbs/containers-arrangement-high-angle-scaled-qm74ejofxiry5tjvtarhkurrjah44x7xyod13v3960.jpg",
+      image: "/images/konsep-desain.jpg",
     },
     {
       title: "Manufaktur CPKB & QC Ketat",
