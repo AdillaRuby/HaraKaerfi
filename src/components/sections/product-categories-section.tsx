@@ -26,7 +26,6 @@ export function ProductCategoriesSection() {
       name: "Skincare",
       description: "Cleanser, Toner, Serum, Moisturizer, Sunscreen, Masker, Essence",
       image: "/images/product-skincare.jpg",
-      href: "https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20tertarik%20maklon%20produk%20Skincare%20di%20Haraka%20Erfi.%20Berapa%20MOQ-nya%20dan%20apa%20saja%20yang%20bisa%20dibuat%3F",
     },
     {
       name: "Bodycare", 
@@ -37,7 +36,7 @@ export function ProductCategoriesSection() {
     {
       name: "Parfume",
       description: "Eau de Parfum, Eau de Toilette, Body Mist, Cologne, Scented Spray",
-      image: "/images/pabrik-parfum-1.jpg",
+      image: "/images/product-parfume.jpg",
       href: "https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20tertarik%20maklon%20produk%20Parfum%20di%20Haraka%20Erfi.%20Berapa%20MOQ-nya%20dan%20apa%20saja%20varian%20yang%20tersedia%3F",
     },
     {
