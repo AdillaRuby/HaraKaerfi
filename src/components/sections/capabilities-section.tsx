@@ -24,7 +24,7 @@ export function CapabilitiesSection() {
     {
       title: "Pengembangan Formula & Sampel",
       description: "Pengembangan formulasi sampel oleh tim R&D profesional, disesuaikan dengan bahan aktif, aroma, dan tekstur keinginan Anda.",
-      image: "/images/manufaktur-cpkb.jpg",
+      image: "/images/formula-sampel.jpg",
     },
     {
       title: "Konsep & Desain Produk",
@@ -34,7 +34,7 @@ export function CapabilitiesSection() {
     {
       title: "Solusi Kemasan & Sourcing",
       description: "Konsultasi desain packaging dan sourcing kemasan berkualitas tinggi sesuai konsep produk impian Anda.",
-      image: "/images/konsep-desain.jpg",
+      image: "/images/kemasan-sourcing.jpg",
     },
     {
       title: "Manufaktur CPKB & QC Ketat",
