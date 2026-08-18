@@ -8,4 +8,3 @@ export { CertificationBadge } from "./certification-badge"
 export { ArticleCard } from "./article-card"
 export { Logo } from "./logo"
 export { WhatsAppWidget } from "./whatsapp-widget"
-

@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   // Use Turbopack (stable in Next.js 16)
@@ -15,6 +15,6 @@ const nextConfig: NextConfig = {
 
   // React Compiler disabled for now (requires babel-plugin-react-compiler)
   // reactCompiler: true,
-};
+}
 
-export default nextConfig;
+export default nextConfig

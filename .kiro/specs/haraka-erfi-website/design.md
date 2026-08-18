@@ -20,12 +20,14 @@ The document is structured in nine parts: Strategic Audit → Information Archit
 Based on analysis of typical Indonesian cosmetic contract manufacturing (maklon) websites, Haraka Erfi's current site likely suffers from the following:
 
 **Navigation & Information Architecture**
+
 - Flat, unstructured navigation with no clear hierarchy between pages
 - Missing "Start Here" journey for first-time visitors unfamiliar with the maklon concept
 - No progressive disclosure — everything crammed into one scroll or a shallow sitemap
 - Internal search absent; finding specific services requires browsing
 
 **Visual Design**
+
 - Overuse of gradients, drop shadows, and border radii that read as "generic WordPress 2018"
 - Inconsistent type scale — multiple font families used without system logic
 - Hero sections with stock imagery (unrelated to actual facility or product)
@@ -33,11 +35,11 @@ Based on analysis of typical Indonesian cosmetic contract manufacturing (maklon)
 - No white space discipline; content packed to edges
 
 **Trust & Credibility**
+
 - Certifications (BPOM, CPKB, ISO 22716, Halal) buried or listed as plain text
 - No visual evidence of facility quality (factory tour, lab photos, cleanroom imagery)
 - Missing social proof: no client logos, testimonials, or case studies
 - Generic "About Us" page with company history only, no team or faces
-
 
 ### 2. Content Hierarchy Problems
 
@@ -69,7 +71,6 @@ Based on analysis of typical Indonesian cosmetic contract manufacturing (maklon)
 - No urgency or specificity in CTAs ("Hubungi Kami" with no context)
 - Long quote process not explained — buyers leave without initiating
 - No FAQ for the most common objections (MOQ, timeline, BPOM registration support)
-
 
 ### 6. Content to Preserve
 
@@ -108,7 +109,6 @@ Based on analysis of typical Indonesian cosmetic contract manufacturing (maklon)
 - **FAQ** — 10–15 specific, honest answers to the questions buyers actually ask
 - **Consultation Booking** — embedded Calendly or custom form for qualified lead capture
 
-
 ---
 
 ## Part II — Information Architecture
@@ -141,42 +141,43 @@ Five primary navigation items are defined: Services, Capabilities, Process, Port
 
 #### Structural Decisions and Rationale
 
-| # | Decision | Resolution | Rationale |
-|---|---|---|---|
-| 1 | "Products" as top-level page | **Rejected — merged into `/capabilities`** | Haraka Erfi sells manufacturing services, not retail products. A `/products` route implies e-commerce and confuses visitor intent. Product categories (skincare, haircare, bodycare, makeup) are surfaced as filterable dimensions on the Capabilities page. |
-| 2 | "Certifications" as standalone page | **Rejected — distributed** | Certifications are a trust signal, not a destination. They appear in the Trust Strip (homepage), as a module within `/capabilities`, and in full detail at `/tentang/sertifikasi`. Standalone cert pages produce thin content and do not serve any user intent. |
-| 3 | `/fasilitas` as standalone vs. merged into `/tentang` | **Standalone retained** | The facility is Haraka Erfi's single most powerful trust asset. Merging it into About buries it. A dedicated URL enables direct deep-linking from Google Images, Instagram, and "pabrik kosmetik GMP Indonesia" search intent. Serves a distinct audience segment (quality-auditing prospects). |
-| 4 | `/faq` standalone vs. distributed | **Standalone retained + distributed** | A dedicated `/faq` URL enables FAQ schema markup and aggregates all objection-handling content. FAQ items are also embedded inline on `/proses` (timeline/process questions) and `/kontak` (consultation questions). |
-| 5 | `/capabilities` rename for SEO | **Retained as `/capabilities`** | The existing slug communicates correct intent for B2B discovery. Renaming to `/manufacturing` risks breaking any existing indexed URLs and does not resolve a clear SEO gap — "cosmetic manufacturing Indonesia" is best targeted via the homepage and service pages. `/capabilities` is restructured internally to cover product categories, formulation technology, MOQ/capacity data, and certifications matrix. |
+| #   | Decision                                              | Resolution                                 | Rationale                                                                                                                                                                                                                                                                                                                                                                                                           |
+| --- | ----------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | "Products" as top-level page                          | **Rejected — merged into `/capabilities`** | Haraka Erfi sells manufacturing services, not retail products. A `/products` route implies e-commerce and confuses visitor intent. Product categories (skincare, haircare, bodycare, makeup) are surfaced as filterable dimensions on the Capabilities page.                                                                                                                                                        |
+| 2   | "Certifications" as standalone page                   | **Rejected — distributed**                 | Certifications are a trust signal, not a destination. They appear in the Trust Strip (homepage), as a module within `/capabilities`, and in full detail at `/tentang/sertifikasi`. Standalone cert pages produce thin content and do not serve any user intent.                                                                                                                                                     |
+| 3   | `/fasilitas` as standalone vs. merged into `/tentang` | **Standalone retained**                    | The facility is Haraka Erfi's single most powerful trust asset. Merging it into About buries it. A dedicated URL enables direct deep-linking from Google Images, Instagram, and "pabrik kosmetik GMP Indonesia" search intent. Serves a distinct audience segment (quality-auditing prospects).                                                                                                                     |
+| 4   | `/faq` standalone vs. distributed                     | **Standalone retained + distributed**      | A dedicated `/faq` URL enables FAQ schema markup and aggregates all objection-handling content. FAQ items are also embedded inline on `/proses` (timeline/process questions) and `/kontak` (consultation questions).                                                                                                                                                                                                |
+| 5   | `/capabilities` rename for SEO                        | **Retained as `/capabilities`**            | The existing slug communicates correct intent for B2B discovery. Renaming to `/manufacturing` risks breaking any existing indexed URLs and does not resolve a clear SEO gap — "cosmetic manufacturing Indonesia" is best targeted via the homepage and service pages. `/capabilities` is restructured internally to cover product categories, formulation technology, MOQ/capacity data, and certifications matrix. |
 
 ---
 
 #### Final Sitemap — Full Route Table
 
-| Route | Purpose | Render Type | CMS Content Type | Nav Priority |
-|---|---|---|---|---|
-| `/` | Homepage: value prop, credibility, conversion | SSR | Page (global settings), Service, CaseStudy, JournalArticle | — |
-| `/services` | Services hub: routing layer to service sub-pages | Static | Service (all) | Primary nav |
-| `/services/formulasi-custom` | Custom formula development detail | ISR | Service (slug) | Secondary |
-| `/services/private-label` | Ready-to-brand formula detail | ISR | Service (slug) | Secondary |
-| `/services/kemasan` | Packaging design & sourcing detail | ISR | Service (slug) | Secondary |
-| `/services/regulasi` | BPOM & Halal registration support detail | ISR | Service (slug) | Secondary |
-| `/capabilities` | Technical reference: scope, MOQ, certifications, capacity | Static | Certification (all), GalleryImage | Primary nav |
-| `/capabilities/manufacturing` | Filterable product category deep-dive | Static | Certification, GalleryImage | Secondary |
-| `/proses` | How It Works: 4-step process, timeline, Calendly booking | Static | FAQItem (category: process) | Primary nav |
-| `/portofolio` | Portfolio hub: case study grid, filter by category | ISR | CaseStudy (all) | Primary nav |
-| `/portofolio/[client-slug]` | Individual case study: brand story, outcome | ISR | CaseStudy (slug) | Utility |
-| `/fasilitas` | Facility showcase: photography, area descriptions, visit CTA | Static | GalleryImage (all) | Footer nav |
-| `/tentang` | About hub: company story, philosophy, sub-page links | Static | TeamMember, Certification | Primary nav |
-| `/tentang/filosofi` | Manufacturing philosophy essay | Static | Page (static content) | Secondary |
-| `/tentang/tim` | Team profiles | Static | TeamMember (all) | Secondary |
-| `/tentang/sertifikasi` | Full certification detail | ISR | Certification (all) | Secondary |
-| `/jurnal` | Knowledge hub: article grid, lead magnet | ISR | JournalArticle (all) | Footer nav |
-| `/jurnal/[article-slug]` | Individual article | ISR | JournalArticle (slug) | Utility |
-| `/faq` | FAQ: objection handling, FAQ schema | Static | FAQItem (all) | Footer nav |
-| `/kontak` | Contact & Consultation: Calendly, form, map | Static | — | CTA pill |
+| Route                         | Purpose                                                      | Render Type | CMS Content Type                                           | Nav Priority |
+| ----------------------------- | ------------------------------------------------------------ | ----------- | ---------------------------------------------------------- | ------------ |
+| `/`                           | Homepage: value prop, credibility, conversion                | SSR         | Page (global settings), Service, CaseStudy, JournalArticle | —            |
+| `/services`                   | Services hub: routing layer to service sub-pages             | Static      | Service (all)                                              | Primary nav  |
+| `/services/formulasi-custom`  | Custom formula development detail                            | ISR         | Service (slug)                                             | Secondary    |
+| `/services/private-label`     | Ready-to-brand formula detail                                | ISR         | Service (slug)                                             | Secondary    |
+| `/services/kemasan`           | Packaging design & sourcing detail                           | ISR         | Service (slug)                                             | Secondary    |
+| `/services/regulasi`          | BPOM & Halal registration support detail                     | ISR         | Service (slug)                                             | Secondary    |
+| `/capabilities`               | Technical reference: scope, MOQ, certifications, capacity    | Static      | Certification (all), GalleryImage                          | Primary nav  |
+| `/capabilities/manufacturing` | Filterable product category deep-dive                        | Static      | Certification, GalleryImage                                | Secondary    |
+| `/proses`                     | How It Works: 4-step process, timeline, Calendly booking     | Static      | FAQItem (category: process)                                | Primary nav  |
+| `/portofolio`                 | Portfolio hub: case study grid, filter by category           | ISR         | CaseStudy (all)                                            | Primary nav  |
+| `/portofolio/[client-slug]`   | Individual case study: brand story, outcome                  | ISR         | CaseStudy (slug)                                           | Utility      |
+| `/fasilitas`                  | Facility showcase: photography, area descriptions, visit CTA | Static      | GalleryImage (all)                                         | Footer nav   |
+| `/tentang`                    | About hub: company story, philosophy, sub-page links         | Static      | TeamMember, Certification                                  | Primary nav  |
+| `/tentang/filosofi`           | Manufacturing philosophy essay                               | Static      | Page (static content)                                      | Secondary    |
+| `/tentang/tim`                | Team profiles                                                | Static      | TeamMember (all)                                           | Secondary    |
+| `/tentang/sertifikasi`        | Full certification detail                                    | ISR         | Certification (all)                                        | Secondary    |
+| `/jurnal`                     | Knowledge hub: article grid, lead magnet                     | ISR         | JournalArticle (all)                                       | Footer nav   |
+| `/jurnal/[article-slug]`      | Individual article                                           | ISR         | JournalArticle (slug)                                      | Utility      |
+| `/faq`                        | FAQ: objection handling, FAQ schema                          | Static      | FAQItem (all)                                              | Footer nav   |
+| `/kontak`                     | Contact & Consultation: Calendly, form, map                  | Static      | —                                                          | CTA pill     |
 
 **Render type definitions**:
+
 - **SSR** (Server-Side Rendering): Fetches fresh data on every request. Used on Homepage to ensure stats and featured content are always current.
 - **ISR** (Incremental Static Regeneration): Builds static HTML, revalidates on a schedule (recommended: 60s for case studies, 300s for journal). Best for CMS-driven content.
 - **Static**: No dynamic data. Built at compile time. Used for pages where content is either hardcoded or managed via config files.
@@ -187,31 +188,31 @@ Five primary navigation items are defined: Services, Capabilities, Process, Port
 
 **Dynamic route templates**: `/portofolio/[client-slug]` and `/jurnal/[article-slug]` are CMS-driven with ISR. `getStaticPaths` with `fallback: 'blocking'` for both.
 
-
 ### 11. Homepage Section Architecture (Production-Ready)
 
 The homepage section order is determined by conversion logic. Each section has a single defined job. Sections are ordered by the trust-building sequence a first-time visitor needs: **identity → credibility → capability → service → differentiation → process → proof → categorization → social proof → conversion**.
 
-| # | Section Name | Background Token | Primary Content | Primary CTA | Conversion Function | Internal Links FROM This Section |
-|---|---|---|---|---|---|---|
-| Nav | Navigation Bar | `cream-50` at 96% opacity (sticky) | Logo · Services · Capabilities · Proses · Portofolio · Tentang | "Mulai Konsultasi" (gold pill) → `/kontak` | Persistent access layer | All primary nav routes |
-| 1 | Hero | Full-bleed image + charcoal overlay | Eyebrow: "Cosmetic Contract Manufacturing · Indonesia" · H1: 2–3 lines DM Serif Display · Sub-headline: 1 benefit sentence | "Mulai Konsultasi" (primary, ink) | Anchor — communicates identity in ≤5s | `/kontak`, `/portofolio` |
-| 2 | Trust Strip | `cream-100` | Certification logos: BPOM · CPKB · ISO 22716 · Halal MUI · Separator · Stats: "Est. 20XX · 250+ Brand · 1.200+ Formula" | — | Immediate credibility — legitimacy before scroll decision | `/tentang/sertifikasi` (on cert logo hover) |
-| 3 | Capabilities Snapshot | `cream-50` | 3-stat grid: MOQ / Kapasitas / Lead Time · Certification badge row below | "Lihat Kapabilitas Lengkap →" | Evaluation — give evaluators hard numbers immediately | `/capabilities` |
-| 4 | Services Overview | `cream-100` | 4 service cards numbered 01–04: Formulasi Custom · Private Label · Kemasan · Regulasi · Each: title + 1-sentence + "Pelajari →" | Each card → respective `/services/[slug]` | Navigation — routes visitor to correct service sub-page | `/services/formulasi-custom`, `/services/private-label`, `/services/kemasan`, `/services/regulasi` |
-| 5 | Why Haraka Erfi | `cream-50` | 3–4 differentiator items: short bold claim + 2-sentence elaboration · "Formulasi Tersertifikasi · Dukungan Regulasi Penuh · Kapasitas Fleksibel · Tim Berpengalaman" | — | Evaluation — answers "why you vs. any other maklon?" | `/tentang`, `/capabilities` |
-| 6 | How It Works | `charcoal` (inverted) | 4-step horizontal rail: Konsultasi → Formulasi → Produksi → Peluncuran · Each step: number + label + 2–3 sentences | "Lihat Detail Proses →" | Confidence — reduces fear of the unknown | `/proses` |
-| 7 | Facility Visual Storytelling | `ink-900` (near-black) | Full-bleed asymmetric 3-image grid: lab · production floor · QC area | "Lihat Fasilitas Kami →" | Trust — visual proof of scale and quality | `/fasilitas` |
-| 8 | Product Categories | `cream-50` | 4 category tiles: Skincare · Haircare · Bodycare · Makeup · Each: category name + brief capability note + CTA | Each tile → `/capabilities/manufacturing?category=[x]` | Navigation — visitor self-identifies by product type | `/capabilities/manufacturing` |
-| 9 | Portfolio / Client Trust | `cream-100` | 1 featured case study (editorial layout: image + story + key metric) · Optional: client logo strip below | "Lihat Semua Portofolio →" | Proof — shows Haraka Erfi has launched real, successful brands | `/portofolio`, `/portofolio/[client-slug]` |
-| 10 | Philosophy Statement | `cream-50` | 2-column: editorial pull-quote (left) + ingredient/lab image (right) · Section label: "— Filosofi Kami" | "Tentang Kami →" | Engagement — emotional connection, differentiation from generics | `/tentang`, `/tentang/filosofi` |
-| 11 | From the Journal | `cream-100` | 3 article cards: thumbnail + category + title + date | "Lihat Semua Artikel →" | Nurture — captures visitors not yet ready to consult | `/jurnal`, `/jurnal/[article-slug]` |
-| 12 | Final Consultation CTA Band | `ink-900` (dark, full-width) | Eyebrow: "— Siap Memulai?" · Headline: "Bangun Brand Anda Bersama Kami" · Sub: free consultation promise | "Jadwalkan Konsultasi" (cream bg) + "Hubungi via WhatsApp →" (gold text link) | Convert — final opportunity for visitors who scrolled full page | `/kontak`, WhatsApp deep link |
-| Footer | Footer | `charcoal` | 4-column: Brand + social / Layanan / Perusahaan / Kontak · Bottom: copyright + privacy + terms | — | Utility + trust reinforcement | All site routes |
+| #      | Section Name                 | Background Token                    | Primary Content                                                                                                                                                      | Primary CTA                                                                   | Conversion Function                                              | Internal Links FROM This Section                                                                   |
+| ------ | ---------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Nav    | Navigation Bar               | `cream-50` at 96% opacity (sticky)  | Logo · Services · Capabilities · Proses · Portofolio · Tentang                                                                                                       | "Mulai Konsultasi" (gold pill) → `/kontak`                                    | Persistent access layer                                          | All primary nav routes                                                                             |
+| 1      | Hero                         | Full-bleed image + charcoal overlay | Eyebrow: "Cosmetic Contract Manufacturing · Indonesia" · H1: 2–3 lines DM Serif Display · Sub-headline: 1 benefit sentence                                           | "Mulai Konsultasi" (primary, ink)                                             | Anchor — communicates identity in ≤5s                            | `/kontak`, `/portofolio`                                                                           |
+| 2      | Trust Strip                  | `cream-100`                         | Certification logos: BPOM · CPKB · ISO 22716 · Halal MUI · Separator · Stats: "Est. 20XX · 250+ Brand · 1.200+ Formula"                                              | —                                                                             | Immediate credibility — legitimacy before scroll decision        | `/tentang/sertifikasi` (on cert logo hover)                                                        |
+| 3      | Capabilities Snapshot        | `cream-50`                          | 3-stat grid: MOQ / Kapasitas / Lead Time · Certification badge row below                                                                                             | "Lihat Kapabilitas Lengkap →"                                                 | Evaluation — give evaluators hard numbers immediately            | `/capabilities`                                                                                    |
+| 4      | Services Overview            | `cream-100`                         | 4 service cards numbered 01–04: Formulasi Custom · Private Label · Kemasan · Regulasi · Each: title + 1-sentence + "Pelajari →"                                      | Each card → respective `/services/[slug]`                                     | Navigation — routes visitor to correct service sub-page          | `/services/formulasi-custom`, `/services/private-label`, `/services/kemasan`, `/services/regulasi` |
+| 5      | Why Haraka Erfi              | `cream-50`                          | 3–4 differentiator items: short bold claim + 2-sentence elaboration · "Formulasi Tersertifikasi · Dukungan Regulasi Penuh · Kapasitas Fleksibel · Tim Berpengalaman" | —                                                                             | Evaluation — answers "why you vs. any other maklon?"             | `/tentang`, `/capabilities`                                                                        |
+| 6      | How It Works                 | `charcoal` (inverted)               | 4-step horizontal rail: Konsultasi → Formulasi → Produksi → Peluncuran · Each step: number + label + 2–3 sentences                                                   | "Lihat Detail Proses →"                                                       | Confidence — reduces fear of the unknown                         | `/proses`                                                                                          |
+| 7      | Facility Visual Storytelling | `ink-900` (near-black)              | Full-bleed asymmetric 3-image grid: lab · production floor · QC area                                                                                                 | "Lihat Fasilitas Kami →"                                                      | Trust — visual proof of scale and quality                        | `/fasilitas`                                                                                       |
+| 8      | Product Categories           | `cream-50`                          | 4 category tiles: Skincare · Haircare · Bodycare · Makeup · Each: category name + brief capability note + CTA                                                        | Each tile → `/capabilities/manufacturing?category=[x]`                        | Navigation — visitor self-identifies by product type             | `/capabilities/manufacturing`                                                                      |
+| 9      | Portfolio / Client Trust     | `cream-100`                         | 1 featured case study (editorial layout: image + story + key metric) · Optional: client logo strip below                                                             | "Lihat Semua Portofolio →"                                                    | Proof — shows Haraka Erfi has launched real, successful brands   | `/portofolio`, `/portofolio/[client-slug]`                                                         |
+| 10     | Philosophy Statement         | `cream-50`                          | 2-column: editorial pull-quote (left) + ingredient/lab image (right) · Section label: "— Filosofi Kami"                                                              | "Tentang Kami →"                                                              | Engagement — emotional connection, differentiation from generics | `/tentang`, `/tentang/filosofi`                                                                    |
+| 11     | From the Journal             | `cream-100`                         | 3 article cards: thumbnail + category + title + date                                                                                                                 | "Lihat Semua Artikel →"                                                       | Nurture — captures visitors not yet ready to consult             | `/jurnal`, `/jurnal/[article-slug]`                                                                |
+| 12     | Final Consultation CTA Band  | `ink-900` (dark, full-width)        | Eyebrow: "— Siap Memulai?" · Headline: "Bangun Brand Anda Bersama Kami" · Sub: free consultation promise                                                             | "Jadwalkan Konsultasi" (cream bg) + "Hubungi via WhatsApp →" (gold text link) | Convert — final opportunity for visitors who scrolled full page  | `/kontak`, WhatsApp deep link                                                                      |
+| Footer | Footer                       | `charcoal`                          | 4-column: Brand + social / Layanan / Perusahaan / Kontak · Bottom: copyright + privacy + terms                                                                       | —                                                                             | Utility + trust reinforcement                                    | All site routes                                                                                    |
 
 **Section count**: 12 content sections + persistent nav + footer = 14 distinct zones per page load.
 
 **Background alternation sequence** (prevents visual monotony):
+
 ```
 Nav         → cream-50 (sticky, semi-transparent)
 §1 Hero     → full-bleed image / charcoal overlay
@@ -230,6 +231,7 @@ Footer      → charcoal
 ```
 
 **Changes from previous §11 draft**:
+
 - Philosophy Statement moved from position 3 to position 10 — credibility and capability content takes priority over editorial brand content for first-time visitors
 - Capabilities Snapshot promoted to position 3 (immediately after Trust Strip) to give evaluators hard numbers before they commit to reading further
 - "Why Haraka Erfi" added as §5 (new section, not in previous draft) — directly addresses competitive differentiation after services are introduced
@@ -237,7 +239,6 @@ Footer      → charcoal
 - Section numbers re-ordered throughout to reflect the new priority sequence
 
 ---
-
 
 ---
 
@@ -269,6 +270,7 @@ graph TD
 ```
 
 **Technology Stack Recommendation**
+
 - **Framework**: Next.js 14+ (App Router, ISR for CMS pages)
 - **Styling**: Tailwind CSS v4 with design token CSS variables
 - **CMS**: Sanity.io (structured content, image pipeline, bilingual support)
@@ -277,7 +279,6 @@ graph TD
 - **Booking**: Calendly embedded widget (consultation scheduling)
 - **Analytics**: Vercel Analytics + PostHog (session replay, heatmaps)
 - **i18n**: next-intl (Indonesian primary, English secondary)
-
 
 ### 13. Responsive Breakpoints
 
@@ -335,7 +336,6 @@ graph LR
     FQP --> FAQ
 ```
 
-
 ## Components and Interfaces
 
 _Detailed component specifications are in Part VI (§26–29). The component library overview is in §15._
@@ -363,6 +363,7 @@ Layer 3 — Sections / Templates
 ```
 
 **Component design principles**:
+
 - No component accepts inline style overrides from parents — all variation through props
 - Every component has a default, hover, and focus state defined
 - Dark surface variants available for invert sections (white text on dark canvas)
@@ -370,17 +371,16 @@ Layer 3 — Sections / Templates
 
 ### 16. Integration Points
 
-| Integration | Purpose | Method |
-|---|---|---|
-| Sanity.io | CMS for pages, services, case studies, journal | GROQ API → `next-sanity` |
-| Calendly | Consultation booking widget | Script embed + Calendly Popup Widget |
-| Brevo (Sendinblue) | Form submission → transactional email | REST API via Next.js API route |
-| Google Tag Manager | Tag container for analytics and pixels | `<Script>` component in `layout.tsx` |
-| PostHog | Session recording, heatmaps, feature flags | PostHog JS SDK |
-| Vercel Analytics | Core Web Vitals, page views | `@vercel/analytics` component |
-| WhatsApp Business | Direct inquiry via floating button | `wa.me` deep link with pre-filled message |
-| Google Maps | Facility location embed on Contact page | `@vis.gl/react-google-maps` |
-
+| Integration        | Purpose                                        | Method                                    |
+| ------------------ | ---------------------------------------------- | ----------------------------------------- |
+| Sanity.io          | CMS for pages, services, case studies, journal | GROQ API → `next-sanity`                  |
+| Calendly           | Consultation booking widget                    | Script embed + Calendly Popup Widget      |
+| Brevo (Sendinblue) | Form submission → transactional email          | REST API via Next.js API route            |
+| Google Tag Manager | Tag container for analytics and pixels         | `<Script>` component in `layout.tsx`      |
+| PostHog            | Session recording, heatmaps, feature flags     | PostHog JS SDK                            |
+| Vercel Analytics   | Core Web Vitals, page views                    | `@vercel/analytics` component             |
+| WhatsApp Business  | Direct inquiry via floating button             | `wa.me` deep link with pre-filled message |
+| Google Maps        | Facility location embed on Contact page        | `@vis.gl/react-google-maps`               |
 
 ---
 
@@ -404,58 +404,58 @@ Structure:
 /* ================================================
    COLOR — Raw Palette
    ================================================ */
---color-cream-50:    #fdfcf7;   /* near-white page canvas */
---color-cream-100:   #f9f6ed;   /* section background alt */
---color-cream-200:   #f0ead8;   /* subtle surface, hover bg */
---color-ink-900:     #1a1917;   /* primary text */
---color-ink-700:     #3d3a35;   /* secondary text */
---color-ink-500:     #6b6560;   /* muted / caption text */
---color-ink-300:     #b5b0a8;   /* placeholder / disabled */
---color-ink-100:     #e8e4de;   /* hairline border */
---color-charcoal:    #2b2926;   /* dark surface bg */
---color-bone:        #d4cfc6;   /* mid-tone neutral */
---color-gold-warm:   #c9a96e;   /* primary accent */
---color-gold-deep:   #9e7a3d;   /* accent hover / pressed */
---color-gold-pale:   #ede0c4;   /* accent tint surface */
---color-white:       #ffffff;   /* pure white (inverted text) */
---color-error:       #c0392b;   /* form error */
---color-success:     #2d6a4f;   /* form success */
+--color-cream-50: #fdfcf7; /* near-white page canvas */
+--color-cream-100: #f9f6ed; /* section background alt */
+--color-cream-200: #f0ead8; /* subtle surface, hover bg */
+--color-ink-900: #1a1917; /* primary text */
+--color-ink-700: #3d3a35; /* secondary text */
+--color-ink-500: #6b6560; /* muted / caption text */
+--color-ink-300: #b5b0a8; /* placeholder / disabled */
+--color-ink-100: #e8e4de; /* hairline border */
+--color-charcoal: #2b2926; /* dark surface bg */
+--color-bone: #d4cfc6; /* mid-tone neutral */
+--color-gold-warm: #c9a96e; /* primary accent */
+--color-gold-deep: #9e7a3d; /* accent hover / pressed */
+--color-gold-pale: #ede0c4; /* accent tint surface */
+--color-white: #ffffff; /* pure white (inverted text) */
+--color-error: #c0392b; /* form error */
+--color-success: #2d6a4f; /* form success */
 
 /* ================================================
    COLOR — Semantic Aliases
    ================================================ */
---color-bg-page:          var(--color-cream-50);
---color-bg-alt:           var(--color-cream-100);
---color-bg-surface:       var(--color-cream-200);
---color-bg-dark:          var(--color-charcoal);
---color-text-primary:     var(--color-ink-900);
---color-text-secondary:   var(--color-ink-700);
---color-text-muted:       var(--color-ink-500);
---color-text-disabled:    var(--color-ink-300);
---color-text-inverted:    var(--color-white);
---color-border:           var(--color-ink-100);
---color-border-strong:    var(--color-bone);
---color-accent:           var(--color-gold-warm);
---color-accent-hover:     var(--color-gold-deep);
---color-accent-tint:      var(--color-gold-pale);
+--color-bg-page: var(--color-cream-50);
+--color-bg-alt: var(--color-cream-100);
+--color-bg-surface: var(--color-cream-200);
+--color-bg-dark: var(--color-charcoal);
+--color-text-primary: var(--color-ink-900);
+--color-text-secondary: var(--color-ink-700);
+--color-text-muted: var(--color-ink-500);
+--color-text-disabled: var(--color-ink-300);
+--color-text-inverted: var(--color-white);
+--color-border: var(--color-ink-100);
+--color-border-strong: var(--color-bone);
+--color-accent: var(--color-gold-warm);
+--color-accent-hover: var(--color-gold-deep);
+--color-accent-tint: var(--color-gold-pale);
 ```
-
 
 ### 18. Typography System
 
 #### Font Selection
 
-| Role | Typeface | Rationale |
-|---|---|---|
-| Display / Headline | **DM Serif Display** | High contrast, editorial weight, evokes premium print without being cold |
-| Body / UI | **DM Sans** | Same design family — effortlessly harmonious; modern grotesque, excellent legibility |
-| Mono (data/labels) | **DM Mono** | Consistent family; used for certification codes, spec tables |
+| Role               | Typeface             | Rationale                                                                            |
+| ------------------ | -------------------- | ------------------------------------------------------------------------------------ |
+| Display / Headline | **DM Serif Display** | High contrast, editorial weight, evokes premium print without being cold             |
+| Body / UI          | **DM Sans**          | Same design family — effortlessly harmonious; modern grotesque, excellent legibility |
+| Mono (data/labels) | **DM Mono**          | Consistent family; used for certification codes, spec tables                         |
 
 All three fonts are in the same DM superfamily (Colophon Foundry / Google Fonts), ensuring optical coherence without manual tuning.
 
 **Google Fonts import**:
+
 ```css
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap");
 ```
 
 #### Type Scale (px / rem)
@@ -481,6 +481,7 @@ Token               Size          Line Height   Letter Spacing   Font
 ```
 
 **Fluid type (CSS clamp examples)**:
+
 ```css
 --type-display-xl: clamp(2.5rem, 5vw + 1rem, 4.5rem);
 --type-display-lg: clamp(2rem, 4vw + 0.75rem, 3.5rem);
@@ -488,39 +489,38 @@ Token               Size          Line Height   Letter Spacing   Font
 --type-heading-xl: clamp(1.5rem, 2.5vw + 0.5rem, 2.25rem);
 ```
 
-
 ### 19. Color System (Complete)
 
 #### Primary Palette — "Cream & Ink"
 
-| Token | Hex | Usage |
-|---|---|---|
-| `--color-cream-50` | `#fdfcf7` | Page canvas (primary background) |
-| `--color-cream-100` | `#f9f6ed` | Section alternate background |
-| `--color-cream-200` | `#f0ead8` | Hover surfaces, subtle fills |
-| `--color-ink-900` | `#1a1917` | Primary text, headings |
-| `--color-ink-700` | `#3d3a35` | Body text, secondary headings |
-| `--color-ink-500` | `#6b6560` | Muted text, captions |
-| `--color-ink-300` | `#b5b0a8` | Disabled states, placeholder |
-| `--color-ink-100` | `#e8e4de` | Hairlines, dividers, input borders |
-| `--color-charcoal` | `#2b2926` | Dark section background |
+| Token               | Hex       | Usage                              |
+| ------------------- | --------- | ---------------------------------- |
+| `--color-cream-50`  | `#fdfcf7` | Page canvas (primary background)   |
+| `--color-cream-100` | `#f9f6ed` | Section alternate background       |
+| `--color-cream-200` | `#f0ead8` | Hover surfaces, subtle fills       |
+| `--color-ink-900`   | `#1a1917` | Primary text, headings             |
+| `--color-ink-700`   | `#3d3a35` | Body text, secondary headings      |
+| `--color-ink-500`   | `#6b6560` | Muted text, captions               |
+| `--color-ink-300`   | `#b5b0a8` | Disabled states, placeholder       |
+| `--color-ink-100`   | `#e8e4de` | Hairlines, dividers, input borders |
+| `--color-charcoal`  | `#2b2926` | Dark section background            |
 
 #### Accent Palette — "Warm Gold"
 
-| Token | Hex | Usage |
-|---|---|---|
+| Token               | Hex       | Usage                                      |
+| ------------------- | --------- | ------------------------------------------ |
 | `--color-gold-warm` | `#c9a96e` | Primary accent, CTA borders, active states |
-| `--color-gold-deep` | `#9e7a3d` | Hover, pressed, active accent |
-| `--color-gold-pale` | `#ede0c4` | Accent tint backgrounds, tag fills |
+| `--color-gold-deep` | `#9e7a3d` | Hover, pressed, active accent              |
+| `--color-gold-pale` | `#ede0c4` | Accent tint backgrounds, tag fills         |
 
 **Design rationale**: Warm gold replaces the cool blues common in Indonesian corporate sites. It connects to natural ingredients, premium cosmetic packaging, and laboratory equipment warmth — without reading as "luxury jewelry." It is deliberately desaturated enough to remain professional.
 
 #### Functional Colors
 
-| Token | Hex | Usage |
-|---|---|---|
-| `--color-error` | `#c0392b` | Form validation errors |
-| `--color-success` | `#2d6a4f` | Form success, confirmation |
+| Token             | Hex       | Usage                       |
+| ----------------- | --------- | --------------------------- |
+| `--color-error`   | `#c0392b` | Form validation errors      |
+| `--color-success` | `#2d6a4f` | Form success, confirmation  |
 | `--color-warning` | `#9a6700` | Alerts, information banners |
 
 #### Color Usage Rules
@@ -530,7 +530,6 @@ Token               Size          Line Height   Letter Spacing   Font
 3. **No rounded corners** on editorial elements (cards, sections, images) — `border-radius: 0` is default; `2px` allowed on pill badges only
 4. **Background alternation**: `cream-50` → `cream-100` → `charcoal` (inverted) — never two adjacent dark sections
 5. **Accent usage**: gold appears maximum twice per viewport — once for primary CTA, once for a decorative accent element
-
 
 ### 20. Spacing System
 
@@ -557,6 +556,7 @@ Token           Value    Usage
 ```
 
 **Section rhythm**:
+
 - Every page section uses a consistent vertical padding of `--space-24` (96px) on desktop, `--space-16` (64px) on mobile
 - Section separator: `1px` hairline in `--color-ink-100` OR pure whitespace (no decorative dividers)
 - Maximum content line length: `70ch` for body text, `52ch` for display text
@@ -577,7 +577,6 @@ xl (≥1280)    12         40px      auto           80px
 **Max editorial text container**: `760px` (article, philosophy, case study body)  
 **Max card grid container**: `1120px`
 
-
 ---
 
 ## Part V — Visual & Creative Direction
@@ -585,24 +584,28 @@ xl (≥1280)    12         40px      auto           80px
 ### 22. Image & Art Direction
 
 **Photography style**:
+
 - **Facility imagery**: Shot in natural light or controlled diffused studio light. No harsh artificial top-lights. Angles suggest precision and cleanliness — steel surfaces, pipettes, measured glass containers.
 - **Ingredient imagery**: Overhead macro shots on warm-white or cream background. Raw materials (botanical extracts, powders) photographed at high magnification to communicate science.
 - **Process imagery**: Human hands in lab context — pipetting, QC inspection, label examination. Faces should feel expert, not salesy.
 - **No stock photography** — all images must be original or custom shot at the Haraka Erfi facility.
 
 **Color grading**:
+
 - Warm color temperature: 5000–5500K
 - Slightly desaturated: -10 to -15 saturation in Lightroom/Capture One
 - Gentle warm lift in shadows (avoid cold, blue-toned industrial photography)
 - No lens flares, no bokeh excess — sharp, informative compositions
 
 **Aspect ratios**:
+
 - Hero full-bleed: `16:9` (desktop) / `4:3` (tablet) / `1:1` (mobile)
 - Card thumbnail: `3:2`
 - Team portraits: `1:1` (square, grayscale or muted color)
 - Facility gallery: Mix of `16:9` and `4:3` in masonry grid
 
 **Whitespace as art direction**:
+
 - Never crop an image to the edges of its container unless it is a full-bleed hero
 - Allow breathing room between image and adjacent text — minimum `--space-8` (32px)
 
@@ -624,6 +627,7 @@ Scroll reveal       600ms       cubic-bezier(0,0,0.2,1) Intersection Observer
 ```
 
 **Animation rules**:
+
 1. **No entrance animations on above-the-fold content** — hero must be instant
 2. **Respect `prefers-reduced-motion`** — all motion wraps `@media (prefers-reduced-motion: reduce)` disable
 3. **No parallax scrolling** — it fights the editorial stillness of the brand
@@ -631,17 +635,18 @@ Scroll reveal       600ms       cubic-bezier(0,0,0.2,1) Intersection Observer
 5. **Scroll reveal** uses a single variant: `opacity: 0 → 1` + `translateY: 16px → 0`
 6. **Stagger**: When multiple items animate in together (e.g., service cards), stagger by `80ms` per item
 
-
 ### 24. Mobile UX Strategy
 
 **Core approach**: Mobile-first composition, not mobile-adapted. Every layout decision starts from the 4-column mobile grid and scales up.
 
 **Navigation**:
+
 - Desktop: Full horizontal nav bar with logo left, links center, CTA pill right
 - Mobile: Logo left + hamburger right. Tap opens a full-screen overlay menu with large link type (28px), white on charcoal. Closes with × or swipe down.
 - Sticky on scroll with `backdrop-filter: blur(12px)` and slight cream background opacity (no harsh solid header)
 
 **Section adaptations**:
+
 - Hero: Full viewport height mobile with image behind text + dark overlay (40% opacity charcoal). Text stack: label → headline → sub → CTA
 - Services grid: 1 column mobile → 2 column tablet → 4 column desktop
 - How It Works: Vertical step list mobile → Horizontal step rail desktop
@@ -652,17 +657,18 @@ Scroll reveal       600ms       cubic-bezier(0,0,0.2,1) Intersection Observer
 **Touch targets**: Minimum `44px × 44px` for all tappable elements (WCAG 2.5.8)
 
 **Performance**:
+
 - Images: `next/image` with `priority` on above-fold, `lazy` on all others, WebP + AVIF
 - LCP target: < 2.5s on mobile 4G
 - CLS: 0 (all images have defined width/height; no layout shift from fonts via `font-display: optional`)
 - No JavaScript required to see core content (SSR)
 
 **WhatsApp button**:
+
 - Floating action button, bottom-right, mobile only
 - Icon: WhatsApp logo in `--color-charcoal` on `--color-gold-warm` background
 - Tap opens `wa.me/62XXXXXXXXXX?text=Halo+Haraka+Erfi%2C+saya+tertarik+dengan+layanan+maklon`
 - Appears after 3 seconds on page, hides when contact form is in viewport
-
 
 ### 25. Conversion Strategy
 
@@ -682,24 +688,24 @@ Qualified Lead (email + Calendly booking → CRM)
 
 **Conversion touchpoints by page**:
 
-| Page | Primary CTA | Secondary CTA |
-|---|---|---|
-| Homepage | "Begin a Consultation" (scroll-to booking) | "Explore Our Services" |
-| Services | "Request a Formula Brief" (form) | "View Capabilities" |
-| Process | "Start Your Journey" (Calendly) | "Download Process Guide" (lead magnet PDF) |
-| Work | "Build Your Brand With Us" | "Read Full Case Study" |
-| Facility | "Book a Facility Visit" | "See Certifications" |
-| FAQ | "Still have questions? Talk to us" (WhatsApp) | "View All Services" |
-| Contact | "Schedule a Free Consultation" (Calendly) | WhatsApp |
+| Page     | Primary CTA                                   | Secondary CTA                              |
+| -------- | --------------------------------------------- | ------------------------------------------ |
+| Homepage | "Begin a Consultation" (scroll-to booking)    | "Explore Our Services"                     |
+| Services | "Request a Formula Brief" (form)              | "View Capabilities"                        |
+| Process  | "Start Your Journey" (Calendly)               | "Download Process Guide" (lead magnet PDF) |
+| Work     | "Build Your Brand With Us"                    | "Read Full Case Study"                     |
+| Facility | "Book a Facility Visit"                       | "See Certifications"                       |
+| FAQ      | "Still have questions? Talk to us" (WhatsApp) | "View All Services"                        |
+| Contact  | "Schedule a Free Consultation" (Calendly)     | WhatsApp                                   |
 
 **Lead magnet**: "Panduan Lengkap Memulai Brand Kosmetik di Indonesia" — a downloadable PDF guide (email gate). Positioned on the Process page and Journal.
 
 **Trust accelerators**:
+
 - Certification logos visible in the first screen (trust strip below hero)
 - Client count and brands launched counter (animated number on scroll)
 - Response time promise: "Kami merespons dalam 1 hari kerja"
 - Featured in / partner logos (if applicable)
-
 
 ---
 
@@ -708,6 +714,7 @@ Qualified Lead (email + Calendly booking → CRM)
 ### 26. Button & CTA Specifications
 
 #### Primary Button — "Filled"
+
 ```
 Background:       var(--color-ink-900)
 Text color:       var(--color-cream-50)
@@ -732,6 +739,7 @@ Disabled:
 ```
 
 #### Secondary Button — "Outlined"
+
 ```
 Background:       transparent
 Text color:       var(--color-ink-900)
@@ -751,6 +759,7 @@ Focus:
 ```
 
 #### CTA Pill (Navigation)
+
 ```
 Background:       var(--color-gold-warm)
 Text color:       var(--color-ink-900)
@@ -767,6 +776,7 @@ Hover:
 ```
 
 #### Text Link
+
 ```
 Color:            var(--color-ink-900)
 Text-decoration:  underline (1px, offset 3px)
@@ -778,10 +788,10 @@ Hover:
   Transition:      text-decoration-color 150ms ease
 ```
 
-
 ### 27. Form Field Specifications
 
 #### Text Input
+
 ```
 Background:         var(--color-cream-50)
 Border:             1px solid var(--color-ink-100)
@@ -815,6 +825,7 @@ Error message:
 ```
 
 #### Textarea
+
 ```
 Same as Text Input except:
   Height:           auto (min 120px)
@@ -823,6 +834,7 @@ Same as Text Input except:
 ```
 
 #### Select / Dropdown
+
 ```
 Same as Text Input with:
   Appearance:       none (custom chevron via background-image SVG)
@@ -831,6 +843,7 @@ Same as Text Input with:
 ```
 
 #### Form Layout
+
 ```
 Form container max-width:   640px
 Field stack gap:            24px (--space-6)
@@ -839,6 +852,7 @@ Submit button margin-top:   32px (--space-8)
 ```
 
 #### Contact Form — Fields Required
+
 ```
 1. Nama Lengkap         (text input, required)
 2. Email                (email input, required)
@@ -850,7 +864,6 @@ Submit button margin-top:   32px (--space-8)
 8. Bagaimana Anda menemukan kami? (select: Google / Referral / Instagram / Event / Lainnya)
 Submit: "Kirim Pesan" (Primary Button)
 ```
-
 
 ### 28. Navigation Bar Specification
 
@@ -899,7 +912,6 @@ MOBILE MENU OVERLAY:
     Color:          var(--color-cream-50)
   Animation:        translateX(100%) → translateX(0), 250ms ease-in-out
 ```
-
 
 ### 29. Section-by-Section Homepage Layout Specs
 
@@ -964,7 +976,6 @@ Content:
 
 Mobile: Scroll horizontally (overflow-x: auto, snap-type: x mandatory)
 ```
-
 
 #### Section 3 — Philosophy Statement
 
@@ -1043,7 +1054,6 @@ SERVICE CARDS (4-up grid, 1 column mobile → 2 tablet → 4 desktop):
     Transition:       200ms ease
 ```
 
-
 #### Section 5 — How It Works
 
 ```
@@ -1108,7 +1118,6 @@ CERTIFICATION ROW (below stats):
   Gap: 16px
 ```
 
-
 #### Section 7 — Facility Glimpse
 
 ```
@@ -1164,7 +1173,6 @@ RIGHT (story):
 
 Mobile: Image above text, full-width
 ```
-
 
 #### Section 9 — Journal Strip
 
@@ -1224,7 +1232,6 @@ CTA GROUP (flex, centered, gap 16px):
      On click: open WhatsApp deep link
 ```
 
-
 #### Footer
 
 ```
@@ -1262,7 +1269,6 @@ FOOTER BOTTOM (border-top: 1px solid rgba(255,255,255,0.06), margin-top 40px, pa
           DM Sans 400, 12px, cream-50 at 40%
 ```
 
-
 ---
 
 ## Part VII — Data Models
@@ -1278,16 +1284,16 @@ _Complete CMS content type schemas are defined below in §30._
 interface Service {
   _id: string
   slug: { current: string }
-  title: string                    // e.g. "Formulasi Custom"
-  shortDescription: string         // 1 sentence for cards
-  fullDescription: PortableText    // Rich text for service detail page
-  icon?: SanityImageAsset          // Optional SVG or pictogram
+  title: string // e.g. "Formulasi Custom"
+  shortDescription: string // 1 sentence for cards
+  fullDescription: PortableText // Rich text for service detail page
+  icon?: SanityImageAsset // Optional SVG or pictogram
   coverImage: SanityImageAsset
-  features: string[]               // Bullet list of capabilities
-  moqRange?: string                // "500–5,000 pcs"
-  leadTime?: string                // "8–12 minggu"
+  features: string[] // Bullet list of capabilities
+  moqRange?: string // "500–5,000 pcs"
+  leadTime?: string // "8–12 minggu"
   certifications: Reference<Certification>[]
-  order: number                    // Display order
+  order: number // Display order
   seo: SEOMeta
 }
 
@@ -1296,14 +1302,14 @@ interface CaseStudy {
   _id: string
   slug: { current: string }
   brandName: string
-  productCategory: 'skincare' | 'haircare' | 'bodycare' | 'makeup' | 'other'
+  productCategory: "skincare" | "haircare" | "bodycare" | "makeup" | "other"
   tagline: string
   coverImage: SanityImageAsset
   gallery: SanityImageAsset[]
   problem: PortableText
   solution: PortableText
   outcome: PortableText
-  keyMetric: { value: string; label: string }  // e.g. { value: "300%", label: "Growth in Year 1" }
+  keyMetric: { value: string; label: string } // e.g. { value: "300%", label: "Growth in Year 1" }
   services: Reference<Service>[]
   publishedAt: string
   featured: boolean
@@ -1315,13 +1321,13 @@ interface JournalArticle {
   _id: string
   slug: { current: string }
   title: string
-  category: 'brand-building' | 'formulation' | 'regulatory' | 'industry' | 'tips'
+  category: "brand-building" | "formulation" | "regulatory" | "industry" | "tips"
   excerpt: string
   body: PortableText
   coverImage: SanityImageAsset
   author: Reference<TeamMember>
   publishedAt: string
-  readingTime: number              // minutes
+  readingTime: number // minutes
   tags: string[]
   featured: boolean
   seo: SEOMeta
@@ -1333,7 +1339,7 @@ interface TeamMember {
   name: string
   role: string
   bio: PortableText
-  photo: SanityImageAsset         // Grayscale portrait, 1:1
+  photo: SanityImageAsset // Grayscale portrait, 1:1
   linkedin?: string
   order: number
 }
@@ -1341,8 +1347,8 @@ interface TeamMember {
 // Certification
 interface Certification {
   _id: string
-  name: string                    // "ISO 22716:2007"
-  issuer: string                  // "International Organization for Standardization"
+  name: string // "ISO 22716:2007"
+  issuer: string // "International Organization for Standardization"
   logo: SanityImageAsset
   validUntil?: string
   description: string
@@ -1354,7 +1360,7 @@ interface FAQItem {
   _id: string
   question: string
   answer: PortableText
-  category: 'process' | 'pricing' | 'regulatory' | 'technical' | 'general'
+  category: "process" | "pricing" | "regulatory" | "technical" | "general"
   order: number
 }
 
@@ -1363,7 +1369,7 @@ interface GalleryImage {
   _id: string
   image: SanityImageAsset
   caption?: string
-  area: 'lab' | 'production' | 'quality-control' | 'packaging' | 'exterior'
+  area: "lab" | "production" | "quality-control" | "packaging" | "exterior"
   featured: boolean
 }
 
@@ -1374,7 +1380,6 @@ interface SEOMeta {
   ogImage: SanityImageAsset
 }
 ```
-
 
 ---
 
@@ -1430,7 +1435,6 @@ sequenceDiagram
     U->>U: Re-visits site → consultation booking
 ```
 
-
 ---
 
 ## Part IX — Overall Creative Direction
@@ -1463,7 +1467,7 @@ Tone of voice            Expert, restrained, precise, human
 >
 > A brand owner who arrives feeling overwhelmed by the idea of starting a cosmetic line should leave feeling that they have found the one partner who truly understands the craft. The site earns trust not through testimonials and badge accumulation, but through the confidence of its restraint: clean type, deliberate silence, precise information delivered in the right order.
 >
-> Every page asks: *"What does this person need to know right now, and how little can we say to make them believe it completely?"*
+> Every page asks: _"What does this person need to know right now, and how little can we say to make them believe it completely?"_
 >
 > The visual language is warm but disciplined. The ingredient-close photography communicates scientific depth without alienating non-technical visitors. The typography carries authority without coldness. The palette — cream, ink, and warm gold — reads as premium without mimicking luxury fashion or clinical pharmaceutical.
 >
@@ -1473,15 +1477,15 @@ Tone of voice            Expert, restrained, precise, human
 
 ## Error Handling
 
-| Scenario | Behavior |
-|---|---|
+| Scenario                                  | Behavior                                                                                                 |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | Form submission fails (network/API error) | Inline error message below submit button: "Terjadi kesalahan. Coba lagi atau hubungi kami via WhatsApp." |
-| Form validation error | Per-field inline error in `--color-error`, field border turns red |
-| CMS content fails to load (ISR stale) | Fallback to last cached version; error boundary shows skeleton UI |
-| Image load fails | `next/image` fallback to cream background placeholder with brand icon |
-| Calendly widget blocked (adblocker) | Fallback link: "Tidak bisa memuat kalender? Hubungi kami langsung" → contact form |
-| 404 page | Branded 404 with nav, "Halaman tidak ditemukan" headline, and 3 suggested links |
-| 500 server error | Branded 500 page with WhatsApp contact shortcut |
+| Form validation error                     | Per-field inline error in `--color-error`, field border turns red                                        |
+| CMS content fails to load (ISR stale)     | Fallback to last cached version; error boundary shows skeleton UI                                        |
+| Image load fails                          | `next/image` fallback to cream background placeholder with brand icon                                    |
+| Calendly widget blocked (adblocker)       | Fallback link: "Tidak bisa memuat kalender? Hubungi kami langsung" → contact form                        |
+| 404 page                                  | Branded 404 with nav, "Halaman tidak ditemukan" headline, and 3 suggested links                          |
+| 500 server error                          | Branded 500 page with WhatsApp contact shortcut                                                          |
 
 ---
 
@@ -1492,6 +1496,7 @@ Tone of voice            Expert, restrained, precise, human
 Test all utility functions (form validation, slug generation, reading time calculation) with Vitest.
 
 Key test coverage areas:
+
 - Form field validation logic (email format, required fields, MOQ select values)
 - CMS GROQ query helpers (correct field projection, slug resolution)
 - Token utility functions (CSS variable resolution)
@@ -1501,6 +1506,7 @@ Key test coverage areas:
 **Property Test Library**: Vitest + fast-check
 
 Key properties to verify:
+
 - All form inputs sanitized — no XSS characters survive validation
 - Slug generation is URL-safe for any Unicode string (Indonesian characters)
 - Type scale clamp values always produce values within specified min/max bounds
@@ -1521,27 +1527,35 @@ Key properties to verify:
 The following invariants must hold across all pages and states:
 
 ### Property 1: Color Contrast Compliance
+
 All body text using `--text-primary` on `--bg-page` must maintain ≥ 4.5:1 contrast ratio. All large display headings ≥ 3:1. The ink-900 (#1a1917) on cream-50 (#fdfcf7) combination yields ~14:1 contrast — well within WCAG 2.2 AA. Validated via `@nick-ui/wcag-contrast` in CI.
 
 ### Property 2: Type Scale Monotonicity
+
 For all pairs `(token_a, token_b)` where `a` represents a larger scale step than `b`, `font-size(token_a) > font-size(token_b)` must hold at all viewport widths. CSS `clamp()` min/max values must be set so no two adjacent scale steps produce equal sizes at any viewport width between 320px and 1536px.
 
 ### Property 3: Spacing Grid Alignment
+
 All spacing token values are exact multiples of 4px (with the 8px grid as the primary increment). No spacing token resolves to a non-4px-multiple value. Verified by token generation test script.
 
 ### Property 4: Form Submission Completeness
+
 Any successful API form submission must contain at minimum `{ name: string, email: string, message: string }`. Submissions missing any required field must be rejected at both the client validation layer and the API route validation layer independently — neither layer depends on the other being correct.
 
 ### Property 5: Zero Cumulative Layout Shift (CLS)
+
 All images rendered via `next/image` must declare explicit `width` and `height` attributes. All fonts load with `font-display: optional` to prevent FOUT-induced layout shift. CLS score must be < 0.1 on all primary pages in Lighthouse audit.
 
 ### Property 6: Internal Link Integrity
+
 All `<Link>` href values must resolve to a defined Next.js route or a valid external URL. No 404 responses may be produced by any internal navigation link. Validated by Playwright crawl in CI on every deployment.
 
 ### Property 7: No Inline Styles in Production
+
 Zero `style=""` attributes appear in production-rendered HTML. All visual variation is controlled through CSS custom properties and class names. Enforced by ESLint `react/forbid-dom-props` rule targeting the `style` prop.
 
 ### Property 8: Motion Accessibility
+
 All CSS `animation` and `transition` declarations that produce visible motion must be wrapped in `@media (prefers-reduced-motion: no-preference) {}` blocks. No motion occurs when the OS reduced-motion preference is active. Validated by stylelint custom rule.
 
 ---
@@ -1567,6 +1581,7 @@ This section defines the complete IA for every page in the sitemap: purpose, tar
 **Secondary CTA**: "Lihat Portofolio →" → `/portofolio`
 
 **Required content**:
+
 - Clear statement of what Haraka Erfi does (contract manufacturing)
 - Certifications (BPOM, CPKB, ISO 22716, Halal MUI)
 - Key statistics (brands launched, formulas, minimum MOQ, lead time)
@@ -1580,6 +1595,7 @@ This section defines the complete IA for every page in the sitemap: purpose, tar
 - Final consultation CTA
 
 **Recommended sections and hierarchy** (in order):
+
 1. Hero — Value proposition + primary CTA
 2. Trust Strip — Certification logos + stat bar
 3. Philosophy / Value Proposition — Editorial brand statement
@@ -1610,12 +1626,14 @@ This section defines the complete IA for every page in the sitemap: purpose, tar
 **Secondary CTA**: "Tidak yakin mana yang tepat? Konsultasikan dengan kami →" → `/kontak`
 
 **Required content**:
+
 - Brief intro paragraph (2–3 sentences) about the full-service manufacturing approach
 - 4 service cards: title, 2–3 sentence description, key benefit, link to sub-page
 - Visual differentiation between services (numbering, typography — no icons)
 - Confidence note: "Semua layanan tersedia dalam satu mitra"
 
 **Recommended sections and hierarchy**:
+
 1. Page header — "Layanan Kami" + 2-sentence intro
 2. Services 4-card grid — ordered 01 Formulasi Custom → 02 Private Label → 03 Kemasan → 04 Regulasi
 3. Advisory CTA — "Not sure which service?" → consult link
@@ -1628,12 +1646,12 @@ This section defines the complete IA for every page in the sitemap: purpose, tar
 
 Four sub-pages sharing the same layout template:
 
-| Slug | Title (ID) | Service |
-|---|---|---|
-| `/services/formulasi-custom` | Formulasi Custom | Custom formula development from brief to production-ready formula |
-| `/services/private-label` | Private Label | Ready-to-brand formulas with branding and minimal MOQ |
-| `/services/kemasan` | Desain & Pengadaan Kemasan | Packaging design, sourcing, and integration |
-| `/services/regulasi` | Pendaftaran BPOM & Halal | Regulatory registration support for BPOM notification and Halal certification |
+| Slug                         | Title (ID)                 | Service                                                                       |
+| ---------------------------- | -------------------------- | ----------------------------------------------------------------------------- |
+| `/services/formulasi-custom` | Formulasi Custom           | Custom formula development from brief to production-ready formula             |
+| `/services/private-label`    | Private Label              | Ready-to-brand formulas with branding and minimal MOQ                         |
+| `/services/kemasan`          | Desain & Pengadaan Kemasan | Packaging design, sourcing, and integration                                   |
+| `/services/regulasi`         | Pendaftaran BPOM & Halal   | Regulatory registration support for BPOM notification and Halal certification |
 
 **Purpose**: Explain the service in depth, build confidence, and convert the visitor into a consultation lead.
 
@@ -1646,6 +1664,7 @@ Four sub-pages sharing the same layout template:
 **Secondary CTA**: "Lihat Proses Kami →" → `/proses`
 
 **Required content per service page**:
+
 - Service headline (benefit-led, not label-led)
 - 2–3 paragraph service description (outcome-focused prose)
 - What is included (structured list, not a table)
@@ -1657,6 +1676,7 @@ Four sub-pages sharing the same layout template:
 - CTA section at bottom
 
 **Recommended sections and hierarchy**:
+
 1. Hero — Service title + 1-sentence headline + eyebrow breadcrumb
 2. Service Description — 2–3 paragraphs, outcome-focused
 3. What's Included — structured list
@@ -1683,6 +1703,7 @@ Four sub-pages sharing the same layout template:
 **Secondary CTA**: "Lihat Fasilitas →" → `/fasilitas`
 
 **Required content**:
+
 - Manufacturing scope: product categories (Skincare, Haircare, Bodycare, Makeup, Wellness)
 - Formulation technology: emulsion types, active delivery systems, preservative-free options, natural/organic formulation capabilities
 - Production capacity: units per month, batch sizes
@@ -1694,6 +1715,7 @@ Four sub-pages sharing the same layout template:
 - Technology: mixing equipment, filling lines, packaging integration
 
 **Recommended sections and hierarchy**:
+
 1. Page header — "Kapabilitas Manufaktur" + positioning statement
 2. Product Categories Matrix — filterable tile grid
 3. Formulation Technology — structured list with brief explanations
@@ -1738,6 +1760,7 @@ Four sub-pages sharing the same layout template:
 **Secondary CTA**: "Download Panduan Proses" → lead magnet PDF (email gate)
 
 **Required content**:
+
 - 4-step process: Konsultasi → Formulasi → Produksi → Peluncuran
 - Each step: description (2–3 sentences), typical duration, what the client needs to provide, what Haraka Erfi delivers
 - Timeline overview: total typical lead time (8–16 weeks) with milestone markers
@@ -1747,6 +1770,7 @@ Four sub-pages sharing the same layout template:
 - Calendly booking embed
 
 **Recommended sections and hierarchy**:
+
 1. Page header — "Proses Kami" + confidence headline
 2. 4-step visual process — full detail, not the abbreviated homepage version
 3. Timeline overview — visual Gantt-style milestone strip
@@ -1772,12 +1796,14 @@ Four sub-pages sharing the same layout template:
 **Secondary CTA**: Each case study card links to `/portofolio/[client-slug]`
 
 **Required content**:
+
 - At least 3 case study cards (ideally 6–8 over time)
 - Each card: brand name (or anonymized), product category, key outcome metric, cover image, brief teaser
 - Filter by product category
 - Intro statement (1 sentence): "Kami telah membantu lebih dari 250 brand wujudkan produk mereka."
 
 **Recommended sections and hierarchy**:
+
 1. Page header — "Portofolio" + 1-sentence intro
 2. Filter bar — by product category
 3. Case study grid — card grid (2-up desktop, 1-up mobile)
@@ -1800,6 +1826,7 @@ Four sub-pages sharing the same layout template:
 **Secondary CTA**: "← Kembali ke Portofolio"
 
 **Required content**:
+
 - Brand name (or anonymized equivalent)
 - Product category and product type
 - Challenge / problem statement
@@ -1810,6 +1837,7 @@ Four sub-pages sharing the same layout template:
 - Optional: client quote
 
 **Recommended sections and hierarchy**:
+
 1. Hero — Brand name + category + hero image
 2. Challenge — 1–2 paragraphs
 3. Solution — 1–2 paragraphs + services used tags
@@ -1835,6 +1863,7 @@ Four sub-pages sharing the same layout template:
 **Secondary CTA**: "Lihat Sertifikasi →" → `/tentang/sertifikasi`
 
 **Required content**:
+
 - 8–15 original facility photographs: lab, production floor, filling lines, QC room, cleanroom, packaging area
 - Video tour (optional but recommended — 2–3 min, no voiceover, ambient sound only)
 - Area descriptions: what each area does and why it matters
@@ -1843,6 +1872,7 @@ Four sub-pages sharing the same layout template:
 - "Book a visit" CTA for serious prospects
 
 **Recommended sections and hierarchy**:
+
 1. Page header — "Fasilitas Kami" + 1-sentence statement
 2. Full-bleed lead image — most impressive facility shot
 3. Facility tour grid — areas organised by function: Lab R&D / Produksi / QC / Pengemasan
@@ -1868,12 +1898,14 @@ Four sub-pages sharing the same layout template:
 **Secondary CTAs**: "Filosofi Kami →" / "Tim Kami →" / "Sertifikasi Kami →"
 
 **Required content**:
+
 - Company founding story and year
 - Manufacturing philosophy statement
 - Key values (3–4, specific and non-generic)
 - Sub-page links: Filosofi / Tim / Sertifikasi
 
 **Recommended sections and hierarchy**:
+
 1. Page header — "Tentang Haraka Erfi"
 2. Philosophy statement — editorial pull-quote + supporting text
 3. Founding story — narrative, 2–3 paragraphs
@@ -1907,6 +1939,7 @@ Four sub-pages sharing the same layout template:
 **Secondary CTA**: Each article card links to full article. Sidebar/inline: newsletter sign-up.
 
 **Required content**:
+
 - 10+ articles at launch, ongoing publishing cadence (minimum 2/month)
 - Categories: Memulai Brand / Formulasi / Regulasi BPOM / Industri Kosmetik / Tips & Panduan
 - Article cards: thumbnail + category + title + reading time + date
@@ -1914,6 +1947,7 @@ Four sub-pages sharing the same layout template:
 - Lead magnet strip: above-the-fold CTA for PDF download
 
 **Recommended sections and hierarchy**:
+
 1. Page header — "Jurnal" + positioning statement
 2. Lead magnet strip — PDF guide email gate
 3. Featured article — large card
@@ -1949,6 +1983,7 @@ Four sub-pages sharing the same layout template:
 **Required content**: 15–20 FAQ items organized into categories: Proses / Harga & MOQ / Regulasi / Teknis / Umum. Each answer: 2–5 sentences, direct, honest, no marketing language.
 
 **Recommended sections**:
+
 1. Page header — "Pertanyaan Umum"
 2. Category filter tabs (or anchor links)
 3. Accordion FAQ list — one category at a time
@@ -1973,6 +2008,7 @@ Four sub-pages sharing the same layout template:
 **Tertiary CTA**: WhatsApp deep link — "Chat Langsung via WhatsApp"
 
 **Required content**:
+
 - Calendly embed (primary — above the fold)
 - Contact form (below Calendly)
 - WhatsApp button (persistent, floating)
@@ -1984,6 +2020,7 @@ Four sub-pages sharing the same layout template:
 - 3 FAQ items inline (most common consultation questions)
 
 **Recommended sections and hierarchy**:
+
 1. Page header — "Mulai Konsultasi" + 1-sentence confidence statement
 2. Calendly embed — full-width, primary
 3. Contact form — below Calendly
@@ -2001,18 +2038,19 @@ Four sub-pages sharing the same layout template:
 
 #### Navigation Structure
 
-| Position | Item | Type | Dropdown? | Rationale |
-|---|---|---|---|---|
-| 1 | Services | Nav link | Yes — simple dropdown (4 items) | 4 sub-pages benefit from a dropdown; avoids extra click to hub |
-| 2 | Capabilities | Nav link | No | Single destination page; no sub-pages in primary nav |
-| 3 | Proses | Nav link | No | Single page, no sub-pages |
-| 4 | Portofolio | Nav link | No | Single index page; case studies are utility routes |
-| 5 | Tentang | Nav link | Yes — simple dropdown (3 items) | Sub-pages (Filosofi, Tim, Sertifikasi) are distinct enough to surface |
-| 6 | "Mulai Konsultasi" | CTA pill | No | Persistent conversion action, visually separated from nav links |
+| Position | Item               | Type     | Dropdown?                       | Rationale                                                             |
+| -------- | ------------------ | -------- | ------------------------------- | --------------------------------------------------------------------- |
+| 1        | Services           | Nav link | Yes — simple dropdown (4 items) | 4 sub-pages benefit from a dropdown; avoids extra click to hub        |
+| 2        | Capabilities       | Nav link | No                              | Single destination page; no sub-pages in primary nav                  |
+| 3        | Proses             | Nav link | No                              | Single page, no sub-pages                                             |
+| 4        | Portofolio         | Nav link | No                              | Single index page; case studies are utility routes                    |
+| 5        | Tentang            | Nav link | Yes — simple dropdown (3 items) | Sub-pages (Filosofi, Tim, Sertifikasi) are distinct enough to surface |
+| 6        | "Mulai Konsultasi" | CTA pill | No                              | Persistent conversion action, visually separated from nav links       |
 
 **Mega-menu decision**: No mega-menus. The site has ≤5 top-level items with ≤4 sub-items each. A mega-menu adds visual complexity without navigational benefit at this information volume.
 
 #### Services Dropdown
+
 ```
 Services (hover/focus → dropdown)
 ├── Formulasi Custom       → /services/formulasi-custom
@@ -2022,6 +2060,7 @@ Services (hover/focus → dropdown)
 ```
 
 #### Tentang Dropdown
+
 ```
 Tentang (hover/focus → dropdown)
 ├── Filosofi Kami    → /tentang/filosofi
@@ -2030,12 +2069,14 @@ Tentang (hover/focus → dropdown)
 ```
 
 #### Scroll Behavior
+
 - **Transparent on hero**: When page loads and viewport is at top, nav background is `transparent` with white text and white logo variant (for pages with full-bleed hero images: `/`, `/fasilitas`, `/portofolio/[slug]`)
 - **Solid on scroll**: After scrolling 80px, nav transitions to `cream-50` at 96% opacity + `backdrop-filter: blur(8px)` + `border-bottom: 1px solid var(--color-ink-100)` with ink text and default logo variant
 - **Transition**: `background-color 200ms ease, border-color 200ms ease`
 - **Pages without hero image** (e.g. `/faq`, `/kontak`): Start in solid state, no transparent phase
 
 #### Logo
+
 - Placement: Far left, `margin-left: 80px` (desktop), `margin-left: 24px` (mobile)
 - Height: `32px`, width: auto
 - Two variants: dark logo (ink-900 wordmark) for solid nav, light logo (cream-50 wordmark) for transparent nav
@@ -2043,6 +2084,7 @@ Tentang (hover/focus → dropdown)
 - No animation on click
 
 #### CTA Pill
+
 - Label: "Mulai Konsultasi"
 - Destination: `/kontak`
 - Style: Gold pill — `background: var(--color-gold-warm)`, `color: var(--color-ink-900)`, `border-radius: 0px`, `padding: 10px 20px`, `font: DM Sans 500 13px uppercase`
@@ -2050,6 +2092,7 @@ Tentang (hover/focus → dropdown)
 - On transparent nav: Same gold pill (gold reads on both dark and light backgrounds)
 
 #### Language Switcher
+
 - **Decision**: Language switcher is present but minimal
 - Placement: Adjacent to CTA pill, left of it
 - Display: "ID / EN" text toggle, `DM Mono 400 11px`
@@ -2057,11 +2100,13 @@ Tentang (hover/focus → dropdown)
 - On switch: `next-intl` locale change via `router.push` with locale prefix
 
 #### Active State Behavior
+
 - Active page link: `1px underline` in `var(--color-gold-warm)`, `text-decoration-thickness: 1px`, `text-underline-offset: 4px`
 - Active dropdown parent: Same gold underline, dropdown stays open while child is active
 - Hover state: `color: var(--color-ink-900)`, underline-color transitions from `ink-100` to `gold-warm` over `150ms`
 
 #### Dropdown Behavior
+
 - **Trigger**: `hover` (desktop) + `focus` (keyboard)
 - **Open animation**: `opacity: 0 → 1` + `translateY(-4px → 0)`, `200ms ease`
 - **Close animation**: `opacity: 1 → 0` + `translateY(0 → -4px)`, `150ms ease`
@@ -2070,6 +2115,7 @@ Tentang (hover/focus → dropdown)
 - **z-index**: `200`
 
 #### Accessibility
+
 - All nav links: `role="navigation"`, `aria-label="Main navigation"`
 - Dropdowns: `role="menu"`, `aria-haspopup="true"`, `aria-expanded="false/true"`
 - Dropdown items: `role="menuitem"`
@@ -2083,7 +2129,9 @@ Tentang (hover/focus → dropdown)
 ### §36 — Mobile Navigation Architecture
 
 #### Trigger
+
 The hamburger trigger is defined in §28. Extension:
+
 - **Icon**: 3 horizontal lines, `24px × 18px`, `2px` stroke, `ink-900` (or `cream-50` on transparent nav)
 - **Tap target**: `48px × 48px` minimum (WCAG 2.5.8), centered within
 - **Placement**: Far right, `margin-right: 24px`, vertically centered in 64px nav bar
@@ -2125,11 +2173,13 @@ Mobile Menu Overlay (100vw × 100vh, background: charcoal)
 ```
 
 #### Typography in Mobile Menu
+
 - Top-level items: `DM Serif Display 32px`, `cream-50`, `line-height: 1.1`
 - Sub-items (accordion expanded): `DM Sans 400 18px`, `cream-50 at 80% opacity`
 - Quick contact: `DM Sans 400 13px`, `cream-50 at 60% opacity`
 
 #### Sub-menu Handling — Accordion
+
 - **Pattern**: Accordion (expand-in-place), NOT a separate navigation level
 - **Trigger**: Tap on parent item toggles accordion. Arrow indicator (chevron right → rotates to chevron down), `DM Mono 12px` aligned right
 - **Animation**: `max-height: 0 → auto`, `opacity: 0 → 1`, `300ms ease`
@@ -2137,11 +2187,13 @@ Mobile Menu Overlay (100vw × 100vh, background: charcoal)
 - **Rationale**: Flat navigation is preferred for ≤4 sub-items. A full drill-down navigation level adds unnecessary friction on mobile.
 
 #### Menu Open/Close Animation
+
 - **Open**: Overlay slides in from right (`translateX(100%) → translateX(0)`), `250ms ease-in-out`
 - **Close**: Slides out to right (`translateX(0) → translateX(100%)`), `200ms ease-in`
 - Scroll is locked on `<body>` while menu is open: `overflow: hidden`
 
 #### Focus Trap
+
 - On menu open: Focus moves to the close button (first focusable element in overlay)
 - `Tab` cycles through all menu items and the close button only (focus trapped within overlay)
 - `Escape` closes the menu and returns focus to the hamburger trigger
@@ -2149,12 +2201,14 @@ Mobile Menu Overlay (100vw × 100vh, background: charcoal)
 - Screen reader announcement: `aria-live="polite"` region announces "Menu terbuka" / "Menu ditutup"
 
 #### Swipe/Gesture Behavior
+
 - Swipe left → right (edge swipe or anywhere on overlay): closes the menu
 - Velocity threshold: `200px/s` or displacement `> 80px` to trigger close
 - Partial drag: menu follows finger (rubber band), releases to close or snaps back
 - Implementation: `@use-gesture/react` or equivalent touch handler
 
 #### WhatsApp FAB Integration
+
 - The WhatsApp FAB (floating action button) is visible on all pages, including when the mobile menu is open
 - FAB z-index: `300` (above mobile menu overlay which is `z-index: 250`)
 - When mobile menu is open: FAB remains visible in bottom-right corner
@@ -2169,16 +2223,17 @@ The footer defined in §29 covers the visual spec. This section defines the comp
 
 #### Column Structure — Full Link Inventory
 
-| Column | Heading | Links | Notes |
-|---|---|---|---|
-| Col 1 — Brand (3/12) | *(no heading)* | Logo (cream variant) → `/` · Tagline: "Mitra Manufaktur Kosmetik Premium Indonesia" · Instagram icon → instagram.com/harakaerfi · LinkedIn icon → linkedin.com/company/harakaerfi | Tagline: DM Sans 400 13px, cream-50 at 50% |
-| Col 2 — Layanan (3/12) | "Layanan" | Formulasi Custom → `/services/formulasi-custom` · Private Label → `/services/private-label` · Desain & Kemasan → `/services/kemasan` · Regulasi BPOM & Halal → `/services/regulasi` | All links: DM Sans 400 14px, cream-50 at 70%, hover: cream-50 |
-| Col 3 — Perusahaan (3/12) | "Perusahaan" | Tentang Kami → `/tentang` · Fasilitas → `/fasilitas` · Portofolio → `/portofolio` · Jurnal → `/jurnal` · FAQ → `/faq` | — |
-| Col 4 — Kontak (3/12) | "Kontak" | Full physical address (3 lines) · info@harakaerfi.com (mailto link) · +62 XXX XXXX XXXX (tel link) · "Senin–Jumat, 09.00–17.00 WIB" (plain text) | Address, email, phone: DM Sans 400 13px, cream-50 at 70% |
+| Column                    | Heading        | Links                                                                                                                                                                               | Notes                                                         |
+| ------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Col 1 — Brand (3/12)      | _(no heading)_ | Logo (cream variant) → `/` · Tagline: "Mitra Manufaktur Kosmetik Premium Indonesia" · Instagram icon → instagram.com/harakaerfi · LinkedIn icon → linkedin.com/company/harakaerfi   | Tagline: DM Sans 400 13px, cream-50 at 50%                    |
+| Col 2 — Layanan (3/12)    | "Layanan"      | Formulasi Custom → `/services/formulasi-custom` · Private Label → `/services/private-label` · Desain & Kemasan → `/services/kemasan` · Regulasi BPOM & Halal → `/services/regulasi` | All links: DM Sans 400 14px, cream-50 at 70%, hover: cream-50 |
+| Col 3 — Perusahaan (3/12) | "Perusahaan"   | Tentang Kami → `/tentang` · Fasilitas → `/fasilitas` · Portofolio → `/portofolio` · Jurnal → `/jurnal` · FAQ → `/faq`                                                               | —                                                             |
+| Col 4 — Kontak (3/12)     | "Kontak"       | Full physical address (3 lines) · info@harakaerfi.com (mailto link) · +62 XXX XXXX XXXX (tel link) · "Senin–Jumat, 09.00–17.00 WIB" (plain text)                                    | Address, email, phone: DM Sans 400 13px, cream-50 at 70%      |
 
 **Column heading style**: `DM Sans 600 12px, uppercase, letter-spacing: 0.08em, color: gold-warm`
 
 #### Trust Signals in Footer
+
 - A certification strip sits between the 4-column area and the footer bottom bar
 - Contains: BPOM · CPKB · ISO 22716 · Halal MUI logos
 - Style: `filter: grayscale(1) brightness(1.5)` (inverted — light versions on dark background)
@@ -2187,6 +2242,7 @@ The footer defined in §29 covers the visual spec. This section defines the comp
 - Label left of logos: "Berlisensi & Bersertifikasi" — `DM Mono 400 11px uppercase`, `cream-50 at 40%`
 
 #### Secondary Conversion — Newsletter / Lead Magnet
+
 - Appears above the 4-column grid as a full-width strip within the footer
 - Content: "Panduan gratis memulai brand kosmetik" + email input + "Kirim" button
 - Input style: `background: rgba(255,255,255,0.06)`, `border: 1px solid rgba(255,255,255,0.15)`, `color: cream-50`, `placeholder-color: cream-50 at 40%`
@@ -2195,18 +2251,21 @@ The footer defined in §29 covers the visual spec. This section defines the comp
 - On submit: POST to `/api/newsletter` → Brevo list subscription
 
 #### Legal Links
+
 - Placement: Footer bottom bar, right side
 - Links: "Kebijakan Privasi" → `/privacy-policy` · "Syarat & Ketentuan" → `/terms`
 - Style: `DM Sans 400 12px`, `cream-50 at 40%`, hover: `cream-50 at 70%`
 - These pages are utility routes — not in sitemap primary nav but must exist for legal compliance
 
 #### Language Switcher Placement in Footer
+
 - Bottom bar, center position
 - Display: "Bahasa Indonesia · English" with separator
 - Active: `cream-50 at 70%`, inactive: `cream-50 at 30%`
 - Consistent with header language switcher behavior
 
 #### Structured Data — Organization Schema
+
 The footer is the canonical location for the `Organization` schema injection. Implemented as a `<script type="application/ld+json">` in the shared layout component.
 
 ```json
@@ -2230,10 +2289,7 @@ The footer is the canonical location for the `Organization` schema injection. Im
     "availableLanguage": ["Indonesian", "English"],
     "hoursAvailable": "Mo-Fr 09:00-17:00"
   },
-  "sameAs": [
-    "https://instagram.com/harakaerfi",
-    "https://linkedin.com/company/harakaerfi"
-  ]
+  "sameAs": ["https://instagram.com/harakaerfi", "https://linkedin.com/company/harakaerfi"]
 }
 ```
 
@@ -2243,25 +2299,25 @@ The footer is the canonical location for the `Organization` schema injection. Im
 
 #### CTA Map — All Pages
 
-| Page | Primary CTA Label | Destination | Button Type | Secondary CTA Label | Destination |
-|---|---|---|---|---|---|
-| `/` | "Mulai Konsultasi" | `/kontak` | Primary (ink fill) | "Lihat Portofolio →" | `/portofolio` |
-| `/services` | "Tidak yakin? Konsultasikan →" | `/kontak` | Text link | *(per card: "Pelajari →")* | `/services/[slug]` |
-| `/services/[slug]` | "Minta Brief / Mulai Konsultasi" | `/kontak?service=[slug]` | Primary (ink fill) | "Lihat Proses Kami →" | `/proses` |
-| `/capabilities` | "Diskusikan Kebutuhan Anda" | `/kontak` | Primary (ink fill) | "Lihat Fasilitas →" | `/fasilitas` |
-| `/capabilities/manufacturing` | "Mulai Konsultasi" | `/kontak?category=[x]` | Primary | *(filter tabs — no CTA)* | — |
-| `/proses` | "Mulai Perjalanan Anda" | Calendly embed (same page) | Primary (ink fill) | "Download Panduan Proses" | Email gate modal |
-| `/portofolio` | "Bangun Brand Anda Bersama Kami" | `/kontak` | Primary | *(per card: "Baca Studi Kasus →")* | `/portofolio/[slug]` |
-| `/portofolio/[slug]` | "Mulai Proyek Anda" | `/kontak` | Primary | "← Kembali ke Portofolio" | `/portofolio` |
-| `/fasilitas` | "Jadwalkan Kunjungan Fasilitas" | `/kontak?intent=facility-visit` | Primary | "Lihat Sertifikasi →" | `/tentang/sertifikasi` |
-| `/tentang` | "Mulai Konsultasi" | `/kontak` | Primary | "Filosofi Kami →" | `/tentang/filosofi` |
-| `/tentang/filosofi` | "Lihat Layanan Kami →" | `/services` | Text link | — | — |
-| `/tentang/tim` | "Bergabunglah dengan perjalanan kami →" | `/kontak` | Text link | — | — |
-| `/tentang/sertifikasi` | "Lihat Kapabilitas →" | `/capabilities` | Text link | — | — |
-| `/jurnal` | "Download Panduan Lengkap" | Email gate modal | Secondary (outlined) | *(per card: article link)* | `/jurnal/[slug]` |
-| `/jurnal/[slug]` | "Mulai Proyek Anda" | `/kontak` | Primary | "Konsultasikan dengan kami →" (mid-article inline) | `/kontak` |
-| `/faq` | "Masih ada pertanyaan? Hubungi kami" | `/kontak` | Secondary (outlined) | "Chat via WhatsApp →" | WhatsApp deep link |
-| `/kontak` | "Jadwalkan Konsultasi Gratis" | Calendly embed | Primary (full-width) | "Chat Langsung via WhatsApp" | WhatsApp deep link |
+| Page                          | Primary CTA Label                       | Destination                     | Button Type          | Secondary CTA Label                                | Destination            |
+| ----------------------------- | --------------------------------------- | ------------------------------- | -------------------- | -------------------------------------------------- | ---------------------- |
+| `/`                           | "Mulai Konsultasi"                      | `/kontak`                       | Primary (ink fill)   | "Lihat Portofolio →"                               | `/portofolio`          |
+| `/services`                   | "Tidak yakin? Konsultasikan →"          | `/kontak`                       | Text link            | _(per card: "Pelajari →")_                         | `/services/[slug]`     |
+| `/services/[slug]`            | "Minta Brief / Mulai Konsultasi"        | `/kontak?service=[slug]`        | Primary (ink fill)   | "Lihat Proses Kami →"                              | `/proses`              |
+| `/capabilities`               | "Diskusikan Kebutuhan Anda"             | `/kontak`                       | Primary (ink fill)   | "Lihat Fasilitas →"                                | `/fasilitas`           |
+| `/capabilities/manufacturing` | "Mulai Konsultasi"                      | `/kontak?category=[x]`          | Primary              | _(filter tabs — no CTA)_                           | —                      |
+| `/proses`                     | "Mulai Perjalanan Anda"                 | Calendly embed (same page)      | Primary (ink fill)   | "Download Panduan Proses"                          | Email gate modal       |
+| `/portofolio`                 | "Bangun Brand Anda Bersama Kami"        | `/kontak`                       | Primary              | _(per card: "Baca Studi Kasus →")_                 | `/portofolio/[slug]`   |
+| `/portofolio/[slug]`          | "Mulai Proyek Anda"                     | `/kontak`                       | Primary              | "← Kembali ke Portofolio"                          | `/portofolio`          |
+| `/fasilitas`                  | "Jadwalkan Kunjungan Fasilitas"         | `/kontak?intent=facility-visit` | Primary              | "Lihat Sertifikasi →"                              | `/tentang/sertifikasi` |
+| `/tentang`                    | "Mulai Konsultasi"                      | `/kontak`                       | Primary              | "Filosofi Kami →"                                  | `/tentang/filosofi`    |
+| `/tentang/filosofi`           | "Lihat Layanan Kami →"                  | `/services`                     | Text link            | —                                                  | —                      |
+| `/tentang/tim`                | "Bergabunglah dengan perjalanan kami →" | `/kontak`                       | Text link            | —                                                  | —                      |
+| `/tentang/sertifikasi`        | "Lihat Kapabilitas →"                   | `/capabilities`                 | Text link            | —                                                  | —                      |
+| `/jurnal`                     | "Download Panduan Lengkap"              | Email gate modal                | Secondary (outlined) | _(per card: article link)_                         | `/jurnal/[slug]`       |
+| `/jurnal/[slug]`              | "Mulai Proyek Anda"                     | `/kontak`                       | Primary              | "Konsultasikan dengan kami →" (mid-article inline) | `/kontak`              |
+| `/faq`                        | "Masih ada pertanyaan? Hubungi kami"    | `/kontak`                       | Secondary (outlined) | "Chat via WhatsApp →"                              | WhatsApp deep link     |
+| `/kontak`                     | "Jadwalkan Konsultasi Gratis"           | Calendly embed                  | Primary (full-width) | "Chat Langsung via WhatsApp"                       | WhatsApp deep link     |
 
 #### In-Section CTAs (Mid-Page)
 
@@ -2273,11 +2329,11 @@ The footer is the canonical location for the `Organization` schema injection. Im
 
 #### Sticky / Persistent CTAs
 
-| CTA | Pages | Behavior | Condition |
-|---|---|---|---|
-| Nav CTA pill "Mulai Konsultasi" | All pages | Always visible in sticky nav | — |
-| WhatsApp FAB | All pages (mobile + desktop) | Bottom-right, `z-index: 300` | Appears after 3s on page load; hides when contact form/Calendly is in viewport (IntersectionObserver) |
-| "Mulai Konsultasi" sticky bottom bar (mobile only) | `/services/[slug]`, `/capabilities`, `/portofolio/[slug]` | 48px bar at bottom of mobile viewport, ink-900 bg, cream text | Appears after scrolling past 80% of page height; hides on contact section |
+| CTA                                                | Pages                                                     | Behavior                                                      | Condition                                                                                             |
+| -------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Nav CTA pill "Mulai Konsultasi"                    | All pages                                                 | Always visible in sticky nav                                  | —                                                                                                     |
+| WhatsApp FAB                                       | All pages (mobile + desktop)                              | Bottom-right, `z-index: 300`                                  | Appears after 3s on page load; hides when contact form/Calendly is in viewport (IntersectionObserver) |
+| "Mulai Konsultasi" sticky bottom bar (mobile only) | `/services/[slug]`, `/capabilities`, `/portofolio/[slug]` | 48px bar at bottom of mobile viewport, ink-900 bg, cream text | Appears after scrolling past 80% of page height; hides on contact section                             |
 
 #### WhatsApp FAB
 
@@ -2295,6 +2351,7 @@ The footer is the canonical location for the `Organization` schema injection. Im
 #### CTA Copy Principles
 
 For this audience (Indonesian brand owners and entrepreneurs):
+
 1. **Specificity over urgency**: "Jadwalkan Konsultasi Gratis" outperforms "Hubungi Kami" — specificity reduces anxiety about what happens next
 2. **Outcome framing**: "Mulai Perjalanan Anda" > "Kirim Formulir" — frame the action as the beginning of something, not an administrative task
 3. **Free removes the first barrier**: "Gratis" in a CTA label (consultation, guide download) dramatically reduces friction for first contact
@@ -2312,13 +2369,13 @@ For this audience (Indonesian brand owners and entrepreneurs):
 
 #### A/B Test Candidates
 
-| Test | Variant A (Control) | Variant B | Hypothesis |
-|---|---|---|---|
-| Hero primary CTA label | "Mulai Konsultasi" | "Konsultasi Gratis →" | Adding "Gratis" may increase CTR on cold traffic |
-| Hero secondary CTA | "Lihat Portofolio →" (text link) | "Lihat Portofolio →" (outlined button) | Button may capture more clicks from non-readers |
-| Final CTA Band headline | "Bangun Brand Anda Bersama Kami" | "Wujudkan Produk Impian Anda" | Aspirational framing vs. partnership framing |
-| WhatsApp FAB visibility | Desktop + mobile | Mobile only | FAB on desktop may distract high-intent evaluators |
-| Process page primary CTA | Calendly inline embed | "Jadwalkan via Calendly" button → new tab | Inline embed may cause iframe trust issues |
+| Test                     | Variant A (Control)              | Variant B                                 | Hypothesis                                         |
+| ------------------------ | -------------------------------- | ----------------------------------------- | -------------------------------------------------- |
+| Hero primary CTA label   | "Mulai Konsultasi"               | "Konsultasi Gratis →"                     | Adding "Gratis" may increase CTR on cold traffic   |
+| Hero secondary CTA       | "Lihat Portofolio →" (text link) | "Lihat Portofolio →" (outlined button)    | Button may capture more clicks from non-readers    |
+| Final CTA Band headline  | "Bangun Brand Anda Bersama Kami" | "Wujudkan Produk Impian Anda"             | Aspirational framing vs. partnership framing       |
+| WhatsApp FAB visibility  | Desktop + mobile                 | Mobile only                               | FAB on desktop may distract high-intent evaluators |
+| Process page primary CTA | Calendly inline embed            | "Jadwalkan via Calendly" button → new tab | Inline embed may cause iframe trust issues         |
 
 <!-- END_SECTION_38 -->
 
@@ -2346,15 +2403,23 @@ For this audience (Indonesian brand owners and entrepreneurs):
   --accent-tint: #ede0c4;
 
   /* Fonts */
-  --font-serif: 'DM Serif Display', Georgia, serif;
-  --font-sans: 'DM Sans', system-ui, sans-serif;
-  --font-mono: 'DM Mono', 'Courier New', monospace;
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", "Courier New", monospace;
 
   /* Spacing (8px base) */
-  --sp-1: 4px;   --sp-2: 8px;   --sp-3: 12px;
-  --sp-4: 16px;  --sp-5: 20px;  --sp-6: 24px;
-  --sp-8: 32px;  --sp-10: 40px; --sp-12: 48px;
-  --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+  --sp-24: 96px;
 
   /* Transitions */
   --t-fast: 150ms ease;
@@ -2363,4 +2428,3 @@ For this audience (Indonesian brand owners and entrepreneurs):
   --t-reveal: 600ms cubic-bezier(0, 0, 0.2, 1);
 }
 ```
-

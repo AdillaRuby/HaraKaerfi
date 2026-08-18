@@ -26,26 +26,33 @@ export function CTABand({
   className,
 }: CTABandProps) {
   return (
-    <section className={cn("section-padding-y bg-navy text-center border-t border-cream-50/10", className)}>
+    <section
+      className={cn("section-padding-y bg-navy border-cream-50/10 border-t text-center", className)}
+    >
       <div className="container-default">
         {eyebrow && (
-          <div className="text-xs font-sans font-bold tracking-widest uppercase text-gold-warm mb-3">
+          <div className="text-gold-warm mb-3 font-sans text-xs font-bold tracking-widest uppercase">
             — {eyebrow}
           </div>
         )}
-        
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-extrabold text-cream-50 leading-tight tracking-tight mx-auto mb-4 max-w-[640px]">
+
+        <h2 className="text-cream-50 mx-auto mb-4 max-w-[640px] font-sans text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl md:text-5xl">
           {headline}
         </h2>
-        
+
         {subtext && (
-          <p className="text-base text-ink-300 font-sans font-normal leading-relaxed mx-auto mb-8 max-w-[540px]">
+          <p className="text-ink-300 mx-auto mb-8 max-w-[540px] font-sans text-base leading-relaxed font-normal">
             {subtext}
           </p>
         )}
-        
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button variant="primary" size="lg" className="w-full sm:w-auto font-sans font-bold" asChild>
+
+        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <Button
+            variant="primary"
+            size="lg"
+            className="w-full font-sans font-bold sm:w-auto"
+            asChild
+          >
             <Link href={primaryCTA.href} target="_blank" rel="noopener noreferrer">
               {primaryCTA.label}
             </Link>
@@ -53,7 +60,7 @@ export function CTABand({
           {secondaryCTA && (
             <Link
               href={secondaryCTA.href}
-              className="text-gold-warm hover:text-white transition-colors py-3 px-2 text-base font-sans font-semibold"
+              className="text-gold-warm px-2 py-3 font-sans text-base font-semibold transition-colors hover:text-white"
             >
               {secondaryCTA.label}
             </Link>

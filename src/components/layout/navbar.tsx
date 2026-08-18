@@ -27,14 +27,14 @@ export function Navbar() {
         className={cn(
           "fixed top-0 z-50 w-full transition-all duration-300",
           scrolled
-            ? "bg-white/95 backdrop-blur-md border-b border-border shadow-sm"
-            : "bg-transparent"
+            ? "border-border border-b bg-white/95 shadow-sm backdrop-blur-md"
+            : "bg-transparent",
         )}
       >
-        <div className="container-default flex h-16 md:h-[72px] items-center justify-between">
+        <div className="container-default flex h-16 items-center justify-between md:h-[72px]">
           {/* Logo */}
           <Link href="/" className="flex items-center">
-            <Logo 
+            <Logo
               variant={scrolled ? "dark" : "white"}
               size="md"
               className="transition-all duration-300"
@@ -42,16 +42,16 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden items-center gap-8 lg:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "text-[14px] font-sans font-medium tracking-wide transition-colors",
+                  "font-sans text-[14px] font-medium tracking-wide transition-colors",
                   scrolled
                     ? "text-ink-700 hover:text-ink-900 font-semibold"
-                    : "text-cream-50/85 hover:text-cream-50 font-medium"
+                    : "text-cream-50/85 hover:text-cream-50 font-medium",
                 )}
               >
                 {link.label}
@@ -65,12 +65,12 @@ export function Navbar() {
               href="https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20ingin%20konsultasi%20maklon%20kosmetik.%20Bisa%20bantu%20saya%3F"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick('navbar-desktop')}
+              onClick={() => trackWhatsAppClick("navbar-desktop")}
               className={cn(
-                "inline-flex items-center gap-1.5 h-10 px-5 text-[13px] font-sans font-bold rounded-lg transition-all duration-200",
+                "inline-flex h-10 items-center gap-1.5 rounded-lg px-5 font-sans text-[13px] font-bold transition-all duration-200",
                 scrolled
                   ? "bg-gold-warm text-navy hover:bg-gold-deep hover:text-white"
-                  : "bg-gold-warm text-navy hover:bg-gold-deep hover:text-white"
+                  : "bg-gold-warm text-navy hover:bg-gold-deep hover:text-white",
               )}
             >
               Konsultasi
@@ -82,8 +82,8 @@ export function Navbar() {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={cn(
-              "lg:hidden p-3 -mr-3 transition-colors",
-              scrolled ? "text-ink-900" : "text-cream-50"
+              "-mr-3 p-3 transition-colors lg:hidden",
+              scrolled ? "text-ink-900" : "text-cream-50",
             )}
             aria-label="Toggle menu"
           >
@@ -94,14 +94,14 @@ export function Navbar() {
 
       {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-navy lg:hidden">
-          <div className="container-default pt-20 pb-8 min-h-screen flex flex-col">
-            <nav className="flex flex-col gap-5 flex-1">
+        <div className="bg-navy fixed inset-0 z-40 lg:hidden">
+          <div className="container-default flex min-h-screen flex-col pt-20 pb-8">
+            <nav className="flex flex-1 flex-col gap-5">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-2xl md:text-3xl font-sans font-bold text-cream-50 hover:text-gold-warm transition-colors py-2 tracking-tight"
+                  className="text-cream-50 hover:text-gold-warm py-2 font-sans text-2xl font-bold tracking-tight transition-colors md:text-3xl"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {link.label}
@@ -109,16 +109,16 @@ export function Navbar() {
               ))}
             </nav>
 
-            <div className="pt-6 mt-auto border-t border-cream-50/10">
+            <div className="border-cream-50/10 mt-auto border-t pt-6">
               <Link
                 href="https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20ingin%20konsultasi%20maklon%20kosmetik.%20Bisa%20bantu%20saya%3F"
                 onClick={() => {
                   setMobileMenuOpen(false)
-                  trackWhatsAppClick('navbar-mobile')
+                  trackWhatsAppClick("navbar-mobile")
                 }}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full h-14 bg-gold-warm text-navy font-sans font-bold text-base rounded-lg transition-colors hover:bg-gold-deep hover:text-white"
+                className="bg-gold-warm text-navy hover:bg-gold-deep flex h-14 w-full items-center justify-center gap-2 rounded-lg font-sans text-base font-bold transition-colors hover:text-white"
               >
                 Konsultasi via WhatsApp
                 <span aria-hidden="true">→</span>

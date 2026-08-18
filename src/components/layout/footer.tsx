@@ -3,30 +3,30 @@ import Image from "next/image"
 
 export function Footer() {
   return (
-    <footer id="kontak" className="bg-navy scroll-mt-16 border-t border-cream-50/5">
+    <footer id="kontak" className="bg-navy border-cream-50/5 scroll-mt-16 border-t">
       <div className="container-default py-12 md:py-16 lg:py-20">
         {/* Footer Grid */}
-        <div className="space-y-10 md:space-y-12 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-12">
-          
+        <div className="space-y-10 md:space-y-12 lg:grid lg:grid-cols-12 lg:gap-12 lg:space-y-0">
           {/* Brand Section */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="space-y-5 lg:col-span-5">
             <Link href="/" className="inline-block">
               <Image
                 src="/images/logo-harakaerfi.jpg"
                 alt="PT Haraka Erfi Kosmetindo Abadi"
                 width={120}
                 height={120}
-                className="w-20 h-20 object-contain rounded-xl"
+                className="h-20 w-20 rounded-xl object-contain"
               />
             </Link>
-            <p className="text-sm md:text-[15px] text-ink-300 max-w-md leading-relaxed">
-              PT Haraka Erfi adalah Unit Usaha dari Hakara Manufacturing. Kami Manajemen PT Haraka siap memberikan pelayanan terbaik dengan jaminan kepuasan pelanggan secara optimal.
+            <p className="text-ink-300 max-w-md text-sm leading-relaxed md:text-[15px]">
+              PT Haraka Erfi adalah Unit Usaha dari Hakara Manufacturing. Kami Manajemen PT Haraka
+              siap memberikan pelayanan terbaik dengan jaminan kepuasan pelanggan secara optimal.
             </p>
           </div>
 
           {/* Layanan Links */}
           <div className="lg:col-span-3">
-            <h3 className="text-[11px] font-mono uppercase tracking-widest text-gold-warm mb-4">
+            <h3 className="text-gold-warm mb-4 font-mono text-[11px] tracking-widest uppercase">
               Layanan Maklon
             </h3>
             <ul className="space-y-3">
@@ -41,7 +41,7 @@ export function Footer() {
                     href={`https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Maklon%20${item.text}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-ink-300 hover:text-cream-50 transition-colors py-1 block"
+                    className="text-ink-300 hover:text-cream-50 block py-1 text-sm transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -52,21 +52,29 @@ export function Footer() {
 
           {/* Kontak Details */}
           <div className="lg:col-span-4">
-            <h3 className="text-[11px] font-mono uppercase tracking-widest text-gold-warm mb-4">
+            <h3 className="text-gold-warm mb-4 font-mono text-[11px] tracking-widest uppercase">
               Contact Info
             </h3>
-            <address className="not-italic text-sm text-ink-300 space-y-4">
+            <address className="text-ink-300 space-y-4 text-sm not-italic">
               <div>
-                <span className="font-mono text-[10px] text-gold-pale block uppercase tracking-widest mb-1">Head Office</span>
+                <span className="text-gold-pale mb-1 block font-mono text-[10px] tracking-widest uppercase">
+                  Head Office
+                </span>
                 <p className="leading-relaxed">
-                  PT HARAKA MULTIFAEDAH<br />
-                  Jl. Raya Cimatis No. 80, Kel. Jatikarya, Kec. Jatisampurna, Bekasi<br />
-                  <span className="text-xs text-cream-50/40">(Belakang Plaza Cibubur, Dekat Citra Grand)</span>
+                  PT HARAKA MULTIFAEDAH
+                  <br />
+                  Jl. Raya Cimatis No. 80, Kel. Jatikarya, Kec. Jatisampurna, Bekasi
+                  <br />
+                  <span className="text-cream-50/40 text-xs">
+                    (Belakang Plaza Cibubur, Dekat Citra Grand)
+                  </span>
                 </p>
               </div>
               <div className="space-y-2">
                 <p>
-                  <span className="font-mono text-[10px] text-gold-pale block uppercase tracking-widest mb-0.5">Customer Service</span>
+                  <span className="text-gold-pale mb-0.5 block font-mono text-[10px] tracking-widest uppercase">
+                    Customer Service
+                  </span>
                   <a
                     href="https://wa.me/6283137030656?text=Hallo%20Admin%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20Haraka%20Erfi.%20Bisa%20dibantu%3F"
                     target="_blank"
@@ -77,13 +85,17 @@ export function Footer() {
                   </a>
                 </p>
                 <p>
-                  <span className="font-mono text-[10px] text-gold-pale block uppercase tracking-widest mb-0.5">Telepon Kantor</span>
+                  <span className="text-gold-pale mb-0.5 block font-mono text-[10px] tracking-widest uppercase">
+                    Telepon Kantor
+                  </span>
                   <a href="tel:02139733633" className="hover:text-cream-50 transition-colors">
                     021-39733633
                   </a>
                 </p>
                 <p>
-                  <span className="font-mono text-[10px] text-gold-pale block uppercase tracking-widest mb-0.5">Email</span>
+                  <span className="text-gold-pale mb-0.5 block font-mono text-[10px] tracking-widest uppercase">
+                    Email
+                  </span>
                   <a
                     href="mailto:info@harakamultifaedah.co.id"
                     className="hover:text-cream-50 transition-colors"
@@ -94,19 +106,26 @@ export function Footer() {
               </div>
             </address>
           </div>
-
         </div>
 
         {/* Footer Bottom */}
-        <div className="border-t border-cream-50/5 mt-10 md:mt-12 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-cream-50/40">
+        <div className="border-cream-50/5 mt-10 flex flex-col items-center justify-between gap-4 border-t pt-6 md:mt-12 md:flex-row md:pt-8">
+          <p className="text-cream-50/40 text-xs">
             © Copyright 2024 - 2026 PT Haraka Erfi. All Rights Reserved.
           </p>
-          <div className="flex gap-6 text-xs text-cream-50/40">
-            <Link href="/#tentang" className="hover:text-cream-50/60 transition-colors py-1">Tentang</Link>
-            <Link href="/#produk" className="hover:text-cream-50/60 transition-colors py-1">Produk</Link>
-            <Link href="/#layanan" className="hover:text-cream-50/60 transition-colors py-1">Layanan</Link>
-            <Link href="/#prosedur" className="hover:text-cream-50/60 transition-colors py-1">Prosedur</Link>
+          <div className="text-cream-50/40 flex gap-6 text-xs">
+            <Link href="/#tentang" className="hover:text-cream-50/60 py-1 transition-colors">
+              Tentang
+            </Link>
+            <Link href="/#produk" className="hover:text-cream-50/60 py-1 transition-colors">
+              Produk
+            </Link>
+            <Link href="/#layanan" className="hover:text-cream-50/60 py-1 transition-colors">
+              Layanan
+            </Link>
+            <Link href="/#prosedur" className="hover:text-cream-50/60 py-1 transition-colors">
+              Prosedur
+            </Link>
           </div>
         </div>
       </div>

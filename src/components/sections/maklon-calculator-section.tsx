@@ -30,45 +30,47 @@ export function MaklonCalculatorSection() {
   // Generate dynamic pre-filled WhatsApp text
   const waText = encodeURIComponent(
     `Halo Admin PT Haraka Erfi, saya ingin konsultasi estimasi maklon:\n\n` +
-    `• Kategori: ${currentCat?.name}\n` +
-    `• Quantitas: ${currentQty?.label}\n` +
-    `• Notifikasi BPOM: Ya\n` +
-    `• Sertifikasi Halal: ${includeHalal ? "Ya" : "Tidak"}\n` +
-    `• Desain & Packaging: ${includeDesign ? "Ya" : "Tidak"}\n\n` +
-    `Mohon info estimasi biaya dan tahapan sampel R&D selanjutnya. Terima kasih!`
+      `• Kategori: ${currentCat?.name}\n` +
+      `• Quantitas: ${currentQty?.label}\n` +
+      `• Notifikasi BPOM: Ya\n` +
+      `• Sertifikasi Halal: ${includeHalal ? "Ya" : "Tidak"}\n` +
+      `• Desain & Packaging: ${includeDesign ? "Ya" : "Tidak"}\n\n` +
+      `Mohon info estimasi biaya dan tahapan sampel R&D selanjutnya. Terima kasih!`,
   )
 
   const waUrl = `https://wa.me/6283137030656?text=${waText}`
 
   return (
-    <section id="kalkulator" className="section-padding-y bg-navy text-cream-50 scroll-mt-16 overflow-hidden">
+    <section
+      id="kalkulator"
+      className="section-padding-y bg-navy text-cream-50 scroll-mt-16 overflow-hidden"
+    >
       <div className="container-default">
         {/* Title */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="max-w-[680px] mb-12 md:mb-16"
+          className="mb-12 max-w-[680px] md:mb-16"
         >
           <SectionLabel dark>Simulasi Interaktif</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-cream-50 mb-4 leading-tight">
+          <h2 className="text-cream-50 mb-4 font-sans text-3xl leading-tight font-bold tracking-tight sm:text-4xl md:text-5xl">
             Kalkulator Estimasi Maklon
           </h2>
-          <p className="text-base text-ink-300 font-sans font-normal leading-relaxed">
-            Hitung simulasi kebutuhan produksi brand Anda, dapatkan rincian estimasi, dan langsung hubungi admin via WhatsApp.
+          <p className="text-ink-300 font-sans text-base leading-relaxed font-normal">
+            Hitung simulasi kebutuhan produksi brand Anda, dapatkan rincian estimasi, dan langsung
+            hubungi admin via WhatsApp.
           </p>
         </motion.div>
 
         {/* Calculator Grid */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-          
           {/* Controls Column (8 Cols) */}
-          <div className="lg:col-span-7 space-y-8">
-            
+          <div className="space-y-8 lg:col-span-7">
             {/* Step 1: Category */}
             <div>
-              <label className="font-sans text-xs font-bold text-gold-warm uppercase tracking-wider block mb-3">
+              <label className="text-gold-warm mb-3 block font-sans text-xs font-bold tracking-wider uppercase">
                 1. Pilih Kategori Produk
               </label>
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
@@ -76,19 +78,17 @@ export function MaklonCalculatorSection() {
                   <button
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`p-4 rounded-xl border text-left transition-all duration-200 ${
+                    className={`rounded-xl border p-4 text-left transition-all duration-200 ${
                       selectedCategory === cat.id
                         ? "bg-gold-warm/15 border-gold-warm text-cream-50 shadow-md"
                         : "bg-navy-soft border-cream-50/10 text-ink-300 hover:border-cream-50/25"
                     }`}
                   >
-                    <div className="font-sans font-bold text-sm text-cream-50 mb-1 flex items-center justify-between">
+                    <div className="text-cream-50 mb-1 flex items-center justify-between font-sans text-sm font-bold">
                       {cat.name}
-                      {selectedCategory === cat.id && (
-                        <Check className="w-4 h-4 text-gold-warm" />
-                      )}
+                      {selectedCategory === cat.id && <Check className="text-gold-warm h-4 w-4" />}
                     </div>
-                    <div className="text-xs text-ink-300 font-normal">{cat.desc}</div>
+                    <div className="text-ink-300 text-xs font-normal">{cat.desc}</div>
                   </button>
                 ))}
               </div>
@@ -96,7 +96,7 @@ export function MaklonCalculatorSection() {
 
             {/* Step 2: Quantity */}
             <div>
-              <label className="font-sans text-xs font-bold text-gold-warm uppercase tracking-wider block mb-3">
+              <label className="text-gold-warm mb-3 block font-sans text-xs font-bold tracking-wider uppercase">
                 2. Target Jumlah Pemesanan (MOQ)
               </label>
               <div className="grid grid-cols-3 gap-3">
@@ -104,14 +104,14 @@ export function MaklonCalculatorSection() {
                   <button
                     key={qty.id}
                     onClick={() => setSelectedQuantity(qty.id)}
-                    className={`p-4 rounded-xl border text-center transition-all duration-200 ${
+                    className={`rounded-xl border p-4 text-center transition-all duration-200 ${
                       selectedQuantity === qty.id
                         ? "bg-gold-warm/15 border-gold-warm text-cream-50 shadow-md"
                         : "bg-navy-soft border-cream-50/10 text-ink-300 hover:border-cream-50/25"
                     }`}
                   >
-                    <span className="text-xs text-gold-warm font-bold block mb-1">{qty.tag}</span>
-                    <div className="font-sans font-bold text-base text-cream-50">{qty.label}</div>
+                    <span className="text-gold-warm mb-1 block text-xs font-bold">{qty.tag}</span>
+                    <div className="text-cream-50 font-sans text-base font-bold">{qty.label}</div>
                   </button>
                 ))}
               </div>
@@ -119,100 +119,115 @@ export function MaklonCalculatorSection() {
 
             {/* Step 3: Addons */}
             <div>
-              <label className="font-sans text-xs font-bold text-gold-warm uppercase tracking-wider block mb-3">
+              <label className="text-gold-warm mb-3 block font-sans text-xs font-bold tracking-wider uppercase">
                 3. Layanan Tambahan Legalitas & Desain
               </label>
               <div className="space-y-3">
-                <div className="p-4 rounded-xl bg-navy-soft border border-cream-50/10 flex items-center justify-between">
+                <div className="bg-navy-soft border-cream-50/10 flex items-center justify-between rounded-xl border p-4">
                   <div>
-                    <div className="font-sans font-bold text-sm text-cream-50">Notifikasi Resmi BPOM</div>
-                    <div className="text-xs text-ink-300">Pendampingan pengurusan notifikasi izin edar BPOM</div>
+                    <div className="text-cream-50 font-sans text-sm font-bold">
+                      Notifikasi Resmi BPOM
+                    </div>
+                    <div className="text-ink-300 text-xs">
+                      Pendampingan pengurusan notifikasi izin edar BPOM
+                    </div>
                   </div>
-                  <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30">
+                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-400">
                     Wajib &amp; Termasuk
                   </span>
                 </div>
 
                 <button
                   onClick={() => setIncludeHalal(!includeHalal)}
-                  className={`w-full p-4 rounded-xl border text-left flex items-center justify-between transition-all duration-200 ${
+                  className={`flex w-full items-center justify-between rounded-xl border p-4 text-left transition-all duration-200 ${
                     includeHalal
                       ? "bg-gold-warm/10 border-gold-warm/60 text-cream-50"
                       : "bg-navy-soft border-cream-50/10 text-ink-300"
                   }`}
                 >
                   <div>
-                    <div className="font-sans font-bold text-sm text-cream-50">Sertifikasi Halal MUI</div>
-                    <div className="text-xs text-ink-300">Pengurusan pendampingan sertifikat Halal</div>
+                    <div className="text-cream-50 font-sans text-sm font-bold">
+                      Sertifikasi Halal MUI
+                    </div>
+                    <div className="text-ink-300 text-xs">
+                      Pengurusan pendampingan sertifikat Halal
+                    </div>
                   </div>
-                  <div className={`w-5 h-5 rounded-md border flex items-center justify-center ${includeHalal ? "bg-gold-warm border-gold-warm text-navy" : "border-cream-50/30"}`}>
-                    {includeHalal && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                  <div
+                    className={`flex h-5 w-5 items-center justify-center rounded-md border ${includeHalal ? "bg-gold-warm border-gold-warm text-navy" : "border-cream-50/30"}`}
+                  >
+                    {includeHalal && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                   </div>
                 </button>
 
                 <button
                   onClick={() => setIncludeDesign(!includeDesign)}
-                  className={`w-full p-4 rounded-xl border text-left flex items-center justify-between transition-all duration-200 ${
+                  className={`flex w-full items-center justify-between rounded-xl border p-4 text-left transition-all duration-200 ${
                     includeDesign
                       ? "bg-gold-warm/10 border-gold-warm/60 text-cream-50"
                       : "bg-navy-soft border-cream-50/10 text-ink-300"
                   }`}
                 >
                   <div>
-                    <div className="font-sans font-bold text-sm text-cream-50">Desain Logo &amp; Kemasan Premium</div>
-                    <div className="text-xs text-ink-300">Layanan konseptor desain produk A-Z</div>
+                    <div className="text-cream-50 font-sans text-sm font-bold">
+                      Desain Logo &amp; Kemasan Premium
+                    </div>
+                    <div className="text-ink-300 text-xs">Layanan konseptor desain produk A-Z</div>
                   </div>
-                  <div className={`w-5 h-5 rounded-md border flex items-center justify-center ${includeDesign ? "bg-gold-warm border-gold-warm text-navy" : "border-cream-50/30"}`}>
-                    {includeDesign && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                  <div
+                    className={`flex h-5 w-5 items-center justify-center rounded-md border ${includeDesign ? "bg-gold-warm border-gold-warm text-navy" : "border-cream-50/30"}`}
+                  >
+                    {includeDesign && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                   </div>
                 </button>
               </div>
             </div>
-
           </div>
 
           {/* Result Card Column (5 Cols) */}
           <div className="lg:col-span-5">
-            <div className="sticky top-24 p-6 sm:p-8 rounded-2xl bg-navy-soft border border-gold-warm/40 shadow-2xl space-y-6">
-              
-              <div className="flex items-center justify-between border-b border-cream-50/10 pb-4">
+            <div className="bg-navy-soft border-gold-warm/40 sticky top-24 space-y-6 rounded-2xl border p-6 shadow-2xl sm:p-8">
+              <div className="border-cream-50/10 flex items-center justify-between border-b pb-4">
                 <div className="flex items-center gap-2">
-                  <Calculator className="w-5 h-5 text-gold-warm" />
-                  <span className="font-sans font-bold text-sm text-cream-50">Ringkasan Estimasi</span>
+                  <Calculator className="text-gold-warm h-5 w-5" />
+                  <span className="text-cream-50 font-sans text-sm font-bold">
+                    Ringkasan Estimasi
+                  </span>
                 </div>
-                <span className="text-[11px] font-bold text-gold-warm bg-gold-warm/15 px-2.5 py-1 rounded-full border border-gold-warm/30">
+                <span className="text-gold-warm bg-gold-warm/15 border-gold-warm/30 rounded-full border px-2.5 py-1 text-[11px] font-bold">
                   ± 30 Hari Kerja
                 </span>
               </div>
 
               {/* Summary Items */}
-              <div className="space-y-3 text-sm font-sans">
-                <div className="flex justify-between py-1 border-b border-cream-50/5">
+              <div className="space-y-3 font-sans text-sm">
+                <div className="border-cream-50/5 flex justify-between border-b py-1">
                   <span className="text-ink-300">Kategori:</span>
-                  <span className="font-bold text-cream-50">{currentCat?.name}</span>
+                  <span className="text-cream-50 font-bold">{currentCat?.name}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-cream-50/5">
+                <div className="border-cream-50/5 flex justify-between border-b py-1">
                   <span className="text-ink-300">Jumlah Batch:</span>
-                  <span className="font-bold text-gold-warm">{currentQty?.label}</span>
+                  <span className="text-gold-warm font-bold">{currentQty?.label}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-cream-50/5">
+                <div className="border-cream-50/5 flex justify-between border-b py-1">
                   <span className="text-ink-300">BPOM:</span>
                   <span className="font-bold text-emerald-400">Termasuk</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-cream-50/5">
+                <div className="border-cream-50/5 flex justify-between border-b py-1">
                   <span className="text-ink-300">Halal:</span>
-                  <span className="font-bold text-cream-50">{includeHalal ? "Ya" : "Tidak"}</span>
+                  <span className="text-cream-50 font-bold">{includeHalal ? "Ya" : "Tidak"}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-cream-50/5">
+                <div className="border-cream-50/5 flex justify-between border-b py-1">
                   <span className="text-ink-300">Desain Kemasan:</span>
-                  <span className="font-bold text-cream-50">{includeDesign ? "Ya" : "Tidak"}</span>
+                  <span className="text-cream-50 font-bold">{includeDesign ? "Ya" : "Tidak"}</span>
                 </div>
               </div>
 
               {/* Notice */}
-              <div className="p-4 rounded-xl bg-gold-warm/10 border border-gold-warm/20 text-xs text-cream-50/80 leading-relaxed">
-                <Sparkles className="w-4 h-4 text-gold-warm mb-1" />
-                Estimasi biaya akurat akan dihitung langsung oleh tim R&amp;D sesuai bahan aktif dan spesifikasi wadah kemasan pilihan Anda.
+              <div className="bg-gold-warm/10 border-gold-warm/20 text-cream-50/80 rounded-xl border p-4 text-xs leading-relaxed">
+                <Sparkles className="text-gold-warm mb-1 h-4 w-4" />
+                Estimasi biaya akurat akan dihitung langsung oleh tim R&amp;D sesuai bahan aktif dan
+                spesifikasi wadah kemasan pilihan Anda.
               </div>
 
               {/* Action Button */}
@@ -220,15 +235,13 @@ export function MaklonCalculatorSection() {
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 w-full h-14 bg-gold-warm hover:bg-gold-deep text-navy hover:text-white font-sans font-bold text-base rounded-xl transition-all duration-200 shadow-lg shadow-gold-warm/15 group"
+                className="bg-gold-warm hover:bg-gold-deep text-navy shadow-gold-warm/15 group flex h-14 w-full items-center justify-center gap-2.5 rounded-xl font-sans text-base font-bold shadow-lg transition-all duration-200 hover:text-white"
               >
                 Kirim Rincian ke WhatsApp
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
-
             </div>
           </div>
-
         </div>
       </div>
     </section>

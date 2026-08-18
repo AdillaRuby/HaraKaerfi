@@ -9,12 +9,15 @@ The complete visual design system for Haraka Erfi has been implemented and is re
 ## What's Been Created
 
 ### 1. **Typography System**
+
 ✅ **3 Fonts from DM superfamily**:
+
 - DM Serif Display (editorial headlines)
 - DM Sans (readable body/UI)
 - DM Mono (data/labels)
 
 ✅ **12 Typography Classes** with fluid responsive sizing:
+
 ```
 .display-xl, .display-lg, .display-md
 .heading-xl, .heading-lg, .heading-md, .heading-sm
@@ -28,7 +31,9 @@ The complete visual design system for Haraka Erfi has been implemented and is re
 ---
 
 ### 2. **Color System**
+
 ✅ **Restrained Neutral Palette**:
+
 - **Base**: Warm cream (#fdfcf7) + deep charcoal (#1a1917)
 - **Accent**: Warm gold (#c9a96e) — used sparingly
 - **No gradients, no neon, no purple/blue startup colors**
@@ -36,6 +41,7 @@ The complete visual design system for Haraka Erfi has been implemented and is re
 ✅ **9 Cream & Ink shades** + 3 Gold variants + functional colors
 
 ✅ **Usage Rules**:
+
 - Gold appears max 2× per viewport
 - Background alternation: cream-50 → cream-100 → charcoal
 - Flat fills only, no drop shadows
@@ -43,7 +49,9 @@ The complete visual design system for Haraka Erfi has been implemented and is re
 ---
 
 ### 3. **Layout Grid**
+
 ✅ **4 Container Widths**:
+
 ```
 container-max         1280px    Global max
 container-editorial   760px     Articles, prose
@@ -52,11 +60,13 @@ container-form        640px     Forms
 ```
 
 ✅ **Responsive Gutters**:
+
 - Mobile: 24px
-- Tablet: 48px  
+- Tablet: 48px
 - Desktop: 80px
 
 ✅ **Section Rhythm**:
+
 - Mobile: 64px top/bottom
 - Desktop: 96px top/bottom
 
@@ -67,6 +77,7 @@ container-form        640px     Forms
 ### 4. **Components Created**
 
 #### UI Primitives (`src/components/ui/`)
+
 ✅ **Button** — 4 variants (primary, secondary, pill, ghost) × 3 sizes  
 ✅ **SectionLabel** — Eyebrow with dash prefix  
 ✅ **StatBlock** — Large number + label + subtext  
@@ -76,15 +87,18 @@ container-form        640px     Forms
 ✅ **ArticleCard** — Thumbnail + metadata + title
 
 #### Section Components (`src/components/sections/`)
+
 ✅ **CTABand** — Full-width conversion section
 
 #### Layout Components (`src/components/layout/`)
+
 ✅ **Navbar** — Sticky, scroll-aware navigation  
 ✅ **Footer** — 4-column grid footer
 
 ---
 
 ### 5. **Design Tokens**
+
 All tokens defined in `src/styles/globals.css` via Tailwind v4 `@theme`:
 
 ✅ **18 Spacing tokens** (8px grid: 4px → 192px)  
@@ -96,6 +110,7 @@ All tokens defined in `src/styles/globals.css` via Tailwind v4 `@theme`:
 ---
 
 ### 6. **Utility Classes**
+
 ✅ **Typography**: `.display-xl`, `.heading-lg`, `.body-md`, `.caption`, etc.  
 ✅ **Colors**: `.bg-page`, `.bg-alt`, `.bg-dark`, `.text-primary`, `.text-muted`  
 ✅ **Links**: `.link-inline`, `.link-arrow` (with animated →)  
@@ -109,9 +124,11 @@ All tokens defined in `src/styles/globals.css` via Tailwind v4 `@theme`:
 ---
 
 ### 7. **Design Showcase**
+
 ✅ **Live Demo Page**: `/design-system`
 
 Visit `http://localhost:3000/design-system` to see:
+
 - All typography scales
 - Color palette swatches
 - Button variants
@@ -154,26 +171,26 @@ Visit `http://localhost:3000/design-system` to see:
 ✅ **Reduced motion** — All animations disabled when `prefers-reduced-motion: reduce`  
 ✅ **Color contrast** — 14:1 on body text (WCAG AAA), 4.5:1+ on all UI (WCAG AA)  
 ✅ **Touch targets** — Minimum 44×44px on all tappable elements  
-✅ **Semantic HTML** — Proper heading hierarchy, landmark regions  
+✅ **Semantic HTML** — Proper heading hierarchy, landmark regions
 
 ---
 
 ## Usage Examples
 
 ### Import Components
+
 ```tsx
 import { Button, SectionLabel, StatBlock, ServiceCard } from "@/components/ui"
 import { CTABand } from "@/components/sections/cta-band"
 ```
 
 ### Build a Section
+
 ```tsx
 <section className="section-padding-y bg-alt">
   <div className="container-default">
     <SectionLabel>Layanan Kami</SectionLabel>
-    <h2 className="display-md mb-12">
-      Solusi Manufaktur End-to-End
-    </h2>
+    <h2 className="display-md mb-12">Solusi Manufaktur End-to-End</h2>
     <div className="grid-4">
       <ServiceCard
         number="01"
@@ -188,6 +205,7 @@ import { CTABand } from "@/components/sections/cta-band"
 ```
 
 ### Use Typography Classes
+
 ```tsx
 <h1 className="display-xl text-primary">
   Mitra Manufaktur Kosmetik Premium
@@ -205,10 +223,12 @@ import { CTABand } from "@/components/sections/cta-band"
 ## Files Created
 
 ### Core System
+
 - `src/styles/globals.css` — **All design tokens + utility classes** (500+ lines)
 - `DESIGN_SYSTEM.md` — **Complete documentation** (typography, colors, layout, components)
 
 ### Components
+
 - `src/components/ui/button.tsx`
 - `src/components/ui/section-label.tsx`
 - `src/components/ui/stat-block.tsx`
@@ -222,6 +242,7 @@ import { CTABand } from "@/components/sections/cta-band"
 - `src/components/layout/footer.tsx`
 
 ### Demo
+
 - `src/app/design-system/page.tsx` — **Live showcase of all components**
 
 ---

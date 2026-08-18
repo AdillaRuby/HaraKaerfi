@@ -25,7 +25,7 @@ export default function HomePage() {
       <PortfolioSection />
       <ProcessSection />
       <FAQSection />
-      <CTABand 
+      <CTABand
         eyebrow="Siap Memulai?"
         headline="Siap Punya Brand Kosmetik Sendiri?"
         subtext="Mulai dari ide, formula, hingga produk siap dipasarkan — konsultasikan kebutuhan brand Anda bersama tim Haraka Erfi."

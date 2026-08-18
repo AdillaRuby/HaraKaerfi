@@ -1,30 +1,32 @@
 export function TrustStrip() {
   const certifications = ["BPOM", "HALAL", "CPKB", "ISO 22716"]
-  
-  const stats = [
-    { value: "Est. 2015", label: "Berpengalaman" },
-  ]
+
+  const stats = [{ value: "Est. 2015", label: "Berpengalaman" }]
 
   return (
-    <section className="bg-cream-50 py-4 md:py-5 border-b border-border/30">
+    <section className="bg-cream-50 border-border/30 border-b py-4 md:py-5">
       <div className="container-default">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           {/* Certifications */}
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-5 md:gap-8 font-mono text-[11px] uppercase tracking-widest text-ink-500">
+          <div className="text-ink-500 flex flex-wrap items-center justify-center gap-5 font-mono text-[11px] tracking-widest uppercase sm:justify-start md:gap-8">
             {certifications.map((cert) => (
               <span key={cert}>{cert}</span>
             ))}
           </div>
 
           {/* Separator */}
-          <div className="hidden sm:block w-px h-6 bg-border" />
+          <div className="bg-border hidden h-6 w-px sm:block" />
 
           {/* Stats */}
           <div className="flex items-center gap-6">
             {stats.map((stat, index) => (
               <div key={index} className="text-center sm:text-right">
-                <div className="font-mono text-xs md:text-sm text-ink-900 leading-tight font-medium">{stat.value}</div>
-                <div className="text-[10px] text-ink-500 mt-0.5 uppercase tracking-wide">{stat.label}</div>
+                <div className="text-ink-900 font-mono text-xs leading-tight font-medium md:text-sm">
+                  {stat.value}
+                </div>
+                <div className="text-ink-500 mt-0.5 text-[10px] tracking-wide uppercase">
+                  {stat.label}
+                </div>
               </div>
             ))}
           </div>

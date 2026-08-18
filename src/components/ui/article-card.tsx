@@ -20,27 +20,22 @@ export function ArticleCard({
   className,
 }: ArticleCardProps) {
   return (
-    <Link
-      href={`/jurnal/${slug}`}
-      className={cn("block group", className)}
-    >
-      <div className="relative overflow-hidden mb-5">
+    <Link href={`/jurnal/${slug}`} className={cn("group block", className)}>
+      <div className="relative mb-5 overflow-hidden">
         <Image
           src={thumbnailSrc}
           alt={title}
           width={400}
           height={225}
-          className="image-editorial image-ratio-16-9 group-hover:scale-102 transition-transform duration-300"
+          className="image-editorial image-ratio-16-9 transition-transform duration-300 group-hover:scale-102"
         />
       </div>
       <div className="label text-gold-deep mb-2">{category}</div>
-      <h3 className="heading-md text-ink-900 group-hover:underline decoration-gold-warm transition-all">
+      <h3 className="heading-md text-ink-900 decoration-gold-warm transition-all group-hover:underline">
         {title}
       </h3>
       <time className="caption mt-2 block">{publishedAt}</time>
-      <span className="link-inline link-arrow text-sm mt-4 inline-block">
-        Baca
-      </span>
+      <span className="link-inline link-arrow mt-4 inline-block text-sm">Baca</span>
     </Link>
   )
 }

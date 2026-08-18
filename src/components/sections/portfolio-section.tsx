@@ -5,11 +5,11 @@ import { motion } from "motion/react"
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
-  visible: { 
-    opacity: 1, 
+  visible: {
+    opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.215, 0.61, 0.355, 1] as any } 
-  }
+    transition: { duration: 0.5, ease: [0.215, 0.61, 0.355, 1] as any },
+  },
 }
 
 export function PortfolioSection() {
@@ -37,43 +37,43 @@ export function PortfolioSection() {
   const marqueeImages = [...brandImages, ...brandImages, ...brandImages]
 
   return (
-    <section id="portofolio" className="section-padding-y bg-cream-50 overflow-hidden scroll-mt-16">
+    <section id="portofolio" className="section-padding-y bg-cream-50 scroll-mt-16 overflow-hidden">
       <div className="container-default">
         {/* Header */}
-        <motion.div 
+        <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeInUp}
-          className="max-w-[680px] mb-12 md:mb-16"
+          className="mb-12 max-w-[680px] md:mb-16"
         >
           <SectionLabel>Portofolio</SectionLabel>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-ink-900 mb-4 leading-tight">
+          <h2 className="text-ink-900 mb-4 font-sans text-3xl leading-tight font-bold tracking-tight sm:text-4xl md:text-5xl">
             Dipercaya oleh Berbagai Brand Skincare & Kosmetik
           </h2>
-          <p className="text-base text-ink-700 leading-relaxed font-sans font-normal">
-            Berikut adalah beberapa produk dari brand mitra kami yang sukses meluncur 
-            dan mendapat respons luar biasa di pasar kecantikan digital.
+          <p className="text-ink-700 font-sans text-base leading-relaxed font-normal">
+            Berikut adalah beberapa produk dari brand mitra kami yang sukses meluncur dan mendapat
+            respons luar biasa di pasar kecantikan digital.
           </p>
         </motion.div>
       </div>
 
       {/* Infinite Scrolling Marquee */}
-      <div className="relative w-full py-8 bg-white border-y border-border/40 overflow-hidden select-none">
+      <div className="border-border/40 relative w-full overflow-hidden border-y bg-white py-8 select-none">
         {/* Edge Fades */}
-        <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-cream-50 to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-cream-50 to-transparent z-10 pointer-events-none" />
+        <div className="from-cream-50 pointer-events-none absolute top-0 bottom-0 left-0 z-10 w-16 bg-gradient-to-r to-transparent md:w-32" />
+        <div className="from-cream-50 pointer-events-none absolute top-0 right-0 bottom-0 z-10 w-16 bg-gradient-to-l to-transparent md:w-32" />
 
-        <div className="animate-marquee flex gap-6 items-center">
+        <div className="animate-marquee flex items-center gap-6">
           {marqueeImages.map((brand, index) => (
-            <div 
-              key={index} 
-              className="relative w-36 h-36 md:w-44 md:h-44 flex-shrink-0 bg-white border border-border/40 p-2.5 rounded-2xl shadow-sm hover:border-gold-warm/60 transition-all duration-300"
+            <div
+              key={index}
+              className="border-border/40 hover:border-gold-warm/60 relative h-36 w-36 flex-shrink-0 rounded-2xl border bg-white p-2.5 shadow-sm transition-all duration-300 md:h-44 md:w-44"
             >
-              <img 
-                src={brand.src} 
+              <img
+                src={brand.src}
                 alt={brand.alt}
-                className="w-full h-full object-contain rounded-xl transition-all duration-500 pointer-events-none"
+                className="pointer-events-none h-full w-full rounded-xl object-contain transition-all duration-500"
                 loading="lazy"
               />
             </div>
@@ -83,21 +83,24 @@ export function PortfolioSection() {
 
       {/* Clean Quote Block */}
       <div className="container-default mt-14 md:mt-20">
-        <motion.div 
+        <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeInUp}
-          className="max-w-3xl mx-auto bg-white border border-border/80 p-8 md:p-14 text-center rounded-2xl shadow-sm"
+          className="border-border/80 mx-auto max-w-3xl rounded-2xl border bg-white p-8 text-center shadow-sm md:p-14"
         >
-          <h3 className="font-sans font-bold text-xl sm:text-2xl md:text-3xl text-ink-900 mb-4 leading-snug tracking-tight">
-            &ldquo;Kami siap membantu Anda dari perancangan konsep produk dari <span className="text-gold-deep italic font-serif font-normal">A sampai Z</span> hingga jadi sesuai keinginan Anda.&rdquo;
+          <h3 className="text-ink-900 mb-4 font-sans text-xl leading-snug font-bold tracking-tight sm:text-2xl md:text-3xl">
+            &ldquo;Kami siap membantu Anda dari perancangan konsep produk dari{" "}
+            <span className="text-gold-deep font-serif font-normal italic">A sampai Z</span> hingga
+            jadi sesuai keinginan Anda.&rdquo;
           </h3>
-          
-          <div className="w-12 h-px bg-gold-warm/60 mx-auto mb-4" />
-          
-          <p className="font-sans text-sm md:text-base text-ink-700 max-w-xl mx-auto leading-relaxed font-normal">
-            Fokuskan waktu Anda pada strategi branding dan pemasaran, sementara urusan formulasi dan manufaktur kami eksekusi secara profesional.
+
+          <div className="bg-gold-warm/60 mx-auto mb-4 h-px w-12" />
+
+          <p className="text-ink-700 mx-auto max-w-xl font-sans text-sm leading-relaxed font-normal md:text-base">
+            Fokuskan waktu Anda pada strategi branding dan pemasaran, sementara urusan formulasi dan
+            manufaktur kami eksekusi secara profesional.
           </p>
         </motion.div>
       </div>

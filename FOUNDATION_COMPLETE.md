@@ -9,45 +9,55 @@ The Haraka Erfi website foundation has been successfully configured and is ready
 ## ✅ What's Been Set Up
 
 ### 1. **Project Scaffold**
+
 - Next.js 16 with App Router (Turbopack enabled)
 - TypeScript (strict mode)
 - ESLint + Prettier configured
 - Git ignore file
 
 ### 2. **Design System** (`src/styles/globals.css`)
+
 All design tokens configured via Tailwind v4 `@theme`:
 
 **Colors**:
+
 - Cream & Ink palette: `cream-50`, `cream-100`, `cream-200`, `ink-900`, `ink-700`, `ink-500`, `ink-300`, `ink-100`
 - Charcoal & Bone: `charcoal`, `bone`
 - Warm Gold accent: `gold-warm`, `gold-deep`, `gold-pale`
 - Functional: `error`, `success`, `warning`
 
 **Typography**:
+
 - Font families: DM Serif Display (serif), DM Sans (sans), DM Mono (mono)
 - Font sizes: `xs` through `6xl` (11px–72px)
 - Line heights: `tight`, `snug`, `normal`, `relaxed`
 - Letter spacing: `tighter`, `tight`, `normal`, `wide`, `wider`
 
 **Spacing** (8px grid):
+
 - `spacing-1` (4px) through `spacing-48` (192px)
 
 **Container widths**:
+
 - `container-max`: 1280px
 - `container-editorial`: 760px
 - `container-card-grid`: 1120px
 - `container-form`: 640px
 
 **Animation**:
+
 - Easing: `ease-fast` (150ms), `ease-base` (200ms), `ease-slow` (400ms), `ease-reveal` (600ms)
 - Respects `prefers-reduced-motion`
 
 ### 3. **Font Loading**
+
 All three DM family fonts loaded via `next/font/google`:
+
 - `font-display: optional` (prevents FOUT/layout shift)
 - CSS variables available: `var(--font-sans)`, `var(--font-serif)`, `var(--font-mono)`
 
 ### 4. **Folder Structure**
+
 ```
 src/
   app/
@@ -73,17 +83,21 @@ src/
 ### 5. **Components Created**
 
 **Layout Components**:
+
 - `<Navbar />` — Sticky navigation with scroll-based background transition
 - `<Footer />` — 4-column footer grid with all site links
 
 **UI Primitives**:
+
 - `<Button />` — 4 variants (primary, secondary, ghost, pill) × 4 sizes
 
 **Hooks**:
+
 - `useReducedMotion()` — Detects user's motion preference
 - `useScrolled()` — Detects scroll position for navbar transition
 
 ### 6. **Configuration Files**
+
 - `package.json` — All dependencies installed
 - `tsconfig.json` — Strict TypeScript with path aliases (`@/*`)
 - `next.config.ts` — React Compiler enabled, image optimization
@@ -92,7 +106,9 @@ src/
 - `eslint.config.mjs` — Linting rules (forbids inline styles, enforces accessibility)
 
 ### 7. **SEO & Metadata**
+
 Root layout includes:
+
 - Default title + template
 - Meta description (Indonesian)
 - Keywords (maklon kosmetik, contract manufacturing)
@@ -115,6 +131,7 @@ npm run dev
 ## 📦 Dependencies Installed
 
 **Production**:
+
 - `next@16.3.0`
 - `react@19.0.0`, `react-dom@19.0.0`
 - `motion@12.0.0` (animation)
@@ -123,6 +140,7 @@ npm run dev
 - `class-variance-authority`, `clsx`, `tailwind-merge` (component utilities)
 
 **Development**:
+
 - `typescript@5.7.0`
 - `tailwindcss@4.1.0` + `@tailwindcss/postcss@4.1.0`
 - `eslint@9.0.0`, `prettier@3.4.0`
@@ -137,7 +155,7 @@ Total: **400 packages**, 0 vulnerabilities
 ✓ **Accessible** — Focus rings, ARIA labels, reduced motion support  
 ✓ **Mobile-first** — Responsive container padding, grid breakpoints  
 ✓ **Performance-ready** — Font loading optimized, no inline styles  
-✓ **Clean architecture** — Server components by default, client only where needed  
+✓ **Clean architecture** — Server components by default, client only where needed
 
 ---
 

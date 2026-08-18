@@ -17,34 +17,26 @@ export default function DesignSystemPage() {
         <h2 className="display-lg text-primary mb-6">
           Display LG: Formulasi Tersertifikasi untuk Brand Anda
         </h2>
-        <h3 className="display-md text-primary mb-6">
-          Display MD: Dari Ide ke Produk Berkualitas
-        </h3>
+        <h3 className="display-md text-primary mb-6">Display MD: Dari Ide ke Produk Berkualitas</h3>
         <h4 className="heading-xl text-primary mb-6">
           Heading XL: Proses Manufaktur yang Terpercaya
         </h4>
-        <h5 className="heading-lg text-primary mb-6">
-          Heading LG: Dukungan Regulasi Lengkap
-        </h5>
-        <h6 className="heading-md text-primary mb-6">
-          Heading MD: Kapasitas Produksi Fleksibel
-        </h6>
+        <h5 className="heading-lg text-primary mb-6">Heading LG: Dukungan Regulasi Lengkap</h5>
+        <h6 className="heading-md text-primary mb-6">Heading MD: Kapasitas Produksi Fleksibel</h6>
         <p className="body-lg text-secondary mb-4">
-          Body Large: Haraka Erfi adalah partner manufaktur kosmetik terpercaya di Indonesia
-          dengan sertifikasi lengkap dan dukungan end-to-end.
+          Body Large: Haraka Erfi adalah partner manufaktur kosmetik terpercaya di Indonesia dengan
+          sertifikasi lengkap dan dukungan end-to-end.
         </p>
         <p className="body-md text-secondary mb-4">
-          Body Medium: Kami menyediakan layanan formulasi custom, private label, desain
-          kemasan, dan dukungan regulasi BPOM & Halal untuk brand Anda.
+          Body Medium: Kami menyediakan layanan formulasi custom, private label, desain kemasan, dan
+          dukungan regulasi BPOM & Halal untuk brand Anda.
         </p>
         <p className="body-sm text-secondary mb-4">
-          Body Small: MOQ fleksibel mulai dari 500 pcs, lead time 8–12 minggu, dan konsultasi
-          gratis untuk brand owner baru.
+          Body Small: MOQ fleksibel mulai dari 500 pcs, lead time 8–12 minggu, dan konsultasi gratis
+          untuk brand owner baru.
         </p>
-        <p className="caption mb-8">
-          Caption: Sertifikasi ISO 22716:2007, BPOM, CPKB, Halal MUI
-        </p>
-        <span className="label block mb-4">Label: Kategori Produk</span>
+        <p className="caption mb-8">Caption: Sertifikasi ISO 22716:2007, BPOM, CPKB, Halal MUI</p>
+        <span className="label mb-4 block">Label: Kategori Produk</span>
         <span className="eyebrow block">— Section Eyebrow</span>
       </section>
 
@@ -56,35 +48,35 @@ export default function DesignSystemPage() {
         <h2 className="heading-xl mb-8">Cream & Ink + Warm Gold</h2>
         <div className="grid-4 mb-12">
           <div>
-            <div className="h-24 bg-cream-50 border border-ink-100 mb-2" />
+            <div className="bg-cream-50 border-ink-100 mb-2 h-24 border" />
             <p className="caption">cream-50 (page bg)</p>
           </div>
           <div>
-            <div className="h-24 bg-cream-100 border border-ink-100 mb-2" />
+            <div className="bg-cream-100 border-ink-100 mb-2 h-24 border" />
             <p className="caption">cream-100 (alt bg)</p>
           </div>
           <div>
-            <div className="h-24 bg-ink-900 mb-2" />
+            <div className="bg-ink-900 mb-2 h-24" />
             <p className="caption">ink-900 (text)</p>
           </div>
           <div>
-            <div className="h-24 bg-charcoal mb-2" />
+            <div className="bg-charcoal mb-2 h-24" />
             <p className="caption">charcoal (dark)</p>
           </div>
           <div>
-            <div className="h-24 bg-gold-warm mb-2" />
+            <div className="bg-gold-warm mb-2 h-24" />
             <p className="caption">gold-warm (accent)</p>
           </div>
           <div>
-            <div className="h-24 bg-gold-deep mb-2" />
+            <div className="bg-gold-deep mb-2 h-24" />
             <p className="caption">gold-deep (hover)</p>
           </div>
           <div>
-            <div className="h-24 bg-gold-pale border border-ink-100 mb-2" />
+            <div className="bg-gold-pale border-ink-100 mb-2 h-24 border" />
             <p className="caption">gold-pale (tint)</p>
           </div>
           <div>
-            <div className="h-24 bg-ink-500 mb-2" />
+            <div className="bg-ink-500 mb-2 h-24" />
             <p className="caption">ink-500 (muted)</p>
           </div>
         </div>
@@ -97,25 +89,49 @@ export default function DesignSystemPage() {
         <SectionLabel>Buttons</SectionLabel>
         <h2 className="heading-xl mb-8">4 Variants × 3 Sizes</h2>
         <div className="space-y-6">
-          <div className="flex flex-wrap gap-4 items-center">
-            <Button variant="primary" size="lg">Primary Large</Button>
-            <Button variant="primary" size="default">Primary Default</Button>
-            <Button variant="primary" size="sm">Primary Small</Button>
+          <div className="flex flex-wrap items-center gap-4">
+            <Button variant="primary" size="lg">
+              Primary Large
+            </Button>
+            <Button variant="primary" size="default">
+              Primary Default
+            </Button>
+            <Button variant="primary" size="sm">
+              Primary Small
+            </Button>
           </div>
-          <div className="flex flex-wrap gap-4 items-center">
-            <Button variant="secondary" size="lg">Secondary Large</Button>
-            <Button variant="secondary" size="default">Secondary Default</Button>
-            <Button variant="secondary" size="sm">Secondary Small</Button>
+          <div className="flex flex-wrap items-center gap-4">
+            <Button variant="secondary" size="lg">
+              Secondary Large
+            </Button>
+            <Button variant="secondary" size="default">
+              Secondary Default
+            </Button>
+            <Button variant="secondary" size="sm">
+              Secondary Small
+            </Button>
           </div>
-          <div className="flex flex-wrap gap-4 items-center">
-            <Button variant="pill" size="lg">Pill Large</Button>
-            <Button variant="pill" size="default">Pill Default</Button>
-            <Button variant="pill" size="sm">Pill Small</Button>
+          <div className="flex flex-wrap items-center gap-4">
+            <Button variant="pill" size="lg">
+              Pill Large
+            </Button>
+            <Button variant="pill" size="default">
+              Pill Default
+            </Button>
+            <Button variant="pill" size="sm">
+              Pill Small
+            </Button>
           </div>
-          <div className="flex flex-wrap gap-4 items-center">
-            <Button variant="ghost" size="lg">Ghost Link →</Button>
-            <Button variant="ghost" size="default">Ghost Link →</Button>
-            <Button variant="ghost" size="sm">Ghost Link →</Button>
+          <div className="flex flex-wrap items-center gap-4">
+            <Button variant="ghost" size="lg">
+              Ghost Link →
+            </Button>
+            <Button variant="ghost" size="default">
+              Ghost Link →
+            </Button>
+            <Button variant="ghost" size="sm">
+              Ghost Link →
+            </Button>
           </div>
         </div>
       </section>
@@ -127,21 +143,9 @@ export default function DesignSystemPage() {
         <SectionLabel>Statistics</SectionLabel>
         <h2 className="heading-xl mb-8">Large Numbers + Labels</h2>
         <div className="grid-3">
-          <StatBlock
-            value="1,200+"
-            label="Formulas"
-            subtext="Ready-made and custom"
-          />
-          <StatBlock
-            value="500 pcs"
-            label="Minimum Order"
-            subtext="Test run available"
-          />
-          <StatBlock
-            value="8–12 wks"
-            label="Avg. Lead Time"
-            subtext="From formula to shelf"
-          />
+          <StatBlock value="1,200+" label="Formulas" subtext="Ready-made and custom" />
+          <StatBlock value="500 pcs" label="Minimum Order" subtext="Test run available" />
+          <StatBlock value="8–12 wks" label="Avg. Lead Time" subtext="From formula to shelf" />
         </div>
       </section>
 

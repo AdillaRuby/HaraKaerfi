@@ -14,16 +14,16 @@ Do NOT use generic SaaS styling.
 
 Do NOT use:
 
-* excessive rounded cards
-* glassmorphism
-* neon gradients
-* purple/blue startup gradients
-* excessive shadows
-* excessive borders
-* random decorative blobs
-* excessive icons
-* excessive badges
-* excessive animations
+- excessive rounded cards
+- glassmorphism
+- neon gradients
+- purple/blue startup gradients
+- excessive shadows
+- excessive borders
+- random decorative blobs
+- excessive icons
+- excessive badges
+- excessive animations
 
 Define and implement:
 
@@ -33,8 +33,8 @@ Use a sophisticated editorial display font paired with a highly readable sans-se
 
 Suggested direction:
 
-* Display: Instrument Serif or similar
-* Body/UI: Geist or Inter
+- Display: Instrument Serif or similar
+- Body/UI: Geist or Inter
 
 Create a clear hierarchy:
 
@@ -78,37 +78,38 @@ Use a strong editorial grid.
 
 Define:
 
-* max content width
-* desktop gutters
-* tablet gutters
-* mobile gutters
-* section spacing
-* typography spacing
-* grid behavior
+- max content width
+- desktop gutters
+- tablet gutters
+- mobile gutters
+- section spacing
+- typography spacing
+- grid behavior
 
 ### Components
 
 Define reusable styles for:
 
-* Navbar
-* Buttons
-* Links
-* Section headers
-* Image blocks
-* Service blocks
-* Process steps
-* Statistics
-* Product showcase
-* Testimonial
-* Logo wall
-* CTA sections
-* Footer
+- Navbar
+- Buttons
+- Links
+- Section headers
+- Image blocks
+- Service blocks
+- Process steps
+- Statistics
+- Product showcase
+- Testimonial
+- Logo wall
+- CTA sections
+- Footer
 
 Important:
 
 The design system should make every section feel like part of one coherent brand.
 
 Implement the system before building individual pages.
+
 # Part X — Global Systems Architecture
 
 ---
@@ -117,18 +118,19 @@ Implement the system before building individual pages.
 
 ### `/` — Homepage
 
-| Field | Value |
-|---|---|
-| **Purpose** | Establish brand identity, communicate value proposition, qualify visitors, route to conversion |
-| **Target visitor** | First-time brand owner or entrepreneur via Google / Instagram; returning visitor from email/WhatsApp |
-| **Primary question answered** | "Is Haraka Erfi a credible partner who can manufacture my cosmetic brand?" |
-| **Primary CTA** | "Mulai Konsultasi" → `/kontak` |
-| **Secondary CTA** | "Lihat Portofolio" → `/portofolio` |
-| **Conversion role** | Full funnel: Awareness → Interest → Consideration → Intent |
+| Field                         | Value                                                                                                |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Purpose**                   | Establish brand identity, communicate value proposition, qualify visitors, route to conversion       |
+| **Target visitor**            | First-time brand owner or entrepreneur via Google / Instagram; returning visitor from email/WhatsApp |
+| **Primary question answered** | "Is Haraka Erfi a credible partner who can manufacture my cosmetic brand?"                           |
+| **Primary CTA**               | "Mulai Konsultasi" → `/kontak`                                                                       |
+| **Secondary CTA**             | "Lihat Portofolio" → `/portofolio`                                                                   |
+| **Conversion role**           | Full funnel: Awareness → Interest → Consideration → Intent                                           |
 
 **Required content**: Value proposition headline · certification logos · key stats (brands, formulas, MOQ) · service overview (4 items) · differentiators · 4-step process summary · facility photography · product category tiles · 1 featured case study · 3 journal articles · final CTA band
 
 **Section hierarchy**:
+
 - H1: Main value proposition (e.g. "Mitra Manufaktur Kosmetik Terpercaya di Indonesia")
 - H2: Each major section heading (Kapabilitas, Layanan Kami, Proses Kami, dll.)
 - H3: Sub-items within sections (service names, step labels, differentiator titles)
@@ -137,18 +139,19 @@ Implement the system before building individual pages.
 
 ### `/services` — Services Hub
 
-| Field | Value |
-|---|---|
-| **Purpose** | Routing layer — help visitors identify the right service for their need |
-| **Target visitor** | Brand owner who knows they need manufacturing but hasn't decided on service type |
-| **Primary question answered** | "What exactly can Haraka Erfi do for me?" |
-| **Primary CTA** | Each card → respective `/services/[slug]` |
-| **Secondary CTA** | "Belum tahu butuh apa? Konsultasi gratis →" → `/kontak` |
-| **Conversion role** | Consideration — routes to depth |
+| Field                         | Value                                                                            |
+| ----------------------------- | -------------------------------------------------------------------------------- |
+| **Purpose**                   | Routing layer — help visitors identify the right service for their need          |
+| **Target visitor**            | Brand owner who knows they need manufacturing but hasn't decided on service type |
+| **Primary question answered** | "What exactly can Haraka Erfi do for me?"                                        |
+| **Primary CTA**               | Each card → respective `/services/[slug]`                                        |
+| **Secondary CTA**             | "Belum tahu butuh apa? Konsultasi gratis →" → `/kontak`                          |
+| **Conversion role**           | Consideration — routes to depth                                                  |
 
 **Required content**: 4 service cards (numbered 01–04) · 1-sentence description per service · MOQ range per service · link to detail page · bottom conversion prompt
 
 **Recommended sections**:
+
 1. Page header (section label + H1 + sub-headline)
 2. Services 4-up grid
 3. "Tidak yakin layanan mana yang tepat?" CTA block → `/kontak`
@@ -160,18 +163,19 @@ Implement the system before building individual pages.
 
 ### `/services/[slug]` — Service Detail Pages (4 pages)
 
-| Field | Value |
-|---|---|
-| **Purpose** | Convince visitor that this specific service solves their problem |
-| **Target visitor** | Visitor who has identified their service need; evaluating feasibility |
-| **Primary question answered** | "Can Haraka Erfi actually deliver this, and what does it involve?" |
-| **Primary CTA** | "Ajukan Brief Formulasi" → `/kontak?service=[slug]` |
-| **Secondary CTA** | "Lihat Proses Lengkap →" → `/proses` |
-| **Conversion role** | Intent — closest to a purchase decision |
+| Field                         | Value                                                                 |
+| ----------------------------- | --------------------------------------------------------------------- |
+| **Purpose**                   | Convince visitor that this specific service solves their problem      |
+| **Target visitor**            | Visitor who has identified their service need; evaluating feasibility |
+| **Primary question answered** | "Can Haraka Erfi actually deliver this, and what does it involve?"    |
+| **Primary CTA**               | "Ajukan Brief Formulasi" → `/kontak?service=[slug]`                   |
+| **Secondary CTA**             | "Lihat Proses Lengkap →" → `/proses`                                  |
+| **Conversion role**           | Intent — closest to a purchase decision                               |
 
 **Required content**: Service definition · what's included (bullet list) · MOQ range · typical lead time · relevant certifications · related case study (pulled from CMS) · FAQ items specific to this service · CTA
 
 **Recommended sections**:
+
 1. Service hero (full-width header image + service title + tagline)
 2. What's included
 3. Capabilities + spec table (MOQ, lead time, delivery format)
@@ -184,18 +188,19 @@ Implement the system before building individual pages.
 
 ### `/capabilities` — Technical Capabilities
 
-| Field | Value |
-|---|---|
-| **Purpose** | Technical reference sheet for evaluators and procurement; validate scope and standards |
-| **Target visitor** | Brand owner doing due diligence; procurement manager comparing vendors |
-| **Primary question answered** | "Does Haraka Erfi have the technical depth, scale, and certifications for my brand?" |
-| **Primary CTA** | "Diskusikan Kebutuhan Anda →" → `/kontak` |
-| **Secondary CTA** | "Lihat Fasilitas Kami →" → `/fasilitas` |
-| **Conversion role** | Consideration → Evaluation |
+| Field                         | Value                                                                                  |
+| ----------------------------- | -------------------------------------------------------------------------------------- |
+| **Purpose**                   | Technical reference sheet for evaluators and procurement; validate scope and standards |
+| **Target visitor**            | Brand owner doing due diligence; procurement manager comparing vendors                 |
+| **Primary question answered** | "Does Haraka Erfi have the technical depth, scale, and certifications for my brand?"   |
+| **Primary CTA**               | "Diskusikan Kebutuhan Anda →" → `/kontak`                                              |
+| **Secondary CTA**             | "Lihat Fasilitas Kami →" → `/fasilitas`                                                |
+| **Conversion role**           | Consideration → Evaluation                                                             |
 
 **Required content**: Product category matrix (skincare / haircare / bodycare / makeup) · formulation types · active ingredient capabilities · production capacity (units/month) · MOQ table · certifications with validity dates · technology/equipment list
 
 **Recommended sections**:
+
 1. Page header
 2. Product category tiles (filterable: Skincare · Haircare · Bodycare · Makeup)
 3. Formulation capabilities table
@@ -211,18 +216,19 @@ Implement the system before building individual pages.
 
 ### `/proses` — How It Works
 
-| Field | Value |
-|---|---|
-| **Purpose** | Reduce anxiety about the maklon process; show the path from inquiry to launched product |
-| **Target visitor** | First-time brand owner who has never done contract manufacturing |
-| **Primary question answered** | "What actually happens after I contact Haraka Erfi, and how long will it take?" |
-| **Primary CTA** | "Jadwalkan Konsultasi Pertama" → Calendly embed |
-| **Secondary CTA** | "Download Panduan Memulai Brand" (lead magnet PDF, email gate) |
-| **Conversion role** | Intent — removes the final objection before contacting |
+| Field                         | Value                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------- |
+| **Purpose**                   | Reduce anxiety about the maklon process; show the path from inquiry to launched product |
+| **Target visitor**            | First-time brand owner who has never done contract manufacturing                        |
+| **Primary question answered** | "What actually happens after I contact Haraka Erfi, and how long will it take?"         |
+| **Primary CTA**               | "Jadwalkan Konsultasi Pertama" → Calendly embed                                         |
+| **Secondary CTA**             | "Download Panduan Memulai Brand" (lead magnet PDF, email gate)                          |
+| **Conversion role**           | Intent — removes the final objection before contacting                                  |
 
 **Required content**: 4-step process (Konsultasi → Formulasi → Produksi → Peluncuran) · timeline per step · what the client does vs. what Haraka Erfi does · typical total lead time · process FAQ (5–7 items) · lead magnet CTA
 
 **Recommended sections**:
+
 1. Page header
 2. Process overview (4-step rail, desktop; vertical, mobile)
 3. Step detail blocks (expanded per step with timeline and responsibilities)
@@ -238,18 +244,19 @@ Implement the system before building individual pages.
 
 ### `/portofolio` — Portfolio Hub
 
-| Field | Value |
-|---|---|
-| **Purpose** | Demonstrate Haraka Erfi's track record through real brand outcomes |
-| **Target visitor** | Skeptical visitor needing proof before committing to contact |
-| **Primary question answered** | "Has Haraka Erfi done this for brands like mine before?" |
-| **Primary CTA** | "Bangun Brand Anda Bersama Kami →" → `/kontak` |
-| **Secondary CTA** | Individual case study cards → `/portofolio/[slug]` |
-| **Conversion role** | Proof / Social validation |
+| Field                         | Value                                                              |
+| ----------------------------- | ------------------------------------------------------------------ |
+| **Purpose**                   | Demonstrate Haraka Erfi's track record through real brand outcomes |
+| **Target visitor**            | Skeptical visitor needing proof before committing to contact       |
+| **Primary question answered** | "Has Haraka Erfi done this for brands like mine before?"           |
+| **Primary CTA**               | "Bangun Brand Anda Bersama Kami →" → `/kontak`                     |
+| **Secondary CTA**             | Individual case study cards → `/portofolio/[slug]`                 |
+| **Conversion role**           | Proof / Social validation                                          |
 
 **Required content**: Case study grid (6–12 items) · filter by product category · brand name + category + 1-line outcome per card · featured case study pinned at top
 
 **Recommended sections**:
+
 1. Page header
 2. Category filter tabs (Semua · Skincare · Haircare · Bodycare · Makeup)
 3. Case study grid (3-column desktop, 1-column mobile)
@@ -262,18 +269,19 @@ Implement the system before building individual pages.
 
 ### `/portofolio/[slug]` — Case Study Detail
 
-| Field | Value |
-|---|---|
-| **Purpose** | Deep-dive into one brand's journey to build maximum trust and aspiration |
-| **Target visitor** | Visitor who clicked through from portfolio grid or organic Google search |
+| Field                         | Value                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------ |
+| **Purpose**                   | Deep-dive into one brand's journey to build maximum trust and aspiration             |
+| **Target visitor**            | Visitor who clicked through from portfolio grid or organic Google search             |
 | **Primary question answered** | "How did Haraka Erfi help this brand specifically, and can they do the same for me?" |
-| **Primary CTA** | "Mulai Perjalanan Brand Anda →" → `/kontak` |
-| **Secondary CTA** | "← Lihat Portofolio Lainnya" → `/portofolio` |
-| **Conversion role** | High-intent conversion — narrative proof |
+| **Primary CTA**               | "Mulai Perjalanan Brand Anda →" → `/kontak`                                          |
+| **Secondary CTA**             | "← Lihat Portofolio Lainnya" → `/portofolio`                                         |
+| **Conversion role**           | High-intent conversion — narrative proof                                             |
 
 **Required content**: Brand name + category + tagline · challenge/problem statement · Haraka Erfi's solution · outcome with key metric · product photography · services used (linked) · client quote (if available)
 
 **Recommended sections**:
+
 1. Case study header (brand name + category tag + hero image)
 2. Challenge block
 3. Solution narrative (editorial prose)
@@ -286,18 +294,19 @@ Implement the system before building individual pages.
 
 ### `/fasilitas` — Facility Showcase
 
-| Field | Value |
-|---|---|
-| **Purpose** | Visual proof of manufacturing quality, scale, and compliance |
-| **Target visitor** | Quality-conscious brand owner performing due diligence before committing |
-| **Primary question answered** | "Is Haraka Erfi's facility up to the standard my brand needs?" |
-| **Primary CTA** | "Jadwalkan Kunjungan Fasilitas →" → `/kontak?intent=facility-visit` |
-| **Secondary CTA** | "Lihat Sertifikasi →" → `/tentang/sertifikasi` |
-| **Conversion role** | Trust / Credibility — removes quality doubt |
+| Field                         | Value                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------ |
+| **Purpose**                   | Visual proof of manufacturing quality, scale, and compliance             |
+| **Target visitor**            | Quality-conscious brand owner performing due diligence before committing |
+| **Primary question answered** | "Is Haraka Erfi's facility up to the standard my brand needs?"           |
+| **Primary CTA**               | "Jadwalkan Kunjungan Fasilitas →" → `/kontak?intent=facility-visit`      |
+| **Secondary CTA**             | "Lihat Sertifikasi →" → `/tentang/sertifikasi`                           |
+| **Conversion role**           | Trust / Credibility — removes quality doubt                              |
 
 **Required content**: Masonry photo gallery organized by area (Lab · Produksi · QC · Pengemasan · Eksterior) · area description per category · certifications summary · GMP compliance statement
 
 **Recommended sections**:
+
 1. Page header
 2. Full-bleed hero image (lab or cleanroom)
 3. Area-by-area gallery with caption and short description
@@ -312,18 +321,19 @@ Implement the system before building individual pages.
 
 ### `/tentang` — About Hub
 
-| Field | Value |
-|---|---|
-| **Purpose** | Build brand affinity and communicate Haraka Erfi's manufacturing ethos and people |
-| **Target visitor** | Visitor who has already evaluated services and now wants to understand who they're working with |
-| **Primary question answered** | "Who is Haraka Erfi and can I trust the people behind it?" |
-| **Primary CTA** | "Mulai Konsultasi →" → `/kontak` |
-| **Secondary CTA** | "Lihat Fasilitas Kami →" → `/fasilitas` |
-| **Conversion role** | Relationship / Trust — late funnel |
+| Field                         | Value                                                                                           |
+| ----------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Purpose**                   | Build brand affinity and communicate Haraka Erfi's manufacturing ethos and people               |
+| **Target visitor**            | Visitor who has already evaluated services and now wants to understand who they're working with |
+| **Primary question answered** | "Who is Haraka Erfi and can I trust the people behind it?"                                      |
+| **Primary CTA**               | "Mulai Konsultasi →" → `/kontak`                                                                |
+| **Secondary CTA**             | "Lihat Fasilitas Kami →" → `/fasilitas`                                                         |
+| **Conversion role**           | Relationship / Trust — late funnel                                                              |
 
 **Required content**: Company story (founding year, mission, growth) · manufacturing philosophy · team section · sub-page links (Filosofi · Tim · Sertifikasi)
 
 **Recommended sections**:
+
 1. Page header
 2. Company story (editorial prose, 2–3 paragraphs)
 3. Philosophy pull-quote block
@@ -338,18 +348,19 @@ Implement the system before building individual pages.
 
 ### `/faq` — FAQ
 
-| Field | Value |
-|---|---|
-| **Purpose** | Handle all common objections and questions in one place; capture long-tail SEO |
-| **Target visitor** | Any visitor at mid-to-late funnel with specific unanswered questions |
+| Field                         | Value                                                                                           |
+| ----------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Purpose**                   | Handle all common objections and questions in one place; capture long-tail SEO                  |
+| **Target visitor**            | Any visitor at mid-to-late funnel with specific unanswered questions                            |
 | **Primary question answered** | All the specific questions visitors have before contacting (MOQ, timeline, BPOM, pricing, etc.) |
-| **Primary CTA** | "Masih ada pertanyaan? Hubungi kami →" → `/kontak` |
-| **Secondary CTA** | "Chat via WhatsApp" → WhatsApp deep link |
-| **Conversion role** | Objection removal — enables conversion for hesitant visitors |
+| **Primary CTA**               | "Masih ada pertanyaan? Hubungi kami →" → `/kontak`                                              |
+| **Secondary CTA**             | "Chat via WhatsApp" → WhatsApp deep link                                                        |
+| **Conversion role**           | Objection removal — enables conversion for hesitant visitors                                    |
 
 **Required content**: 10–15 FAQ items organized by category · FAQ schema markup · contact prompt at bottom
 
 **Recommended sections**:
+
 1. Page header
 2. Category tabs: Proses · Harga & MOQ · Regulasi · Teknis · Umum
 3. Accordion FAQ list (filtered by active category)
@@ -362,18 +373,19 @@ Implement the system before building individual pages.
 
 ### `/kontak` — Contact & Consultation
 
-| Field | Value |
-|---|---|
-| **Purpose** | Convert visitor into a qualified lead via consultation booking or contact form |
-| **Target visitor** | High-intent visitor ready to initiate a conversation |
-| **Primary question answered** | "How do I start working with Haraka Erfi?" |
-| **Primary CTA** | "Jadwalkan Konsultasi Gratis" → Calendly embed |
-| **Secondary CTA** | "Kirim Pesan" → Contact form submission |
-| **Conversion role** | Action — terminal conversion page |
+| Field                         | Value                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| **Purpose**                   | Convert visitor into a qualified lead via consultation booking or contact form |
+| **Target visitor**            | High-intent visitor ready to initiate a conversation                           |
+| **Primary question answered** | "How do I start working with Haraka Erfi?"                                     |
+| **Primary CTA**               | "Jadwalkan Konsultasi Gratis" → Calendly embed                                 |
+| **Secondary CTA**             | "Kirim Pesan" → Contact form submission                                        |
+| **Conversion role**           | Action — terminal conversion page                                              |
 
 **Required content**: Calendly booking embed · contact form (8 fields, see §27) · office address · Google Maps embed · phone/WhatsApp · business hours · response time promise · 3 contextual FAQ items
 
 **Recommended sections**:
+
 1. Page header ("Mulai Perjalanan Brand Anda")
 2. Two-column split: Calendly left / Contact form right (desktop); stacked (mobile)
 3. Contact details block (address, phone, email, hours)
@@ -395,16 +407,17 @@ Implement the system before building individual pages.
 
 **Items**: 5 nav links + 1 CTA pill. Total 6 elements. No mega-menus.
 
-| Item | Destination | Dropdown | Rationale |
-|---|---|---|---|
-| Services | `/services` | Yes — 4 sub-items | 4 service sub-pages warrant a simple dropdown (not mega-menu). Hover reveals list: Formulasi Custom · Private Label · Kemasan · Regulasi |
-| Capabilities | `/capabilities` | No | Single destination, no sub-pages needed in nav |
-| Proses | `/proses` | No | Single destination |
-| Portofolio | `/portofolio` | No | Single destination |
-| Tentang | `/tentang` | Yes — 3 sub-items | Sub-pages: Filosofi · Tim · Sertifikasi |
-| Mulai Konsultasi | `/kontak` | No | CTA pill — gold background, ink text, 0px radius |
+| Item             | Destination     | Dropdown          | Rationale                                                                                                                                |
+| ---------------- | --------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Services         | `/services`     | Yes — 4 sub-items | 4 service sub-pages warrant a simple dropdown (not mega-menu). Hover reveals list: Formulasi Custom · Private Label · Kemasan · Regulasi |
+| Capabilities     | `/capabilities` | No                | Single destination, no sub-pages needed in nav                                                                                           |
+| Proses           | `/proses`       | No                | Single destination                                                                                                                       |
+| Portofolio       | `/portofolio`   | No                | Single destination                                                                                                                       |
+| Tentang          | `/tentang`      | Yes — 3 sub-items | Sub-pages: Filosofi · Tim · Sertifikasi                                                                                                  |
+| Mulai Konsultasi | `/kontak`       | No                | CTA pill — gold background, ink text, 0px radius                                                                                         |
 
 **Services dropdown spec**:
+
 - Trigger: hover (desktop) / tap (touch devices)
 - Appears: 200ms ease, translateY(-4px → 0) + opacity 0→1
 - Background: `cream-50`, border: `1px solid ink-100`, no shadow
@@ -412,6 +425,7 @@ Implement the system before building individual pages.
 - Width: 240px, left-aligned to nav item
 
 **Scroll behavior**:
+
 - At top of page (hero): navbar background transparent, logo and links in `cream-50` (white on dark image)
 - On scroll (>80px): background transitions to `cream-50` at 96% opacity with `backdrop-filter: blur(8px)`, border-bottom `1px solid ink-100` appears, logo and links switch to `ink-900`
 - Transition: `all 200ms ease`
@@ -419,6 +433,7 @@ Implement the system before building individual pages.
 **Active state**: Current page nav link gets `1px underline` in `gold-warm`, offset 4px, `color: ink-900`
 
 **Accessibility**:
+
 - `<nav aria-label="Navigasi utama">`
 - Dropdown: `aria-expanded`, `aria-haspopup`, keyboard `Enter`/`Space` to open, `Escape` to close
 - Focus moves into dropdown on open, returns to trigger on close
@@ -431,11 +446,13 @@ Implement the system before building individual pages.
 **Trigger**: Hamburger icon (top-right) — 3 lines, 24×18px, `ink-900`. Tap opens full-screen overlay.
 
 **Overlay spec**:
+
 - Background: `charcoal` (`#2b2926`), full viewport
 - Animation: `translateX(100%) → translateX(0)`, 250ms ease-in-out
 - Close: × button top-right OR swipe-left gesture
 
 **Mobile menu structure** (top to bottom):
+
 ```
 × [close]
 
@@ -500,18 +517,21 @@ CERTIFICATIONS TRUST STRIP (hairline above, cream-50 at 8% opacity)
 ### Column Detail
 
 **Col 1 — Brand**:
+
 - Logo: cream variant, 28px height
 - Tagline: DM Sans 400, 13px, `cream-50` at 50%, max-width 200px
 - Social: Instagram + LinkedIn icons, 20px, `cream-50` at 60%, gap 16px, hover → 100% opacity
 - No newsletter form here (avoids cluttering footer; lead magnet lives on `/proses` and `/jurnal`)
 
 **Col 2 — Layanan** (links to service sub-pages):
+
 - Formulasi Custom → `/services/formulasi-custom`
 - Private Label → `/services/private-label`
 - Desain & Kemasan → `/services/kemasan`
 - Regulasi & Sertifikasi → `/services/regulasi`
 
 **Col 3 — Perusahaan** (links to major pages):
+
 - Tentang Kami → `/tentang`
 - Fasilitas → `/fasilitas`
 - Proses Kerja → `/proses`
@@ -520,6 +540,7 @@ CERTIFICATIONS TRUST STRIP (hairline above, cream-50 at 8% opacity)
 - FAQ → `/faq`
 
 **Col 4 — Kontak** (actionable contact info):
+
 - Physical address (DM Sans 400, 13px, `cream-50` at 70%)
 - Email (linked, hover: `gold-warm` underline)
 - WhatsApp number (linked to `wa.me` deep link)
@@ -528,6 +549,7 @@ CERTIFICATIONS TRUST STRIP (hairline above, cream-50 at 8% opacity)
 **Certifications strip**: Horizontal row of 4 certification logos, filter `grayscale(1) opacity(0.4)`. Sits between main footer grid and bottom bar. Background `cream-50` at 4% (very subtle). Padding `16px 0`.
 
 **Bottom bar**: `border-top: 1px solid rgba(255,255,255,0.06)`, padding-top 24px, margin-top 40px.
+
 - Left: copyright
 - Right: Kebijakan Privasi · Syarat & Ketentuan (both linked to static utility pages)
 
@@ -538,6 +560,7 @@ CERTIFICATIONS TRUST STRIP (hairline above, cream-50 at 8% opacity)
 ## §38 — CTA Strategy
 
 ### CTA Hierarchy Principles
+
 1. Maximum **2 CTAs visible per viewport** — never compete with each other
 2. Primary CTA always leads to `/kontak` or Calendly booking
 3. Secondary CTA leads to depth (service page, portfolio, process) — keeps visitor in funnel if not ready to convert
@@ -545,30 +568,32 @@ CERTIFICATIONS TRUST STRIP (hairline above, cream-50 at 8% opacity)
 5. **Action + benefit** formula: "Jadwalkan Konsultasi Gratis" not "Hubungi"
 
 ### Global Persistent CTAs
-| Element | Label | Destination | Condition |
-|---|---|---|---|
-| Navbar pill | "Mulai Konsultasi" | `/kontak` | Always visible on all pages |
-| WhatsApp FAB | [WhatsApp icon] | `wa.me` deep link | Mobile only, appears after 3s, hides near contact form |
+
+| Element      | Label              | Destination       | Condition                                              |
+| ------------ | ------------------ | ----------------- | ------------------------------------------------------ |
+| Navbar pill  | "Mulai Konsultasi" | `/kontak`         | Always visible on all pages                            |
+| WhatsApp FAB | [WhatsApp icon]    | `wa.me` deep link | Mobile only, appears after 3s, hides near contact form |
 
 ### Per-Page CTA Map
 
-| Page | Primary CTA | Destination | Secondary CTA | Destination |
-|---|---|---|---|---|
-| `/` | "Mulai Konsultasi" | `/kontak` | "Lihat Portofolio" | `/portofolio` |
-| `/services` | "Konsultasi Gratis" | `/kontak` | Per-card "Pelajari →" | `/services/[slug]` |
-| `/services/[slug]` | "Ajukan Brief Formulasi" | `/kontak?service=[slug]` | "Lihat Proses Lengkap" | `/proses` |
-| `/capabilities` | "Diskusikan Kebutuhan Anda" | `/kontak` | "Lihat Fasilitas" | `/fasilitas` |
-| `/proses` | "Jadwalkan Konsultasi Pertama" | Calendly embed | "Download Panduan Brand" | Lead magnet (email gate) |
-| `/portofolio` | "Bangun Brand Anda Bersama Kami" | `/kontak` | Case study cards → | `/portofolio/[slug]` |
-| `/portofolio/[slug]` | "Mulai Perjalanan Brand Anda" | `/kontak` | "← Lihat Portofolio Lainnya" | `/portofolio` |
-| `/fasilitas` | "Jadwalkan Kunjungan Fasilitas" | `/kontak?intent=visit` | "Lihat Sertifikasi" | `/tentang/sertifikasi` |
-| `/tentang` | "Mulai Konsultasi" | `/kontak` | "Lihat Fasilitas Kami" | `/fasilitas` |
-| `/jurnal` | "Download Panduan Brand" | Lead magnet form | Per-article "Baca →" | `/jurnal/[slug]` |
-| `/jurnal/[slug]` | "Konsultasikan Produk Anda" | `/kontak` | "Baca Artikel Lainnya" | `/jurnal` |
-| `/faq` | "Masih ada pertanyaan?" | `/kontak` | "Chat WhatsApp" | `wa.me` |
-| `/kontak` | "Jadwalkan Konsultasi Gratis" | Calendly embed | "Kirim Pesan" | Form submit |
+| Page                 | Primary CTA                      | Destination              | Secondary CTA                | Destination              |
+| -------------------- | -------------------------------- | ------------------------ | ---------------------------- | ------------------------ |
+| `/`                  | "Mulai Konsultasi"               | `/kontak`                | "Lihat Portofolio"           | `/portofolio`            |
+| `/services`          | "Konsultasi Gratis"              | `/kontak`                | Per-card "Pelajari →"        | `/services/[slug]`       |
+| `/services/[slug]`   | "Ajukan Brief Formulasi"         | `/kontak?service=[slug]` | "Lihat Proses Lengkap"       | `/proses`                |
+| `/capabilities`      | "Diskusikan Kebutuhan Anda"      | `/kontak`                | "Lihat Fasilitas"            | `/fasilitas`             |
+| `/proses`            | "Jadwalkan Konsultasi Pertama"   | Calendly embed           | "Download Panduan Brand"     | Lead magnet (email gate) |
+| `/portofolio`        | "Bangun Brand Anda Bersama Kami" | `/kontak`                | Case study cards →           | `/portofolio/[slug]`     |
+| `/portofolio/[slug]` | "Mulai Perjalanan Brand Anda"    | `/kontak`                | "← Lihat Portofolio Lainnya" | `/portofolio`            |
+| `/fasilitas`         | "Jadwalkan Kunjungan Fasilitas"  | `/kontak?intent=visit`   | "Lihat Sertifikasi"          | `/tentang/sertifikasi`   |
+| `/tentang`           | "Mulai Konsultasi"               | `/kontak`                | "Lihat Fasilitas Kami"       | `/fasilitas`             |
+| `/jurnal`            | "Download Panduan Brand"         | Lead magnet form         | Per-article "Baca →"         | `/jurnal/[slug]`         |
+| `/jurnal/[slug]`     | "Konsultasikan Produk Anda"      | `/kontak`                | "Baca Artikel Lainnya"       | `/jurnal`                |
+| `/faq`               | "Masih ada pertanyaan?"          | `/kontak`                | "Chat WhatsApp"              | `wa.me`                  |
+| `/kontak`            | "Jadwalkan Konsultasi Gratis"    | Calendly embed           | "Kirim Pesan"                | Form submit              |
 
 ### Mid-Page In-Section CTAs (Homepage)
+
 - After Trust Strip: none (no CTA competes with credibility signal)
 - After Services Grid: "Tidak tahu layanan mana yang tepat? Konsultasi gratis →" (small text link)
 - After How It Works: "Lihat Detail Proses →" (secondary text link)
@@ -578,10 +603,10 @@ CERTIFICATIONS TRUST STRIP (hairline above, cream-50 at 8% opacity)
 - Final CTA band: 2 CTAs (primary button + WhatsApp text link)
 
 ### A/B Test Candidates
-| Variable | Variant A | Variant B |
-|---|---|---|
-| Primary CTA label | "Mulai Konsultasi" | "Konsultasi Gratis Sekarang" |
-| Hero sub-CTA | "Lihat Portofolio" | "Lihat Proses Kami" |
-| Process page CTA | Calendly embed (immediate) | "Kirim Pertanyaan Dulu" (form first) |
-| WhatsApp FAB timing | 3s delay | After 50% scroll depth |
 
+| Variable            | Variant A                  | Variant B                            |
+| ------------------- | -------------------------- | ------------------------------------ |
+| Primary CTA label   | "Mulai Konsultasi"         | "Konsultasi Gratis Sekarang"         |
+| Hero sub-CTA        | "Lihat Portofolio"         | "Lihat Proses Kami"                  |
+| Process page CTA    | Calendly embed (immediate) | "Kirim Pertanyaan Dulu" (form first) |
+| WhatsApp FAB timing | 3s delay                   | After 50% scroll depth               |

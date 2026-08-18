@@ -8,21 +8,10 @@ interface CertificationBadgeProps {
   className?: string
 }
 
-export function CertificationBadge({
-  name,
-  logoSrc,
-  logoAlt,
-  className,
-}: CertificationBadgeProps) {
+export function CertificationBadge({ name, logoSrc, logoAlt, className }: CertificationBadgeProps) {
   return (
     <div className={cn("cert-badge", className)}>
-      <Image
-        src={logoSrc}
-        alt={logoAlt}
-        width={80}
-        height={24}
-        className="cert-logo"
-      />
+      <Image src={logoSrc} alt={logoAlt} width={80} height={24} className="cert-logo" />
       <span className="cert-name">{name}</span>
     </div>
   )

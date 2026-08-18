@@ -33,9 +33,8 @@ export function FAQSection() {
     <section id="faq" className="section-padding-y bg-cream-50 scroll-mt-16 overflow-hidden">
       <div className="container-default">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          
           {/* Header (4 Cols) */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -43,21 +42,22 @@ export function FAQSection() {
             className="lg:col-span-4"
           >
             <SectionLabel>Tanya Jawab</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-sans font-bold tracking-tight text-ink-900 mb-4 leading-tight">
+            <h2 className="text-ink-900 mb-4 font-sans text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
               Pertanyaan Sering Diajukan
             </h2>
-            <p className="text-base text-ink-700 font-sans font-normal leading-relaxed mb-6">
-              Temukan jawaban seputar prosedur maklon, minimal order, hingga legalitas BPOM &amp; Halal.
+            <p className="text-ink-700 mb-6 font-sans text-base leading-relaxed font-normal">
+              Temukan jawaban seputar prosedur maklon, minimal order, hingga legalitas BPOM &amp;
+              Halal.
             </p>
-            <div className="p-5 rounded-2xl bg-cream border border-border/80 flex items-start gap-3">
-              <HelpCircle className="w-5 h-5 text-gold-deep flex-shrink-0 mt-0.5" />
-              <div className="text-sm text-ink-700 leading-relaxed font-sans">
+            <div className="bg-cream border-border/80 flex items-start gap-3 rounded-2xl border p-5">
+              <HelpCircle className="text-gold-deep mt-0.5 h-5 w-5 flex-shrink-0" />
+              <div className="text-ink-700 font-sans text-sm leading-relaxed">
                 Ada pertanyaan lain? <br />
-                <a 
-                  href="https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Tanya%20Seputar%20Maklon" 
-                  target="_blank" 
+                <a
+                  href="https://wa.me/6283137030656?text=Hallo%20Admin%20Saya%20Ingin%20Tanya%20Seputar%20Maklon"
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-gold-deep hover:text-navy transition-colors underline"
+                  className="text-gold-deep hover:text-navy font-bold underline transition-colors"
                 >
                   Tanyakan langsung ke Admin WA →
                 </a>
@@ -66,7 +66,7 @@ export function FAQSection() {
           </motion.div>
 
           {/* Accordion (8 Cols) */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -78,22 +78,21 @@ export function FAQSection() {
                 <Accordion.Item
                   key={index}
                   value={`item-${index}`}
-                  className="bg-white border border-border/80 rounded-2xl overflow-hidden shadow-sm transition-all duration-200 data-[state=open]:border-gold-warm/60 data-[state=open]:shadow-md"
+                  className="border-border/80 data-[state=open]:border-gold-warm/60 overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-200 data-[state=open]:shadow-md"
                 >
                   <Accordion.Header className="flex">
-                    <Accordion.Trigger className="flex flex-1 items-center justify-between p-6 text-left font-sans font-bold text-base md:text-lg text-ink-900 hover:text-gold-deep transition-colors group">
+                    <Accordion.Trigger className="text-ink-900 hover:text-gold-deep group flex flex-1 items-center justify-between p-6 text-left font-sans text-base font-bold transition-colors md:text-lg">
                       <span>{faq.q}</span>
-                      <ChevronDown className="w-5 h-5 text-ink-500 transition-transform duration-300 group-data-[state=open]:rotate-180 group-data-[state=open]:text-gold-deep flex-shrink-0 ml-4" />
+                      <ChevronDown className="text-ink-500 group-data-[state=open]:text-gold-deep ml-4 h-5 w-5 flex-shrink-0 transition-transform duration-300 group-data-[state=open]:rotate-180" />
                     </Accordion.Trigger>
                   </Accordion.Header>
-                  <Accordion.Content className="px-6 pb-6 pt-0 font-sans text-sm md:text-base text-ink-700 leading-relaxed font-normal border-t border-border/40 mt-1 pt-4">
+                  <Accordion.Content className="text-ink-700 border-border/40 mt-1 border-t px-6 pt-0 pt-4 pb-6 font-sans text-sm leading-relaxed font-normal md:text-base">
                     {faq.a}
                   </Accordion.Content>
                 </Accordion.Item>
               ))}
             </Accordion.Root>
           </motion.div>
-
         </div>
       </div>
     </section>

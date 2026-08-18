@@ -9,6 +9,7 @@
 The Haraka Erfi design system is built on **editorial restraint** and **manufacturing precision**. Every element serves a purpose. No decoration for decoration's sake.
 
 **Key Principles**:
+
 - **Editorial** over dashboard-like
 - **Warm** over clinical
 - **Restrained** over excessive
@@ -78,6 +79,7 @@ All display sizes use `clamp()` for fluid responsiveness.
 ### Color Tokens
 
 #### Cream & Ink (Primary)
+
 ```
 cream-50     #fdfcf7    Page background
 cream-100    #f9f6ed    Section alternate
@@ -91,6 +93,7 @@ charcoal     #2b2926    Dark surfaces
 ```
 
 #### Warm Gold (Accent)
+
 ```
 gold-warm    #c9a96e    Primary accent
 gold-deep    #9e7a3d    Hover / pressed
@@ -98,6 +101,7 @@ gold-pale    #ede0c4    Accent tint
 ```
 
 #### Functional
+
 ```
 error        #c0392b    Form errors
 success      #2d6a4f    Success states
@@ -135,12 +139,14 @@ Desktop (≥1024px)       80px (spacing-20)
 ### Section Spacing
 
 All sections use consistent vertical rhythm:
+
 ```
 Mobile:     64px top/bottom (spacing-16)
 Desktop:    96px top/bottom (spacing-24)
 ```
 
 Use utility classes:
+
 ```css
 .container-default       /* Max-width + responsive gutters */
 .section-padding-y       /* Vertical section padding */
@@ -161,17 +167,20 @@ Use utility classes:
 ### Buttons
 
 **4 Variants**:
+
 - `primary` — Dark fill (ink-900)
 - `secondary` — Outlined (transparent + border)
 - `pill` — Accent fill (gold-warm)
 - `ghost` — Text link with underline
 
 **3 Sizes**:
+
 - `sm` — 40px height
 - `default` — 48px height
 - `lg` — 56px height
 
 **Usage**:
+
 ```tsx
 <Button variant="primary" size="lg">
   Mulai Konsultasi
@@ -181,6 +190,7 @@ Use utility classes:
 ### Links
 
 **Inline text links**:
+
 ```tsx
 <a href="/path" className="link-inline link-arrow">
   Pelajari lebih lanjut
@@ -192,6 +202,7 @@ Underline color transitions from `ink-300` to `gold-warm` on hover.
 ### Section Label (Eyebrow)
 
 Small mono uppercase label above headings:
+
 ```tsx
 <SectionLabel>Layanan Kami</SectionLabel>
 <SectionLabel dark>Proses Kami</SectionLabel>
@@ -202,6 +213,7 @@ Renders with `—` dash prefix in gold.
 ### Service Card
 
 Numbered card with top accent border:
+
 ```tsx
 <ServiceCard
   number="01"
@@ -216,23 +228,17 @@ Hover: Border-top changes to gold, card lifts 2px.
 ### Stat Block
 
 Large number + label + subtext:
+
 ```tsx
-<StatBlock
-  value="1,200+"
-  label="Formulas"
-  subtext="Ready-made and custom"
-/>
+<StatBlock value="1,200+" label="Formulas" subtext="Ready-made and custom" />
 ```
 
 ### Process Step
 
 For dark sections (charcoal bg):
+
 ```tsx
-<ProcessStep
-  number="01"
-  label="Konsultasi"
-  description="..."
-/>
+<ProcessStep number="01" label="Konsultasi" description="..." />
 ```
 
 Number in gold at 40% opacity, label in italic serif.
@@ -240,12 +246,9 @@ Number in gold at 40% opacity, label in italic serif.
 ### Certification Badge
 
 Logo + name in horizontal layout:
+
 ```tsx
-<CertificationBadge
-  name="ISO 22716:2007"
-  logoSrc="/certs/iso.png"
-  logoAlt="ISO 22716"
-/>
+<CertificationBadge name="ISO 22716:2007" logoSrc="/certs/iso.png" logoAlt="ISO 22716" />
 ```
 
 Logo desaturated by default, full color on hover.
@@ -253,6 +256,7 @@ Logo desaturated by default, full color on hover.
 ### Article Card
 
 For journal/blog grid:
+
 ```tsx
 <ArticleCard
   slug="memulai-brand-kosmetik"
@@ -266,6 +270,7 @@ For journal/blog grid:
 ### CTA Band
 
 Full-width conversion section:
+
 ```tsx
 <CTABand
   eyebrow="Siap Memulai?"
@@ -281,6 +286,7 @@ Dark background (ink-900), centered content.
 ### Pull Quote
 
 Editorial block quote:
+
 ```tsx
 <blockquote className="pull-quote">
   Formulasi tersertifikasi, diproduksi dengan standar internasional.
@@ -290,6 +296,7 @@ Editorial block quote:
 ### Badge
 
 Small inline label:
+
 ```tsx
 <span className="badge">Client Story</span>
 ```
@@ -299,6 +306,7 @@ Gold-pale background, 2px border radius (only element with radius).
 ### Logo Wall
 
 Client/partner logos in grid:
+
 ```tsx
 <div className="logo-wall">
   <img src="/logo1.png" alt="Client 1" />
@@ -382,6 +390,7 @@ spacing-48    192px    Full-bleed padding
 ### Focus Rings
 
 All interactive elements have visible focus rings:
+
 ```css
 :focus-visible {
   outline: 2px solid var(--color-gold-warm);
@@ -423,12 +432,10 @@ import { SectionLabel } from "@/components/ui/section-label"
 import { Button } from "@/components/ui/button"
 import { ServiceCard } from "@/components/ui/service-card"
 
-<section className="section-padding-y bg-alt">
+;<section className="section-padding-y bg-alt">
   <div className="container-default">
     <SectionLabel>Layanan Kami</SectionLabel>
-    <h2 className="display-md mb-12">
-      Solusi Manufaktur End-to-End
-    </h2>
+    <h2 className="display-md mb-12">Solusi Manufaktur End-to-End</h2>
     <div className="grid-4">
       <ServiceCard
         number="01"

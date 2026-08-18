@@ -4,18 +4,90 @@ import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
 
 const notifications = [
-  { name: "Sari W.", location: "Jakarta", action: "Mulai Maklon Skincare", product: "Serum Vitamin C 30ml", color: "bg-rose-400" },
-  { name: "Rizky A.", location: "Bandung", action: "Order Maklon", product: "Moisturizer Cream 1000 Pcs", color: "bg-blue-400" },
-  { name: "Dewi K.", location: "Surabaya", action: "Konsultasi Maklon", product: "Body Lotion Whitening", color: "bg-purple-400" },
-  { name: "Ahmad F.", location: "Bekasi", action: "Kerjasama Maklon", product: "Toner Niacinamide 100ml", color: "bg-emerald-400" },
-  { name: "Rina P.", location: "Tangerang", action: "Order Maklon", product: "Face Wash 1000 Pcs", color: "bg-pink-400" },
-  { name: "Budi S.", location: "Medan", action: "Mulai Maklon", product: "Sunscreen SPF 50+ 60ml", color: "bg-amber-400" },
-  { name: "Fitri N.", location: "Yogyakarta", action: "Kerjasama Brand", product: "Lip Serum & Lip Balm", color: "bg-fuchsia-400" },
-  { name: "Hendra L.", location: "Semarang", action: "Order Maklon", product: "Eye Cream Anti-Aging", color: "bg-cyan-400" },
-  { name: "Yuni M.", location: "Depok", action: "Maklon Parfum", product: "Parfum Extrait 30ml", color: "bg-violet-400" },
-  { name: "Doni R.", location: "Bogor", action: "Konsultasi Produk", product: "Hair Serum & Hair Mask", color: "bg-teal-400" },
-  { name: "Lestari A.", location: "Palembang", action: "Order Maklon", product: "BB Cream SPF 30", color: "bg-orange-400" },
-  { name: "Fajar T.", location: "Malang", action: "Kerjasama Maklon", product: "Men Skincare Series", color: "bg-sky-400" },
+  {
+    name: "Sari W.",
+    location: "Jakarta",
+    action: "Mulai Maklon Skincare",
+    product: "Serum Vitamin C 30ml",
+    color: "bg-rose-400",
+  },
+  {
+    name: "Rizky A.",
+    location: "Bandung",
+    action: "Order Maklon",
+    product: "Moisturizer Cream 1000 Pcs",
+    color: "bg-blue-400",
+  },
+  {
+    name: "Dewi K.",
+    location: "Surabaya",
+    action: "Konsultasi Maklon",
+    product: "Body Lotion Whitening",
+    color: "bg-purple-400",
+  },
+  {
+    name: "Ahmad F.",
+    location: "Bekasi",
+    action: "Kerjasama Maklon",
+    product: "Toner Niacinamide 100ml",
+    color: "bg-emerald-400",
+  },
+  {
+    name: "Rina P.",
+    location: "Tangerang",
+    action: "Order Maklon",
+    product: "Face Wash 1000 Pcs",
+    color: "bg-pink-400",
+  },
+  {
+    name: "Budi S.",
+    location: "Medan",
+    action: "Mulai Maklon",
+    product: "Sunscreen SPF 50+ 60ml",
+    color: "bg-amber-400",
+  },
+  {
+    name: "Fitri N.",
+    location: "Yogyakarta",
+    action: "Kerjasama Brand",
+    product: "Lip Serum & Lip Balm",
+    color: "bg-fuchsia-400",
+  },
+  {
+    name: "Hendra L.",
+    location: "Semarang",
+    action: "Order Maklon",
+    product: "Eye Cream Anti-Aging",
+    color: "bg-cyan-400",
+  },
+  {
+    name: "Yuni M.",
+    location: "Depok",
+    action: "Maklon Parfum",
+    product: "Parfum Extrait 30ml",
+    color: "bg-violet-400",
+  },
+  {
+    name: "Doni R.",
+    location: "Bogor",
+    action: "Konsultasi Produk",
+    product: "Hair Serum & Hair Mask",
+    color: "bg-teal-400",
+  },
+  {
+    name: "Lestari A.",
+    location: "Palembang",
+    action: "Order Maklon",
+    product: "BB Cream SPF 30",
+    color: "bg-orange-400",
+  },
+  {
+    name: "Fajar T.",
+    location: "Malang",
+    action: "Kerjasama Maklon",
+    product: "Men Skincare Series",
+    color: "bg-sky-400",
+  },
 ]
 
 function getRandomInterval() {
@@ -63,7 +135,11 @@ export function SocialProofToast() {
   const notif = current !== null ? notifications[current] : null
 
   return (
-    <div className="fixed bottom-6 left-4 z-40 pointer-events-none" aria-live="polite" aria-atomic="true">
+    <div
+      className="pointer-events-none fixed bottom-6 left-4 z-40"
+      aria-live="polite"
+      aria-atomic="true"
+    >
       <AnimatePresence>
         {visible && notif && (
           <motion.div
@@ -72,40 +148,40 @@ export function SocialProofToast() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: -8, scale: 0.97 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto w-[210px] bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.09)] border border-gray-100 overflow-hidden"
+            className="pointer-events-auto w-[210px] overflow-hidden rounded-xl border border-gray-100 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.09)]"
           >
             {/* Top bar accent */}
-            <div className="h-0.5 w-full bg-gradient-to-r from-gold-warm to-gold-deep" />
+            <div className="from-gold-warm to-gold-deep h-0.5 w-full bg-gradient-to-r" />
 
             <div className="flex items-center gap-2.5 px-3 py-2.5">
               {/* Avatar */}
-              <div className={`flex-shrink-0 w-8 h-8 rounded-full ${notif.color} flex items-center justify-center`}>
-                <span className="text-white text-[10px] font-bold tracking-wide">
+              <div
+                className={`h-8 w-8 flex-shrink-0 rounded-full ${notif.color} flex items-center justify-center`}
+              >
+                <span className="text-[10px] font-bold tracking-wide text-white">
                   {getInitials(notif.name)}
                 </span>
               </div>
 
               {/* Content */}
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-1 mb-0.5">
-                  <p className="text-[11px] font-bold text-ink-900 truncate">
+              <div className="min-w-0 flex-1">
+                <div className="mb-0.5 flex items-center justify-between gap-1">
+                  <p className="text-ink-900 truncate text-[11px] font-bold">
                     {notif.name}
-                    <span className="font-normal text-ink-500"> dari {notif.location}</span>
+                    <span className="text-ink-500 font-normal"> dari {notif.location}</span>
                   </p>
                 </div>
-                <p className="text-[10px] font-semibold text-gold-deep truncate leading-tight">
+                <p className="text-gold-deep truncate text-[10px] leading-tight font-semibold">
                   {notif.action}
                 </p>
-                <p className="text-[10px] text-ink-500 truncate leading-tight">
-                  {notif.product}
-                </p>
+                <p className="text-ink-500 truncate text-[10px] leading-tight">{notif.product}</p>
               </div>
             </div>
 
             {/* Footer */}
             <div className="flex items-center gap-1.5 px-3 pb-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
-              <span className="text-[9px] text-ink-300">{ago}</span>
+              <span className="h-1.5 w-1.5 flex-shrink-0 animate-pulse rounded-full bg-emerald-400" />
+              <span className="text-ink-300 text-[9px]">{ago}</span>
             </div>
           </motion.div>
         )}
